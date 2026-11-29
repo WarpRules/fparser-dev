@@ -23,6 +23,7 @@
 #include <complex>
 #include <map>
 #include <set>
+#include <climits>
 #include <algorithm>
 #include <assert.h>
 

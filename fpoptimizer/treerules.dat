@@ -992,11 +992,8 @@ cMul (cAdd %@M <1>) &  : (cAdd *(% &) (cMul & (cAdd <1>)))     # TEST 20/addcons
 @F cAdd (cPow [(cAdd {1 (cPow [         x 2])})  0.5]) x   :  (cPow [CONSTANT_E (cAsinh [x])])
 @F cAdd (cPow [(cAdd {1 (cPow [(cAdd <1>) 2])})  0.5]) <1> -> (cPow [CONSTANT_E (cAsinh [(cAdd <1>)])])
 
-#@F cAdd (cPow [(cAdd {1 (cPow [         x 2])}) -0.5]) x   :  (cPow [/CONSTANT_E (cAsinh [x])])
-#  ^This rule is incorrect
-
-#@F cAdd (cPow [(cAdd {1 (cPow [(cAdd <1>) 2])}) -0.5]) <1> -> (cPow [/CONSTANT_E (cAsinh [(cAdd <1>)])])
-#  ^Likewise incorrect
+@F cAdd (cPow [(cAdd {1 (cPow [         x 2])}) 0.5]) (cMul {-1 x})  : (cPow [/CONSTANT_E (cAsinh [x])])
+@F cAdd (cPow [(cAdd {1 (cPow [(cAdd <1>) 2])}) 0.5]) (cMul {-1 <1>}) -> (cPow [/CONSTANT_E (cAsinh [(cAdd <1>)])])
 
 
 #        acosh: log(x + sqrt(x*x - 1))
