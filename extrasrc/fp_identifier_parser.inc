@@ -8,112 +8,89 @@ utility, found in the development version of this library). It's not intended
 to be modified by hand.
 */
 
-        unsigned nameLength = 0;
-        const unsigned maximumNameLength = 0x80000000U-8;
-        /*
-        Due to the manner the identifier lengths are returned from
-        the readOpcode() function, the maximum supported length for
-        identifiers is 0x7FFFFFFF bytes. We minus 8 here to add some
-        buffer, because of the multibyteness of UTF-8.
-        Function names are limited to 0xFFFF bytes instead, but because
-        function names that long just are not defined, the point is moot.
-        */
-        const unsigned char* const uptr = (const unsigned char*) input;
-        typedef signed char schar;
-        while(nameLength < maximumNameLength) [[likely]]
+    unsigned nameLength = 0;
+    const unsigned maximumNameLength = 0x80000000U-8;
+    /*
+    Due to the manner the identifier lengths are returned from
+    the readOpcode() function, the maximum supported length for
+    identifiers is 0x7FFFFFFF bytes. We minus 8 here to add some
+    buffer, because of the multibyteness of UTF-8.
+    Function names are limited to 0x00FF bytes instead.
+    The maximum known function name is actually only 5 bytes long.
+    */
+    const unsigned char* const uptr = (const unsigned char*) input;
+    /*
+    The identifier parser forms a state machine.
+    We accept the following:
+        "A-Za-z_"
+        "0-9"     (NOT in first position)
+        any valid utf8 sequence, EXCEPT
+            surrogate (U+D800 - U+DFFF)
+            any space character listed in SkipSpace() in fparser.cc
+    In other words:
+        [30-39] (NOT in first position)       U+0030 - U+0039 "0-9"
+        [40-5A]                               U+0040 - U+005A "A-Z"
+        [5F-7A]                               U+005F - U+007A "a-z" and "_"
+        [C0-DF] [80-BF]                       U+00A0 - U+07FF
+            but not [C0-C1] [*]               (invalid utf8 encoding)
+            but not [C2]    [A0]              U+00A0 (nbsp)
+        [E0-EF] [80-BF] [80-BF]               U+0800 - U+FFFF
+            but not [E0]    [80-9F] [*]       (invalid utf8 encoding)
+            but not [E2]    [80]    [80-8B]   U+2000 - U+200B
+            but not [E2]    [80]    [AF]      U+202F (narrow no-break space)
+            but not [E2]    [81]    [9F]      U+205F (medium mathematical space)
+            but not [E3]    [80]    [80]      U+3000 (ideographic space)
+            but not [ED]    [A0-BF] [80-BF]   U+D800 - U+DFFF (surrogate)
+        [F0-F7] [80-BF] [80-BF] [80-BF]       U+10000 - U+1FFFFF
+            but not [F0]    [80-8F] [*] [*]   (invalid utf8 encoding)
+            but not [F4]    [90-BF] [*] [*]   U+110000 - U+13FFFF
+            but not [F5-F7] [*]     [*] [*]   U+140000 - U+1FFFFF
+    */
+#if defined(__GNUC__)
+    #define bsr(x)   (__builtin_clz(x) ^ (sizeof(int) * CHAR_BIT - 1))
+    auto tp_msb  = [&](unsigned x) { return bsr(255&~x); };
+    auto tp_len  = [&](unsigned x) { return 7-tp_msb(x); };
+#else
+    auto bsr = [](unsigned x) -> unsigned
+    {
+        unsigned r = 0;
+        if(x & 0xF0) { x >>= 4; r |= 4; }
+        if(x & 0x0C) { x >>= 2; r |= 2; }
+        if(x & 0x02) { x >>= 1; r |= 1; }
+        return r;
+    };
+    auto tp_msb  = [&](unsigned x) { return bsr(~x); };
+    auto tp_len  = [&](unsigned x) { return 7-tp_msb(x); };
+#endif
+    while(nameLength < maximumNameLength) [[likely]]
+    {
+        unsigned byte = uptr[nameLength];
+        unsigned len = tp_len(byte);
+        if(byte == 0xFF) [[unlikely]] { break; }
+        if(!(byte & 0x80))
         {
-            unsigned char byte = uptr[nameLength+0];
-            /* Handle the common case of A-Za-z first */
-            if(byte >= 0x40)
+            if(byte & 0x40) // 40-7F
             {
-                if(byte < 0x80) // 0x40..0x7F - most common case
+                // Valid characters in 40..7F: A-Za-z_
+                // Valid bitmask for 40..5F: 01111111111111111111111111100001
+                // Valid bitmask for 60..7F: 01111111111111111111111111100000
+                if(sizeof(unsigned long) == 8)
                 {
-                    // Valid characters in 40..7F: A-Za-z_
-                    // Valid bitmask for 40..5F: 01111111111111111111111111100001
-                    // Valid bitmask for 60..7F: 01111111111111111111111111100000
-                    if(sizeof(unsigned long) == 8)
-                    {
-                        const unsigned n = sizeof(unsigned long)*8-32;
-                        // ^ avoids compiler warning when not 64-bit
-                        unsigned long masklow6bits = 1UL << (byte & 0x3F);
-                        if(masklow6bits & ~((1UL << 0) | (0x0FUL << (0x1B  ))
-                                          | (1UL << n) | (0x1FUL << (0x1B+n))))
-                            { ++nameLength; continue; }
-                    }
-                    else
-                    {
-                        unsigned masklow5bits = 1 << (byte & 0x1F);
-                        if((masklow5bits & ~(1 | (0x1F << 0x1B))) || byte == '_')
-                            { ++nameLength; continue; }
-                    }
-                    break;
-                }
-                if(byte < 0xF0)
-                {
-                    if(byte < 0xE0)
-                    {
-                        if(byte < 0xC2) break; // 0x80..0xC1
-                        if(byte == 0xC2 && uptr[nameLength+1]==0xA0) break; // skip nbsp
-                        // C2-DF - next common case when >= 0x40
-                        // Valid sequence: C2-DF 80-BF
-                        if(schar(uptr[nameLength+1]) > schar(0xBF)) break;
-                        nameLength += 2;
-                        continue;
-                    }
-                    if(byte == 0xE0) // E0
-                    {
-                        // Valid sequence: E0 A0-BF 80-BF
-                        if((unsigned char)(uptr[nameLength+1] - 0xA0) > (0xBF-0xA0)) break;
-                    }
-                    else
-                    {
-                        if(byte == 0xED) break; // ED is invalid
-                        // Valid sequence: E1-EC 80-BF 80-BF
-                        //            And: EE-EF 80-BF 80-BF
-                        if(byte == 0xE2)
-                        {
-                            // break on various space characters
-                            if(uptr[nameLength+1] == 0x80
-                            && (schar(uptr[nameLength+2]) <= schar(0x8B)
-                            || (uptr[nameLength+2] == 0xAF))) break;
-                            if(uptr[nameLength+1] == 0x81
-                            && uptr[nameLength+2] == 0x9F) break;
-                        } else
-                        if(byte == 0xE3 && uptr[nameLength+1] == 0x80
-                        && uptr[nameLength+2] == 0x80) break; // this too
-
-                        if(schar(uptr[nameLength+1]) > schar(0xBF)) break;
-                    }
-                    if(schar(uptr[nameLength+2]) > schar(0xBF)) break;
-                    nameLength += 3;
-                    continue;
-                }
-                if(byte == 0xF0) // F0
-                {
-                    // Valid sequence: F0 90-BF 80-BF 80-BF
-                    if((unsigned char)(uptr[nameLength+1] - 0x90) > (0xBF-0x90)) break;
+                    const unsigned n = sizeof(unsigned long)*8-32;
+                    // ^ avoids compiler warning when not 64-bit
+                    unsigned long masklow6bits = 1UL << (byte & 0x3F);
+                    if(masklow6bits & ~((1UL << 0) | (0x0FUL << (0x1B  ))
+                                      | (1UL << n) | (0x1FUL << (0x1B+n))))
+                        { ++nameLength; continue; }
                 }
                 else
                 {
-                    if(byte > 0xF4) break; // F5-FF are invalid
-                    if(byte == 0xF4) // F4
-                    {
-                        // Valid sequence: F4 80-8F
-                        if(schar(uptr[nameLength+1]) > schar(0x8F)) break;
-                    }
-                    else
-                    {
-                        // F1-F3
-                        // Valid sequence: F1-F3 80-BF 80-BF 80-BF
-                        if(schar(uptr[nameLength+1]) > schar(0xBF)) break;
-                    }
+                    unsigned masklow5bits = 1 << (byte & 0x1F);
+                    if((masklow5bits & ~(1 | (0x1F << 0x1B))) || byte == '_')
+                        { ++nameLength; continue; }
                 }
-                if(schar(uptr[nameLength+2]) > schar(0xBF)) break;
-                if(schar(uptr[nameLength+3]) > schar(0xBF)) break;
-                nameLength += 4;
-                continue;
             }
-            if(nameLength > 0)
+            else [[likely]] // 00-3F
             {
                 if(sizeof(unsigned long) == 8)
                 {
@@ -133,8 +110,69 @@ to be modified by hand.
             }
             break;
         }
+        else [[unlikely]] // 80-FF
+        {
+            // tp_len gives:
+            //    0  for 00-7F
+            //    1  for 80-BF
+            //    2  for C0-DF
+            //    3  for E0-EF
+            //    4  for F0-F7
+            //    5  for F8-FB
+            //    6  for FC-FD
+            //    7  for FE
+            //    undefined for FF
+            // Create a big-endian word representation of the first 4 bytes:
+            if(len < 2 || len > 4) [[unlikely]] break;
+            unsigned char c = uptr[nameLength+2];
+            unsigned char temp[4] = {
+                uptr[nameLength+0],
+                uptr[nameLength+1],
+                len >= 3 ? c                  : (unsigned char)0x80,
+                len >= 4 ? uptr[nameLength+3] : (unsigned char)0x80 };
+            const unsigned be = (temp[0] << 24) | (temp[1] << 16)
+                              | (temp[2] << 8) | (temp[3] << 0);
+            //   x ^ 0x80 converts:
+            //         00-7F to 80-FF
+            //         80-BF to 00-3F
+            //         C0-FF to 40-7F
+            // Thus we can check whether byte is in 80-BF range
+            // by checking whether the xorred byte is < 0x40
+            // which can be done with verifying that & 0xC0 is unset.
+            static const constexpr unsigned invalid_ranges[][2] =
+            {
+                { 0x00000000, 0xC27FFFFF },
+                { 0xC2A08080, 0xC2A08080 }, // 00A0
+                { 0xE0000000, 0xE09FFFFF },
+                { 0xE2808000, 0xE2808BFF }, // 2000-200B
+                { 0xE280AF80, 0xE280AF80 }, // 202F
+                { 0xE2819F80, 0xE2819F80 }, // 205F
+                { 0xE3808080, 0xE3808080 }, // 3000
+                { 0xEDA00000, 0xEDFFFFFF }, // D800-DFFF
+                { 0xF0000000, 0xF08FFFFF },
+                { 0xF4900000, 0xFFFFFFFF }, // 110000+
+            };
+            unsigned n = sizeof(invalid_ranges) / sizeof(invalid_ranges[0]);
+            unsigned l=0, r=n, m=2;
+            for(;;)
+            {
+                if (invalid_ranges[m][1] < be)
+                    l = m + 1;
+                else
+                    r = m;
+                if(l >= r) break;
+                m = (l+r) >> 1;
+            }
+            if((be >= invalid_ranges[l][0] && be <= invalid_ranges[l][1])
+            || ((be & 0x00808080) & 0x00C0C0C0)) [[unlikely]]
+                break;
+            nameLength += len;
+        }
+    }
+#undef bsr
 #ifndef FP_NO_TEST_FOR_FUNCTIONS
-        /* This function generated with make_function_name_parser.cc */
+    /* This function generated with make_function_name_parser.cc */
+    {
         switch(nameLength)
         {
              case 2:
@@ -320,7 +358,9 @@ to be modified by hand.
     return 5; }
     default: return 5; }
 
-            default: break;
+
+        default: break;
         }
+    }
 #endif
-        return nameLength;
+    return nameLength;

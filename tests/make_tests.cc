@@ -13,6 +13,7 @@
 #include <map>
 #include <list>
 #include <functional>
+#include <climits> // CHAR_BIT
 
 #include "stringutil.hh"
 

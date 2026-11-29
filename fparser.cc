@@ -18,6 +18,7 @@
 #include <cmath>
 #include <cassert>
 #include <limits>
+#include <climits>
 
 #include "extrasrc/fptypes.hh"
 #include "extrasrc/fpaux.hh"
