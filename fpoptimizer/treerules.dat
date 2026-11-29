@@ -991,8 +991,12 @@ cMul (cAdd %@M <1>) &  : (cAdd *(% &) (cMul & (cAdd <1>)))     # TEST 20/addcons
 # Disabled: On x86_64, "asinh(x)" is slower than "log(sqrt(x^2+1)+x)"
 @F cAdd (cPow [(cAdd {1 (cPow [         x 2])})  0.5]) x   :  (cPow [CONSTANT_E (cAsinh [x])])
 @F cAdd (cPow [(cAdd {1 (cPow [(cAdd <1>) 2])})  0.5]) <1> -> (cPow [CONSTANT_E (cAsinh [(cAdd <1>)])])
-@F cAdd (cPow [(cAdd {1 (cPow [         x 2])}) -0.5]) x   :  (cPow [/CONSTANT_E (cAsinh [x])])
-@F cAdd (cPow [(cAdd {1 (cPow [(cAdd <1>) 2])}) -0.5]) <1> -> (cPow [/CONSTANT_E (cAsinh [(cAdd <1>)])])
+
+#@F cAdd (cPow [(cAdd {1 (cPow [         x 2])}) -0.5]) x   :  (cPow [/CONSTANT_E (cAsinh [x])])
+#  ^This rule is incorrect
+
+#@F cAdd (cPow [(cAdd {1 (cPow [(cAdd <1>) 2])}) -0.5]) <1> -> (cPow [/CONSTANT_E (cAsinh [(cAdd <1>)])])
+#  ^Likewise incorrect
 
 
 #        acosh: log(x + sqrt(x*x - 1))
@@ -1140,8 +1144,6 @@ cIf [x 0 y] -> cMul (cNot[x])    y
 
 cIf [x 1 y@L] -> cOr x y
 cIf [x y@L 1] -> cOr (cNot[x]) y
-cIf [x y 0] -> cMul (cNotNot[x]) y
-cIf [x 0 y] -> cMul (cNot[x])    y
 
 # These cannot be done because y may have side
 # effects or just be computation-heavy.
@@ -1155,7 +1157,7 @@ cIf [x 0 y] -> cMul (cNot[x])    y
 @F cAsin  [x] -> cAtan2 x (cSqrt (cSub 1 (cSqr x)))
 @F cAcos  [x] -> cAtan2 (cSqrt (cSub 1 (cSqr x))) x
 @F cSinh  [x] -> cMul 0.5 (cSub (cExp[x]) (cInv (cExp[x])))
-@F cCosh  [x] -> cMul 0.5 (cSub (cExp[x]) (cInv (cExp[x])))
+@F cCosh  [x] -> cMul 0.5 (cAdd (cExp[x]) (cInv (cExp[x])))
 @F cTanh  [x] -> cDiv (cAdd (cExp [(cMul x 2)]) -1) (cAdd (cExp [(cMul x 2)]) 1)
 @F cAtanh [x] -> cMul 0.5 (cLog (cDiv (cAdd 1 x) (cSub 1 x)))
 @F cAsinh [x] -> cLog (cAdd x (cSqrt (cAdd  1 (cSqr x))))
