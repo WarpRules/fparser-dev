@@ -337,6 +337,7 @@ namespace
         unsigned depth    = 0;
         unsigned brackets = 0;
 
+        const char* origstr = funcstr;
         while(*funcstr && (*funcstr != '}' || depth>0) && (*funcstr != ',' || depth>0 || !recursed))
         {
             if(funcstr[0] == '(' && funcstr[1] == '{')
@@ -387,7 +388,7 @@ namespace
                 if(*funcstr == '[') ++brackets;
                 if(*funcstr == ']') --brackets;
 
-                char prevchar = funcstr[-1];
+                char prevchar = funcstr==origstr ? '\0' : funcstr[-1];
                 if(prevchar == ' ') prevchar = funcstr[-2];
 
                 char* endptr = 0;
