@@ -113,1697 +113,1713 @@ namespace
     /* 67	*/ {fp_const_pi<Value_t>(), Modulo_Radians}, /* 3.141592653589793115997963468544185161591 */
     };
 
-    const ParamSpec_SubFunction plist_s[671] =
+    const ParamSpec_SubFunction plist_s[681] =
     {
     /* 68	*/ {{1,/*20         */20        , cNeg        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* -%@C */
-    /* 69	*/ {{1,/*521        */521       , cNeg        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* -POW( MUL( % 0.5 )@C 2 )@C@C */
-    /* 70	*/ {{1,/*618        */618       , cNeg        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* -MIN( % & )@C@C */
+    /* 69	*/ {{1,/*531        */531       , cNeg        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* -POW( MUL( % 0.5 )@C 2 )@C@C */
+    /* 70	*/ {{1,/*628        */628       , cNeg        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* -MIN( % & )@C@C */
     /* 71	*/ {{1,/*20         */20        , cNeg        ,GroupFunction   ,0, 0}, Constness_Const, 0x1}, /* -%@C */
     /* 72	*/ {{1,/*20         */20        , cInv        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* /%@C */
     /* 73	*/ {{1,/*31         */31        , cInv        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* /&@C */
-    /* 74	*/ {{1,/*606        */606       , cInv        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* /LOG( % )@C@C */
+    /* 74	*/ {{1,/*616        */616       , cInv        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* /LOG( % )@C@C */
     /* 75	*/ {{1,/*62         */62        , cInv        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* /2.718281828459045090795598298427648842335@C */
-    /* 76	*/ {{1,/*607        */607       , cInv        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* /LOG( & )@C@C */
-    /* 77	*/ {{1,/*648        */648       , cInv        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* /SQRT( % )@C@C */
-    /* 78	*/ {{2,/*418,422    */432546    , cAdd        ,PositionalParams,0, 0}, 0, 0x0}, /* (cAdd [(cPow [x %@E]) (cPow [y &@E])]) */
-    /* 79	*/ {{2,/*190,58     */59582     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {(cPow [x 2]) -1}) 1}) */
-    /* 80	*/ {{2,/*0,540      */552960    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x (cCeil [(cAdd  <1>)])}) */
-    /* 81	*/ {{2,/*58,392     */401466    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1 (cPow [x 2])}) */
-    /* 82	*/ {{2,/*66,343     */351298    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1.570796326794896557998981734272092580795 (cMul %@N <1>)}) */
-    /* 83	*/ {{2,/*219,218    */223451    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {a@C (cPow [x %@E])}) (cMul {z@C (cPow [y &@E])})}) */
-    /* 84	*/ {{2,/*223,47     */48351     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {2 (cPow [(cAdd {(cPow [x -1]) 1}) -1])}) -1}) */
-    /* 85	*/ {{2,/*231,47     */48359     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {(cPow [(cAdd {(cExp [(cMul -2 <1>)]) 1}) -1]) 2}) -1}) */
-    /* 86	*/ {{2,/*224,58     */59616     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {2 (cPow [(cAdd {x -1}) -1])}) 1}) */
-    /* 87	*/ {{2,/*226,58     */59618     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {2 (cPow [(cAdd {(cPow [% (cMul {x -1})]) -1}) -1])}) 1}) */
-    /* 88	*/ {{2,/*361,362    */371049    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul (cPow [x (cAdd {% -MIN( % & )@C@C})]) <1>) (cMul (cPow [x (cAdd {& -MIN( % & )@C@C})]) <2>)}) */
-    /* 89	*/ {{2,/*392,58     */59784     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [x 2]) 1}) */
-    /* 90	*/ {{2,/*58,201     */205882    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1 (cMul {-1 (cPow [x 2])})}) */
-    /* 91	*/ {{2,/*0,568      */581632    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x (cFloor [(cAdd  <1>)])}) */
-    /* 92	*/ {{2,/*0,48       */49152     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x -0.5}) */
-    /* 93	*/ {{2,/*0,53       */54272     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x 0.5}) */
-    /* 94	*/ {{2,/*206,600    */614606    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {LOG( % )@C y}) (cLog [(cMul  <1>)])}) */
-    /* 95	*/ {{2,/*407,1      */1431      , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [(cAdd {-1 (cPow [x 2])}) 0.5])@D4 x@D4}) */
-    /* 96	*/ {{2,/*417,376    */385441    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [x y]) MUL( % 0.5 )@C}) */
-    /* 97	*/ {{2,/*418,218    */223650    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [x %@E]) (cMul {z@C (cPow [y &@E])})}) */
-    /* 98	*/ {{2,/*420,58     */59812     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [x -1]) 1}) */
-    /* 99	*/ {{2,/*439,376    */385463    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [x (cMul {y &})]) MUL( % 0.5 )@C}) */
-    /* 100	*/ {{2,/*392,424    */434568    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [x 2]) (cPow [y 2])}) */
-    /* 101	*/ {{2,/*563,58     */59955     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cExp [(cMul -2 <1>)]) 1}) */
-    /* 102	*/ {{2,/*600,606    */621144    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cLog [(cMul  <1>)]) LOG( % )@C}) */
-    /* 103	*/ {{2,/*47,392     */401455    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {-1 (cPow [x 2])}) */
-    /* 104	*/ {{2,/*58,0       */58        , cAdd        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cAdd {1 x}) */
-    /* 105	*/ {{2,/*58,213     */218170    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1 (cMul {-1 x})}) */
-    /* 106	*/ {{2,/*0,47       */48128     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x -1}) */
-    /* 107	*/ {{2,/*0,58       */59392     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x 1}) */
-    /* 108	*/ {{2,/*227,47     */48355     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {2 (cPow [(cAdd {(cPow [% x]) 1}) -1])}) -1}) */
-    /* 109	*/ {{2,/*432,47     */48560     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [% (cMul {x -1})]) -1}) */
-    /* 110	*/ {{2,/*425,58     */59817     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [% x]) 1}) */
-    /* 111	*/ {{2,/*601,31     */32345     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cLog [x]) &}) */
-    /* 112	*/ {{2,/*0,10       */10240     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x y}) */
-    /* 113	*/ {{2,/*6,20       */20486     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x@L %}) */
-    /* 114	*/ {{2,/*392,47     */48520     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [x 2]) -1}) */
-    /* 115	*/ {{2,/*0,257      */263168    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x (cMul {-1 y})}) */
-    /* 116	*/ {{2,/*10,43      */44042     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {y a}) */
-    /* 117	*/ {{2,/*20,70      */71700     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {% -MIN( % & )@C@C}) */
-    /* 118	*/ {{2,/*31,70      */71711     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {& -MIN( % & )@C@C}) */
-    /* 119	*/ {{2,/*38,37      */37926     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {z b}) */
-    /* 120	*/ {{2,/*242,243    */249074    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {x SQRT( % )@C}) (cMul {y MUL( 0.5 MUL( & /SQRT( % )@C@C )@C )@C})}) */
-    /* 121	*/ {{2,/*366,58     */59758     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul (cPow [y (cAdd  <2>)]) <3>) 1}) */
-    /* 122	*/ {{2,/*0,55       */56320     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x 0.7853981633974482789994908671360462903976}) */
-    /* 123	*/ {{2,/*0,386      */395264    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x MUL( % -0.5 )@C}) */
-    /* 124	*/ {{2,/*0,376      */385024    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x MUL( % 0.5 )@C}) */
-    /* 125	*/ {{2,/*0,534      */546816    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x ATAN( /%@C )@C}) */
-    /* 126	*/ {{2,/*0,535      */547840    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x ATAN( % )@C}) */
-    /* 127	*/ {{2,/*0,537      */549888    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x ATAN2( & % )@C}) */
-    /* 128	*/ {{2,/*320,330    */338240    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {(cAdd  <2>) (cPow [x -1])}) (cMul  <1>)}) */
-    /* 129	*/ {{2,/*321,58     */59713     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {(cAdd  <1>) (cPow [x -1])}) 1}) */
-    /* 130	*/ {{2,/*372,317    */324980    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul % & <1>) (cMul {& (cAdd  <2>)})}) */
-    /* 131	*/ {{2,/*387,318    */326019    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {MUL( % & )@C (cMul {& (cAdd  <1>)})}) */
-    /* 132	*/ {{2,/*10,38      */38922     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {y z}) */
-    /* 133	*/ {{2,/*27,490     */501787    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cAdd {%@1 (cPow [x z])}) */
-    /* 134	*/ {{2,/*322,491    */503106    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {(cPow [x y]) %}) (cPow [x (cAdd {y z})])}) */
-    /* 135	*/ {{2,/*330,341    */349514    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul  <1>) (cMul -1 <2>)}) */
-    /* 136	*/ {{2,/*47,425     */435247    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x5}, /* (cAdd {-1 (cPow [% x])}) */
-    /* 137	*/ {{2,/*47,425     */435247    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {-1 (cPow [% x])}) */
-    /* 138	*/ {{2,/*58,341     */349242    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1 (cMul -1 <2>)}) */
-    /* 139	*/ {{2,/*58,492     */503866    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1 (cPow [x@P z])}) */
-    /* 140	*/ {{2,/*324,493    */505156    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {(cPow [& y]) -1}) (cPow [& (cAdd {y (cMul {z (cLog [x]) /LOG( & )@C@C})})])}) */
-    /* 141	*/ {{2,/*325,23     */23877     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {% (cPow [x@P z])})@D1 %@D1}) */
-    /* 142	*/ {{2,/*325,71     */73029     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {% (cPow [x@P z])})@D1 -%@C@D1}) */
-    /* 143	*/ {{2,/*405,321    */329109    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [y -1]) (cMul {(cAdd  <1>) (cPow [x -1])})}) */
-    /* 144	*/ {{2,/*446,376    */385470    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [& y]) MUL( % 0.5 )@C}) */
-    /* 145	*/ {{2,/*446,493    */505278    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [& y]) (cPow [& (cAdd {y (cMul {z (cLog [x]) /LOG( & )@C@C})})])}) */
-    /* 146	*/ {{2,/*10,323     */330762    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {y (cMul {z (cLog [x]) /LOG( & )@C@C})}) */
-    /* 147	*/ {{2,/*47,492     */503855    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {-1 (cPow [x@P z])}) */
-    /* 148	*/ {{2,/*58,326     */333882    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x1}, /* (cAdd {1 (cMul {(cLog [x]) /%@C})}) */
-    /* 149	*/ {{2,/*58,449     */459834    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1 (cPow [(cAdd  <1>) 2])}) */
-    /* 150	*/ {{2,/*601,20     */21081     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cLog [x]) %}) */
-    /* 151	*/ {{2,/*58,425     */435258    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1 (cPow [% x])}) */
-    /* 152	*/ {{2,/*58,425     */435258    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x5}, /* (cAdd {1 (cPow [% x])}) */
-    /* 153	*/ {{2,/*66,213     */218178    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1.570796326794896557998981734272092580795 (cMul {-1 x})}) */
-    /* 154	*/ {{2,/*66,334     */342082    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1.570796326794896557998981734272092580795 (cMul -1 <1>)}) */
-    /* 155	*/ {{2,/*299,303    */310571    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {(cAbs [x]) -%@C}) (cMul {x (cAdd  <1>)})}) */
-    /* 156	*/ {{2,/*305,303    */310577    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {(cAbs [x]) %}) (cMul {x (cAdd  <1>)})}) */
-    /* 157	*/ {{0,/*           */0         , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd  <1>) */
-    /* 158	*/ {{0,/*           */0         , cAdd        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cAdd  <2>) */
-    /* 159	*/ {{1,/*4          */4         , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd x@I <1>) */
-    /* 160	*/ {{1,/*53         */53        , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd 0.5 <1>) */
-    /* 161	*/ {{1,/*64         */64        , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd -1.570796326794896557998981734272092580795 <1>) */
-    /* 162	*/ {{1,/*65         */65        , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd 0 <1>) */
-    /* 163	*/ {{1,/*66         */66        , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd 1.570796326794896557998981734272092580795 <1>) */
-    /* 164	*/ {{1,/*67         */67        , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd 3.141592653589793115997963468544185161591 <1>) */
-    /* 165	*/ {{1,/*0          */0         , cAdd        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cAdd x <2>) */
-    /* 166	*/ {{1,/*366        */366       , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd (cMul (cPow [y (cAdd  <2>)]) <3>) <1>) */
-    /* 167	*/ {{1,/*354        */354       , cAdd        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cAdd (cMul x <1>) <2>) */
-    /* 168	*/ {{1,/*354        */354       , cAdd        ,AnyParams       ,2, 0}, 0, 0x4}, /* (cAdd (cMul x <1>) <2>) */
-    /* 169	*/ {{1,/*370        */370       , cAdd        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cAdd (cMul %@M <1>) <2>) */
-    /* 170	*/ {{1,/*459        */459       , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd (cPow [y (cAdd  <2>)]) <1>) */
-    /* 171	*/ {{1,/*0          */0         , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd x <1>) */
-    /* 172	*/ {{1,/*0          */0         , cAdd        ,AnyParams       ,1, 0}, 0, 0x4}, /* (cAdd x <1>) */
-    /* 173	*/ {{1,/*26         */26        , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd %@M <1>) */
-    /* 174	*/ {{1,/*33         */33        , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd &@M <1>) */
-    /* 175	*/ {{1,/*241        */241       , cAdd        ,AnyParams       ,1, 0}, 0, 0x4}, /* (cAdd (cMul {x (cPow [y -1])}) <1>) */
-    /* 176	*/ {{1,/*349        */349       , cAdd        ,AnyParams       ,1, 0}, 0, 0x16}, /* (cAdd (cMul (cPow [(cLog [z]) -1]) <2>) <1>) */
-    /* 177	*/ {{1,/*438        */438       , cAdd        ,AnyParams       ,1, 0}, 0, 0x16}, /* (cAdd (cPow [(cLog [z]) -1]) <1>) */
-    /* 178	*/ {{1,/*587        */587       , cAdd        ,AnyParams       ,1, 0}, 0, 0x4}, /* (cAdd (cIf [(cLess [x 0]) %@D1 -%@C@D1]) <1>) */
-    /* 179	*/ {{1,/*589        */589       , cAdd        ,AnyParams       ,1, 0}, 0, 0x4}, /* (cAdd (cIf [(cGreater [x 0]) %@D1 -%@C@D1]) <1>) */
-    /* 180	*/ {{1,/*0          */0         , cAdd        ,AnyParams       ,2, 0}, 0, 0x4}, /* (cAdd x <2>) */
-    /* 181	*/ {{1,/*20         */20        , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd % <1>) */
-    /* 182	*/ {{1,/*31         */31        , cAdd        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cAdd & <2>) */
-    /* 183	*/ {{2,/*31,68      */69663     , cAdd        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cAdd & -%@C <2>) */
-    /* 184	*/ {{0,/*           */0         , cAdd        ,AnyParams       ,1, 0}, Sign_Positive, 0x0}, /* (cAdd  <1>)@P */
-    /* 185	*/ {{2,/*20,58      */59412     , cAdd        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* ADD( % 1 )@C */
-    /* 186	*/ {{2,/*20,31      */31764     , cAdd        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* ADD( % & )@C */
-    /* 187	*/ {{2,/*20,39      */39956     , cAdd        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* ADD( % z@C )@C */
-    /* 188	*/ {{2,/*31,378     */387103    , cAdd        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* ADD( & MUL( -2 % )@C )@C */
-    /* 189	*/ {{2,/*31,383     */392223    , cAdd        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* ADD( & MUL( 2 % )@C )@C */
-    /* 190	*/ {{2,/*392,47     */48520     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [x 2]) -1}) */
-    /* 191	*/ {{2,/*404,88     */90516     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [x MIN( % & )@C]) (cAdd {(cMul (cPow [x (cAdd {% -MIN( % & )@C@C})]) <1>) (cMul (cPow [x (cAdd {& -MIN( % & )@C@C})]) <2>)})}) */
-    /* 192	*/ {{2,/*517,413    */423429    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {POW( % & )@C (cPow [(cMul  <1>) &])}) */
-    /* 193	*/ {{2,/*517,427    */437765    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {POW( % & )@C (cPow [% (cAdd  <1>)])}) */
-    /* 194	*/ {{2,/*528,47     */48656     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAsin [(cMul  <1>)]) -1}) */
-    /* 195	*/ {{2,/*528,56     */57872     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAsin [(cMul  <1>)]) -1i}) */
-    /* 196	*/ {{2,/*528,57     */58896     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAsin [(cMul  <1>)]) 1i}) */
-    /* 197	*/ {{2,/*531,47     */48659     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAsinh [(cMul  <1>)]) -1}) */
-    /* 198	*/ {{2,/*531,56     */57875     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAsinh [(cMul  <1>)]) -1i}) */
-    /* 199	*/ {{2,/*531,57     */58899     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAsinh [(cMul  <1>)]) 1i}) */
-    /* 200	*/ {{2,/*47,157     */160815    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cAdd  <1>)}) */
-    /* 201	*/ {{2,/*47,392     */401455    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cPow [x 2])}) */
-    /* 202	*/ {{2,/*47,541     */554031    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cCeil [(cMul  <1>)])}) */
-    /* 203	*/ {{2,/*47,549     */562223    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cCos [(cAdd  <1>)])}) */
-    /* 204	*/ {{2,/*47,569     */582703    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cFloor [(cMul  <1>)])}) */
-    /* 205	*/ {{2,/*104,408    */417896    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAdd {1 x})@D4 (cPow [(cAdd {1 (cMul {-1 x})}) -1])@D4}) */
-    /* 206	*/ {{2,/*606,10     */10846     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {LOG( % )@C y}) */
-    /* 207	*/ {{2,/*655,56     */57999     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cTan [(cMul  <1>)]) -1i}) */
-    /* 208	*/ {{2,/*655,57     */59023     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cTan [(cMul  <1>)]) 1i}) */
-    /* 209	*/ {{2,/*663,56     */58007     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cTanh [(cMul  <1>)]) -1i}) */
-    /* 210	*/ {{2,/*663,57     */59031     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cTanh [(cMul  <1>)]) 1i}) */
-    /* 211	*/ {{2,/*689,10     */10929     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cNot [x]) y}) */
-    /* 212	*/ {{2,/*713,10     */10953     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cNotNot [x]) y}) */
-    /* 213	*/ {{2,/*47,0       */47        , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 x}) */
-    /* 214	*/ {{2,/*538,60     */61978     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAtanh [x]) 2}) */
-    /* 215	*/ {{2,/*0,520      */532480    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x POW( a@C /%@C )@C}) */
-    /* 216	*/ {{2,/*10,38      */38922     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {y z}) */
-    /* 217	*/ {{2,/*10,519     */531466    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {y POW( z@C /&@C )@C}) */
-    /* 218	*/ {{2,/*39,422     */432167    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {z@C (cPow [y &@E])}) */
-    /* 219	*/ {{2,/*44,418     */428076    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {a@C (cPow [x %@E])}) */
-    /* 220	*/ {{2,/*47,631     */646191    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cSin [(cAdd  <1>)])}) */
-    /* 221	*/ {{2,/*47,637     */652335    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cSin [(cMul  <1>)])}) */
-    /* 222	*/ {{2,/*47,663     */678959    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cTanh [(cMul  <1>)])}) */
-    /* 223	*/ {{2,/*60,393     */402492    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {2 (cPow [(cAdd {(cPow [x -1]) 1}) -1])}) */
-    /* 224	*/ {{2,/*60,429     */439356    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {2 (cPow [(cAdd {x -1}) -1])}) */
-    /* 225	*/ {{2,/*106,430    */440426    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAdd {x -1}) (cPow [(cAdd {x 1}) -1])}) */
-    /* 226	*/ {{2,/*60,431     */441404    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {2 (cPow [(cAdd {(cPow [% (cMul {x -1})]) -1}) -1])}) */
-    /* 227	*/ {{2,/*60,397     */406588    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {2 (cPow [(cAdd {(cPow [% x]) 1}) -1])}) */
-    /* 228	*/ {{2,/*0,47       */48128     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x -1}) */
-    /* 229	*/ {{2,/*0,437      */447488    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x (cPow [(cMul  <1>) -1])}) */
-    /* 230	*/ {{2,/*442,444    */455098    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [z (cAdd  <1>)]) (cPow [2.718281828459045090795598298427648842335 (cMul  <2>)])}) */
-    /* 231	*/ {{2,/*410,60     */61850     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [(cAdd {(cExp [(cMul -2 <1>)]) 1}) -1]) 2}) */
-    /* 232	*/ {{2,/*517,421    */431621    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {POW( % & )@C (cPow [x LOG( % )@C])}) */
-    /* 233	*/ {{2,/*62,442     */452670    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {2.718281828459045090795598298427648842335 (cPow [z (cAdd  <1>)])}) */
-    /* 234	*/ {{2,/*642,56     */57986     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSinh [(cMul  <1>)]) -1i}) */
-    /* 235	*/ {{2,/*642,57     */59010     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSinh [(cMul  <1>)]) 1i}) */
-    /* 236	*/ {{2,/*47,642     */657455    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cSinh [(cMul  <1>)])}) */
-    /* 237	*/ {{2,/*0,398      */407552    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x (cPow [(cAdd {1 (cMul {-1 (cPow [x 2])})}) -0.5])}) */
-    /* 238	*/ {{2,/*637,56     */57981     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSin [(cMul  <1>)]) -1i}) */
-    /* 239	*/ {{2,/*637,57     */59005     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSin [(cMul  <1>)]) 1i}) */
-    /* 240	*/ {{2,/*47,655     */670767    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cTan [(cMul  <1>)])}) */
-    /* 241	*/ {{2,/*0,405      */414720    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x (cPow [y -1])}) */
-    /* 242	*/ {{2,/*0,648      */663552    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x SQRT( % )@C}) */
-    /* 243	*/ {{2,/*10,379     */388106    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {y MUL( 0.5 MUL( & /SQRT( % )@C@C )@C )@C}) */
-    /* 244	*/ {{2,/*20,135     */138260    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {% (cAdd {(cMul  <1>) (cMul -1 <2>)})}) */
-    /* 245	*/ {{2,/*20,138     */141332    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {% (cAdd {1 (cMul -1 <2>)})}) */
-    /* 246	*/ {{2,/*21,392     */401429    , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {%@P (cPow [x 2])}) */
-    /* 247	*/ {{3,/*31,0,10    */10485791  , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {& x y}) */
-    /* 248	*/ {{2,/*424,381    */390568    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [y 2]) MUL( MUL( -0.25 /%@C )@C POW( & 2 )@C )@C}) */
-    /* 249	*/ {{2,/*10,31      */31754     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {y &}) */
-    /* 250	*/ {{2,/*21,100     */102421    , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {%@P (cAdd {(cPow [x 2]) (cPow [y 2])})}) */
-    /* 251	*/ {{2,/*20,433     */443412    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {% (cPow [(cAdd {x y}) 2])}) */
-    /* 252	*/ {{2,/*20,417     */427028    , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {% (cPow [x y])}) */
-    /* 253	*/ {{3,/*35,0,10    */10485795  , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {&@P x y}) */
-    /* 254	*/ {{3,/*188,0,10   */10485948  , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {ADD( & MUL( -2 % )@C )@C x y}) */
-    /* 255	*/ {{2,/*20,434     */444436    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {% (cPow [(cAdd {x (cMul {-1 y})}) 2])}) */
-    /* 256	*/ {{3,/*36,0,10    */10485796  , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {&@N x y}) */
-    /* 257	*/ {{2,/*47,10      */10287     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 y}) */
-    /* 258	*/ {{3,/*189,0,10   */10485949  , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {ADD( & MUL( 2 % )@C )@C x y}) */
-    /* 259	*/ {{2,/*60,10      */10300     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {2 y}) */
-    /* 260	*/ {{2,/*20,440     */450580    , cMul        ,SelectedParams  ,0, 0}, 0, 0x14}, /* (cMul {% (cPow [x (cMul {& y})])}) */
-    /* 261	*/ {{2,/*20,446     */456724    , cMul        ,SelectedParams  ,0, 0}, 0, 0x10}, /* (cMul {% (cPow [& y])}) */
-    /* 262	*/ {{2,/*31,10      */10271     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {& y}) */
-    /* 263	*/ {{2,/*389,10     */10629     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {MUL( & 2 )@C y}) */
-    /* 264	*/ {{1,/*47         */47        , cMul        ,SelectedParams  ,1, 0}, 0, 0x0}, /* (cMul {-1 <1>}) */
-    /* 265	*/ {{2,/*68,0       */68        , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-%@C x}) */
-    /* 266	*/ {{2,/*458,121    */124362    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [y x]) (cAdd {(cMul (cPow [y (cAdd  <2>)]) <3>) 1})}) */
-    /* 267	*/ {{2,/*458,166    */170442    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [y x]) (cAdd (cMul (cPow [y (cAdd  <2>)]) <3>) <1>)}) */
-    /* 268	*/ {{2,/*458,170    */174538    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [y x]) (cAdd (cPow [y (cAdd  <2>)]) <1>)}) */
-    /* 269	*/ {{2,/*0,10       */10240     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x y}) */
-    /* 270	*/ {{2,/*47,469     */480303    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cPow [(cCos [x]) 2])}) */
-    /* 271	*/ {{2,/*47,473     */484399    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cPow [(cSin [x]) 2])}) */
-    /* 272	*/ {{2,/*544,546    */559648    , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {(cCos [x]) (cCos [y])}) */
-    /* 273	*/ {{3,/*544,546,47 */49842720  , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {(cCos [x]) (cCos [y]) -1}) */
-    /* 274	*/ {{2,/*544,624    */639520    , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {(cCos [x]) (cSin [y])}) */
-    /* 275	*/ {{3,/*544,624,47 */49922592  , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {(cCos [x]) (cSin [y]) -1}) */
-    /* 276	*/ {{2,/*544,20     */21024     , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {(cCos [x]) %}) */
-    /* 277	*/ {{2,/*544,31     */32288     , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {(cCos [x]) &}) */
-    /* 278	*/ {{2,/*622,546    */559726    , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {(cSin [x]) (cCos [y])}) */
-    /* 279	*/ {{2,/*629,620    */635509    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSin [(cAdd {x ATAN( % )@C})]) SEC( ATAN( % )@C )@C}) */
-    /* 280	*/ {{2,/*630,385    */394870    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSin [(cAdd {x ATAN2( & % )@C})]) MUL( % SEC( ATAN2( & % )@C )@C )@C}) */
-    /* 281	*/ {{2,/*622,624    */639598    , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {(cSin [x]) (cSin [y])}) */
-    /* 282	*/ {{2,/*47,476     */487471    , cMul        ,SelectedParams  ,0, 0}, 0, 0x6}, /* (cMul {-1 (cPow [/&@C x])}) */
-    /* 283	*/ {{2,/*47,547     */560175    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cCos [(cAdd {x (cMul {-1 y})})])}) */
-    /* 284	*/ {{2,/*557,60     */61997     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cCosh [(cLog [(cPow [& x])])]) 2}) */
-    /* 285	*/ {{3,/*622,624,47 */49922670  , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {(cSin [x]) (cSin [y]) -1}) */
-    /* 286	*/ {{2,/*627,649    */665203    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSin [(cAdd {x 0.7853981633974482789994908671360462903976})]) SQRT( 2 )@C}) */
-    /* 287	*/ {{2,/*622,20     */21102     , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {(cSin [x]) %}) */
-    /* 288	*/ {{2,/*628,384    */393844    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSin [(cAdd {x ATAN( /%@C )@C})]) MUL( % SEC( ATAN( /%@C )@C )@C )@C}) */
-    /* 289	*/ {{2,/*645,60     */62085     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSinh [(cLog [(cPow [& x])])]) 2}) */
-    /* 290	*/ {{2,/*47,477     */488495    , cMul        ,SelectedParams  ,0, 0}, 0, 0x6}, /* (cMul {-1 (cPow [& x])}) */
-    /* 291	*/ {{2,/*640,46     */47744     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSinh [(cMul {x LOG( & )@C})]) -2}) */
-    /* 292	*/ {{3,/*0,606,53   */56195072  , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x LOG( % )@C 0.5}) */
-    /* 293	*/ {{2,/*0,607      */621568    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x LOG( & )@C}) */
-    /* 294	*/ {{2,/*10,43      */44042     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {y a}) */
-    /* 295	*/ {{2,/*20,477     */488468    , cMul        ,SelectedParams  ,0, 0}, 0, 0x7}, /* (cMul {% (cPow [& x])}) */
-    /* 296	*/ {{2,/*68,476     */487492    , cMul        ,SelectedParams  ,0, 0}, 0, 0x7}, /* (cMul {-%@C (cPow [/&@C x])}) */
-    /* 297	*/ {{2,/*480,47     */48608     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [/2.718281828459045090795598298427648842335@C x]) -1}) */
-    /* 298	*/ {{2,/*479,47     */48607     , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {(cPow [2.718281828459045090795598298427648842335 x]) -1}) */
-    /* 299	*/ {{2,/*523,68     */70155     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAbs [x]) -%@C}) */
-    /* 300	*/ {{2,/*559,47     */48687     , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {(cCosh [x]) -1}) */
-    /* 301	*/ {{2,/*636,376    */385660    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSin [(cMul {x 2})]) MUL( % 0.5 )@C}) */
-    /* 302	*/ {{3,/*640,60,20  */21033600  , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSinh [(cMul {x LOG( & )@C})]) 2 %}) */
-    /* 303	*/ {{2,/*0,157      */160768    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x (cAdd  <1>)}) */
-    /* 304	*/ {{2,/*20,476     */487444    , cMul        ,SelectedParams  ,0, 0}, 0, 0x7}, /* (cMul {% (cPow [/&@C x])}) */
-    /* 305	*/ {{2,/*523,20     */21003     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAbs [x]) %}) */
-    /* 306	*/ {{3,/*554,60,20  */21033514  , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cCosh [(cMul {x LOG( & )@C})]) 2 %}) */
-    /* 307	*/ {{2,/*47,559     */572463    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cCosh [x])}) */
-    /* 308	*/ {{2,/*47,647     */662575    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cSinh [x])}) */
-    /* 309	*/ {{2,/*480,47     */48608     , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {(cPow [/2.718281828459045090795598298427648842335@C x]) -1}) */
-    /* 310	*/ {{2,/*647,47     */48775     , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {(cSinh [x]) -1}) */
-    /* 311	*/ {{2,/*47,0       */47        , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {-1 x}) */
-    /* 312	*/ {{2,/*47,392     */401455    , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {-1 (cPow [x 2])}) */
-    /* 313	*/ {{3,/*0,53,72    */75551744  , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x 0.5 /%@C}) */
-    /* 314	*/ {{2,/*0,706      */722944    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x (cAnd  <1>)}) */
-    /* 315	*/ {{2,/*20,0       */20        , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {% x}) */
-    /* 316	*/ {{2,/*47,463     */474159    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cPow [(cAdd {x MUL( % -0.5 )@C}) 2])}) */
-    /* 317	*/ {{2,/*31,158     */161823    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {& (cAdd  <2>)}) */
-    /* 318	*/ {{2,/*31,157     */160799    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {& (cAdd  <1>)}) */
-    /* 319	*/ {{2,/*38,37      */37926     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {z b}) */
-    /* 320	*/ {{2,/*158,420    */430238    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAdd  <2>) (cPow [x -1])}) */
-    /* 321	*/ {{2,/*157,420    */430237    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAdd  <1>) (cPow [x -1])}) */
-    /* 322	*/ {{2,/*417,20     */20897     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [x y]) %}) */
-    /* 323	*/ {{3,/*38,601,76  */80307238  , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {z (cLog [x]) /LOG( & )@C@C}) */
-    /* 324	*/ {{2,/*446,47     */48574     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [& y]) -1}) */
-    /* 325	*/ {{2,/*20,492     */503828    , cMul        ,SelectedParams  ,0, 0}, 0, 0x1}, /* (cMul {% (cPow [x@P z])}) */
-    /* 326	*/ {{2,/*601,72     */74329     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cLog [x]) /%@C}) */
-    /* 327	*/ {{2,/*636,53     */54908     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSin [(cMul {x 2})]) 0.5}) */
-    /* 328	*/ {{2,/*0,60       */61440     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x 2}) */
-    /* 329	*/ {{2,/*20,0       */20        , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {% x}) */
-    /* 330	*/ {{0,/*           */0         , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul  <1>) */
-    /* 331	*/ {{0,/*           */0         , cMul        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cMul  <2>) */
-    /* 332	*/ {{0,/*           */0         , cMul        ,AnyParams       ,3, 0}, 0, 0x0}, /* (cMul  <3>) */
-    /* 333	*/ {{1,/*46         */46        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul -2 <1>) */
-    /* 334	*/ {{1,/*47         */47        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul -1 <1>) */
-    /* 335	*/ {{1,/*56         */56        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul -1i <1>) */
-    /* 336	*/ {{1,/*57         */57        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul 1i <1>) */
-    /* 337	*/ {{1,/*2          */2         , cMul        ,AnyParams       ,1, 0}, 0, 0x4}, /* (cMul x@P <1>) */
-    /* 338	*/ {{1,/*2          */2         , cMul        ,AnyParams       ,2, 0}, 0, 0x4}, /* (cMul x@P <2>) */
-    /* 339	*/ {{1,/*3          */3         , cMul        ,AnyParams       ,1, 0}, 0, 0x4}, /* (cMul x@N@V <1>) */
-    /* 340	*/ {{1,/*3          */3         , cMul        ,AnyParams       ,2, 0}, 0, 0x4}, /* (cMul x@N@V <2>) */
-    /* 341	*/ {{1,/*47         */47        , cMul        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cMul -1 <2>) */
-    /* 342	*/ {{2,/*8,17       */17416     , cMul        ,AnyParams       ,1, Oneness_NotOne}, 0, 0x0}, /* (cMul x@M y@M <1>) */
-    /* 343	*/ {{1,/*19         */19        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul %@N <1>) */
-    /* 344	*/ {{1,/*68         */68        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul -%@C <1>) */
-    /* 345	*/ {{1,/*21         */21        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul %@P <1>) */
-    /* 346	*/ {{2,/*74,601     */615498    , cMul        ,AnyParams       ,1, 0}, 0, 0x1}, /* (cMul /LOG( % )@C@C (cLog [x]) <1>) */
-    /* 347	*/ {{1,/*420        */420       , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul (cPow [x -1]) <1>) */
-    /* 348	*/ {{1,/*406        */406       , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul (cPow [% y]) <1>) */
-    /* 349	*/ {{1,/*438        */438       , cMul        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cMul (cPow [(cLog [z]) -1]) <2>) */
-    /* 350	*/ {{2,/*438,601    */615862    , cMul        ,AnyParams       ,1, 0}, 0, 0x16}, /* (cMul (cPow [(cLog [z]) -1]) (cLog [x]) <1>) */
-    /* 351	*/ {{1,/*523        */523       , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul (cAbs [x]) <1>) */
-    /* 352	*/ {{1,/*601        */601       , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul (cLog [x]) <1>) */
-    /* 353	*/ {{1,/*606        */606       , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul LOG( % )@C <1>) */
-    /* 354	*/ {{1,/*0          */0         , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul x <1>) */
-    /* 355	*/ {{1,/*38         */38        , cMul        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cMul z <2>) */
-    /* 356	*/ {{1,/*38         */38        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul z <1>) */
-    /* 357	*/ {{2,/*42,45      */46122     , cMul        ,AnyParams       ,2, Oneness_NotOne}, 0, 0x0}, /* (cMul z@M a@M <2>) */
-    /* 358	*/ {{1,/*45         */45        , cMul        ,AnyParams       ,1, Oneness_NotOne}, 0, 0x0}, /* (cMul a@M <1>) */
-    /* 359	*/ {{1,/*399        */399       , cMul        ,AnyParams       ,1, 0}, 0, 0x4}, /* (cMul (cPow [x %@I@P]) <1>) */
-    /* 360	*/ {{1,/*400        */400       , cMul        ,AnyParams       ,2, 0}, 0, 0x4}, /* (cMul (cPow [x &@I]) <2>) */
-    /* 361	*/ {{1,/*401        */401       , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul (cPow [x (cAdd {% -MIN( % & )@C@C})]) <1>) */
-    /* 362	*/ {{1,/*402        */402       , cMul        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cMul (cPow [x (cAdd {& -MIN( % & )@C@C})]) <2>) */
-    /* 363	*/ {{1,/*21         */21        , cMul        ,AnyParams       ,1, 0}, 0, 0x1}, /* (cMul %@P <1>) */
-    /* 364	*/ {{1,/*68         */68        , cMul        ,AnyParams       ,2, 0}, 0, 0x1}, /* (cMul -%@C <2>) */
-    /* 365	*/ {{1,/*458        */458       , cMul        ,AnyParams       ,1, 0}, 0, 0x12}, /* (cMul (cPow [y x]) <1>) */
-    /* 366	*/ {{1,/*459        */459       , cMul        ,AnyParams       ,3, 0}, 0, 0x0}, /* (cMul (cPow [y (cAdd  <2>)]) <3>) */
-    /* 367	*/ {{1,/*460        */460       , cMul        ,AnyParams       ,3, 0}, 0, 0x12}, /* (cMul (cPow [y (cAdd x <2>)]) <3>) */
-    /* 368	*/ {{1,/*0          */0         , cMul        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cMul x <2>) */
-    /* 369	*/ {{1,/*0          */0         , cMul        ,AnyParams       ,3, 0}, 0, 0x0}, /* (cMul x <3>) */
-    /* 370	*/ {{1,/*26         */26        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul %@M <1>) */
-    /* 371	*/ {{1,/*20         */20        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul % <1>) */
-    /* 372	*/ {{2,/*20,31      */31764     , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul % & <1>) */
-    /* 373	*/ {{1,/*31         */31        , cMul        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cMul & <2>) */
-    /* 374	*/ {{1,/*668        */668       , cMul        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cMul DIV( & % )@C <2>) */
-    /* 375	*/ {{2,/*42,45      */46122     , cMul        ,AnyParams       ,1, Oneness_NotOne}, 0, 0x0}, /* (cMul z@M a@M <1>) */
-    /* 376	*/ {{2,/*20,53      */54292     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( % 0.5 )@C */
-    /* 377	*/ {{2,/*31,53      */54303     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( & 0.5 )@C */
-    /* 378	*/ {{2,/*46,20      */20526     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( -2 % )@C */
-    /* 379	*/ {{2,/*53,380     */389173    , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( 0.5 MUL( & /SQRT( % )@C@C )@C )@C */
-    /* 380	*/ {{2,/*31,77      */78879     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( & /SQRT( % )@C@C )@C */
-    /* 381	*/ {{2,/*382,518    */530814    , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( MUL( -0.25 /%@C )@C POW( & 2 )@C )@C */
-    /* 382	*/ {{2,/*49,72      */73777     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( -0.25 /%@C )@C */
-    /* 383	*/ {{2,/*60,20      */20540     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( 2 % )@C */
-    /* 384	*/ {{2,/*20,619     */633876    , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( % SEC( ATAN( /%@C )@C )@C )@C */
-    /* 385	*/ {{2,/*20,621     */635924    , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( % SEC( ATAN2( & % )@C )@C )@C */
-    /* 386	*/ {{2,/*20,48      */49172     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( % -0.5 )@C */
-    /* 387	*/ {{2,/*20,31      */31764     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( % & )@C */
-    /* 388	*/ {{2,/*20,39      */39956     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( % z@C )@C */
-    /* 389	*/ {{2,/*31,60      */61471     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( & 2 )@C */
-    /* 390	*/ {{2,/*53,72      */73781     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( 0.5 /%@C )@C */
-    /* 391	*/ {{2,/*79,53      */54351     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cAdd {(cMul {(cPow [x 2]) -1}) 1}) 0.5]) */
-    /* 392	*/ {{2,/*0,60       */61440     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x 2]) */
-    /* 393	*/ {{2,/*98,47      */48226     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cPow [x -1]) 1}) -1]) */
-    /* 394	*/ {{2,/*81,48      */49233     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {1 (cPow [x 2])}) -0.5]) */
-    /* 395	*/ {{2,/*114,53     */54386     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cPow [x 2]) -1}) 0.5]) */
-    /* 396	*/ {{2,/*89,53      */54361     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cPow [x 2]) 1}) 0.5]) */
-    /* 397	*/ {{2,/*110,47     */48238     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cPow [% x]) 1}) -1]) */
-    /* 398	*/ {{2,/*90,48      */49242     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {1 (cMul {-1 (cPow [x 2])})}) -0.5]) */
-    /* 399	*/ {{2,/*0,24       */24576     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x %@I@P]) */
-    /* 400	*/ {{2,/*0,34       */34816     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x &@I]) */
-    /* 401	*/ {{2,/*0,117      */119808    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x (cAdd {% -MIN( % & )@C@C})]) */
-    /* 402	*/ {{2,/*0,118      */120832    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x (cAdd {& -MIN( % & )@C@C})]) */
-    /* 403	*/ {{2,/*0,259      */265216    , cPow        ,PositionalParams,0, 0}, 0, 0x12}, /* (cPow [x (cMul {2 y})]) */
-    /* 404	*/ {{2,/*0,618      */632832    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x MIN( % & )@C]) */
-    /* 405	*/ {{2,/*10,47      */48138     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [y -1]) */
-    /* 406	*/ {{2,/*20,10      */10260     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [% y]) */
-    /* 407	*/ {{2,/*103,53     */54375     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cAdd {-1 (cPow [x 2])}) 0.5]) */
-    /* 408	*/ {{2,/*105,47     */48233     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cAdd {1 (cMul {-1 x})}) -1]) */
-    /* 409	*/ {{2,/*120,60     */61560     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cMul {x SQRT( % )@C}) (cMul {y MUL( 0.5 MUL( & /SQRT( % )@C@C )@C )@C})}) 2]) */
-    /* 410	*/ {{2,/*101,47     */48229     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cExp [(cMul -2 <1>)]) 1}) -1]) */
-    /* 411	*/ {{2,/*215,376    */385239    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cMul {x POW( a@C /%@C )@C}) MUL( % 0.5 )@C]) */
-    /* 412	*/ {{2,/*217,377    */386265    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cMul {y POW( z@C /&@C )@C}) MUL( & 0.5 )@C]) */
-    /* 413	*/ {{2,/*330,31     */32074     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cMul  <1>) &]) */
-    /* 414	*/ {{2,/*0,14       */14336     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x y@O]) */
-    /* 415	*/ {{2,/*0,15       */15360     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x y@F]) */
-    /* 416	*/ {{2,/*2,10       */10242     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x@P y]) */
-    /* 417	*/ {{2,/*0,10       */10240     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x y]) */
-    /* 418	*/ {{2,/*0,22       */22528     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x %@E]) */
-    /* 419	*/ {{2,/*0,376      */385024    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x MUL( % 0.5 )@C]) */
-    /* 420	*/ {{2,/*0,47       */48128     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x -1]) */
-    /* 421	*/ {{2,/*0,606      */620544    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x LOG( % )@C]) */
-    /* 422	*/ {{2,/*10,32      */32778     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [y &@E]) */
-    /* 423	*/ {{2,/*10,377     */386058    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [y MUL( & 0.5 )@C]) */
-    /* 424	*/ {{2,/*10,60      */61450     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [y 2]) */
-    /* 425	*/ {{2,/*20,0       */20        , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [% x]) */
-    /* 426	*/ {{2,/*20,38      */38932     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [% z]) */
-    /* 427	*/ {{2,/*20,157     */160788    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [% (cAdd  <1>)]) */
-    /* 428	*/ {{2,/*31,38      */38943     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [& z]) */
-    /* 429	*/ {{2,/*106,47     */48234     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {x -1}) -1]) */
-    /* 430	*/ {{2,/*107,47     */48235     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {x 1}) -1]) */
-    /* 431	*/ {{2,/*109,47     */48237     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cPow [% (cMul {x -1})]) -1}) -1]) */
-    /* 432	*/ {{2,/*20,228     */233492    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [% (cMul {x -1})]) */
-    /* 433	*/ {{2,/*112,60     */61552     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {x y}) 2]) */
-    /* 434	*/ {{2,/*115,60     */61555     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {x (cMul {-1 y})}) 2]) */
-    /* 435	*/ {{2,/*96,60      */61536     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cPow [x y]) MUL( % 0.5 )@C}) 2]) */
-    /* 436	*/ {{2,/*185,10     */10425     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [ADD( % 1 )@C y]) */
-    /* 437	*/ {{2,/*330,47     */48458     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cMul  <1>) -1]) */
-    /* 438	*/ {{2,/*603,47     */48731     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cLog [z]) -1]) */
-    /* 439	*/ {{2,/*0,249      */254976    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x (cMul {y &})]) */
-    /* 440	*/ {{2,/*0,262      */268288    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x (cMul {& y})]) */
-    /* 441	*/ {{2,/*0,263      */269312    , cPow        ,PositionalParams,0, 0}, 0, 0x14}, /* (cPow [x (cMul {MUL( & 2 )@C y})]) */
-    /* 442	*/ {{2,/*38,157     */160806    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [z (cAdd  <1>)]) */
-    /* 443	*/ {{2,/*58,10      */10298     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [1 y]) */
-    /* 444	*/ {{2,/*62,331     */339006    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [2.718281828459045090795598298427648842335 (cMul  <2>)]) */
-    /* 445	*/ {{2,/*99,60      */61539     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cPow [x (cMul {y &})]) MUL( % 0.5 )@C}) 2]) */
-    /* 446	*/ {{2,/*31,10      */10271     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [& y]) */
-    /* 447	*/ {{2,/*144,60     */61584     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cPow [& y]) MUL( % 0.5 )@C}) 2]) */
-    /* 448	*/ {{2,/*149,53     */54421     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {1 (cPow [(cAdd  <1>) 2])}) 0.5]) */
-    /* 449	*/ {{2,/*157,60     */61597     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd  <1>) 2]) */
-    /* 450	*/ {{2,/*518,10     */10758     , cPow        ,PositionalParams,0, 0}, 0, 0x10}, /* (cPow [POW( & 2 )@C y]) */
-    /* 451	*/ {{2,/*62,530     */542782    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [2.718281828459045090795598298427648842335 (cAsinh [(cAdd  <1>)])]) */
-    /* 452	*/ {{2,/*75,530     */542795    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [/2.718281828459045090795598298427648842335@C (cAsinh [(cAdd  <1>)])]) */
-    /* 453	*/ {{2,/*128,47     */48256     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cMul {(cAdd  <2>) (cPow [x -1])}) (cMul  <1>)}) -1]) */
-    /* 454	*/ {{2,/*129,47     */48257     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cMul {(cAdd  <1>) (cPow [x -1])}) 1}) -1]) */
-    /* 455	*/ {{2,/*137,47     */48265     , cPow        ,PositionalParams,0, 0}, 0, 0x5}, /* (cPow [(cAdd {-1 (cPow [% x])}) -1]) */
-    /* 456	*/ {{2,/*81,53      */54353     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cAdd {1 (cPow [x 2])}) 0.5]) */
-    /* 457	*/ {{2,/*62,532     */544830    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [2.718281828459045090795598298427648842335 (cAsinh [x])]) */
-    /* 458	*/ {{2,/*10,0       */10        , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [y x]) */
-    /* 459	*/ {{2,/*10,158     */161802    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [y (cAdd  <2>)]) */
-    /* 460	*/ {{2,/*10,165     */168970    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [y (cAdd x <2>)]) */
-    /* 461	*/ {{2,/*10,0       */10        , cPow        ,PositionalParams,0, 0}, 0, 0x12}, /* (cPow [y x]) */
-    /* 462	*/ {{2,/*10,165     */168970    , cPow        ,PositionalParams,0, 0}, 0, 0x12}, /* (cPow [y (cAdd x <2>)]) */
-    /* 463	*/ {{2,/*123,60     */61563     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {x MUL( % -0.5 )@C}) 2]) */
-    /* 464	*/ {{2,/*151,47     */48279     , cPow        ,PositionalParams,0, 0}, 0, 0x5}, /* (cPow [(cAdd {1 (cPow [% x])}) -1]) */
-    /* 465	*/ {{2,/*332,47     */48460     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cMul  <3>) -1]) */
-    /* 466	*/ {{2,/*369,47     */48497     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cMul x <3>) -1]) */
-    /* 467	*/ {{2,/*551,47     */48679     , cPow        ,PositionalParams,0, 0}, 0, 0x5}, /* (cPow [(cCos [(cMul {-%@C x})]) -1]) */
-    /* 468	*/ {{2,/*544,60     */61984     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cCos [x]) 2]) */
-    /* 469	*/ {{2,/*544,60     */61984     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cCos [x]) 2]) */
-    /* 470	*/ {{2,/*559,20     */21039     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cCosh [x]) %]) */
-    /* 471	*/ {{2,/*559,185    */189999    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cCosh [x]) ADD( % 1 )@C]) */
-    /* 472	*/ {{2,/*622,60     */62062     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cSin [x]) 2]) */
-    /* 473	*/ {{2,/*622,60     */62062     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cSin [x]) 2]) */
-    /* 474	*/ {{2,/*0,60       */61440     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [x 2]) */
-    /* 475	*/ {{2,/*31,0       */31        , cPow        ,PositionalParams,0, 0}, 0, 0x6}, /* (cPow [& x]) */
-    /* 476	*/ {{2,/*73,0       */73        , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [/&@C x]) */
-    /* 477	*/ {{2,/*31,0       */31        , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [& x]) */
-    /* 478	*/ {{2,/*73,0       */73        , cPow        ,PositionalParams,0, 0}, 0, 0x6}, /* (cPow [/&@C x]) */
-    /* 479	*/ {{2,/*62,0       */62        , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [2.718281828459045090795598298427648842335 x]) */
-    /* 480	*/ {{2,/*75,0       */75        , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [/2.718281828459045090795598298427648842335@C x]) */
-    /* 481	*/ {{2,/*62,0       */62        , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [2.718281828459045090795598298427648842335 x]) */
-    /* 482	*/ {{2,/*75,0       */75        , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [/2.718281828459045090795598298427648842335@C x]) */
-    /* 483	*/ {{2,/*75,532     */544843    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [/2.718281828459045090795598298427648842335@C (cAsinh [x])]) */
-    /* 484	*/ {{2,/*124,60     */61564     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {x MUL( % 0.5 )@C}) 2]) */
-    /* 485	*/ {{2,/*167,47     */48295     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cAdd (cMul x <1>) <2>) -1]) */
-    /* 486	*/ {{2,/*171,47     */48299     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cAdd x <1>) -1]) */
-    /* 487	*/ {{2,/*331,47     */48459     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cMul  <2>) -1]) */
-    /* 488	*/ {{2,/*368,47     */48496     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cMul x <2>) -1]) */
-    /* 489	*/ {{2,/*0,10       */10240     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [x y]) */
-    /* 490	*/ {{2,/*0,38       */38912     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x z]) */
-    /* 491	*/ {{2,/*0,132      */135168    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x (cAdd {y z})]) */
-    /* 492	*/ {{2,/*2,38       */38914     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x@P z]) */
-    /* 493	*/ {{2,/*31,146     */149535    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [& (cAdd {y (cMul {z (cLog [x]) /LOG( & )@C@C})})]) */
-    /* 494	*/ {{2,/*544,47     */48672     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cCos [x]) -1]) */
-    /* 495	*/ {{2,/*544,47     */48672     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cCos [x]) -1]) */
-    /* 496	*/ {{2,/*553,47     */48681     , cPow        ,PositionalParams,0, 0}, 0, 0x1}, /* (cPow [(cCos [(cMul -%@C <1>)]) -1]) */
-    /* 497	*/ {{2,/*559,47     */48687     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cCosh [x]) -1]) */
-    /* 498	*/ {{2,/*559,47     */48687     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cCosh [x]) -1]) */
-    /* 499	*/ {{2,/*555,47     */48683     , cPow        ,PositionalParams,0, 0}, 0, 0x5}, /* (cPow [(cCosh [(cMul {-%@C x})]) -1]) */
-    /* 500	*/ {{2,/*601,47     */48729     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cLog [x]) -1]) */
-    /* 501	*/ {{2,/*608,47     */48736     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cLog10 [x]) -1]) */
-    /* 502	*/ {{2,/*609,47     */48737     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cLog2 [x]) -1]) */
-    /* 503	*/ {{2,/*0,47       */48128     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [x -1]) */
-    /* 504	*/ {{2,/*622,47     */48750     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cSin [x]) -1]) */
-    /* 505	*/ {{2,/*647,47     */48775     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cSinh [x]) -1]) */
-    /* 506	*/ {{2,/*650,47     */48778     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cTan [x]) -1]) */
-    /* 507	*/ {{2,/*650,47     */48778     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cTan [x]) -1]) */
-    /* 508	*/ {{2,/*659,47     */48787     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cTanh [x]) -1]) */
-    /* 509	*/ {{2,/*659,47     */48787     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cTanh [x]) -1]) */
-    /* 510	*/ {{2,/*661,47     */48789     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cTanh [(cMul {x LOG( % )@C 0.5})]) -1]) */
-    /* 511	*/ {{2,/*0,28       */28672     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x %@E@P]) */
-    /* 512	*/ {{2,/*0,29       */29696     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x %@O@P]) */
-    /* 513	*/ {{2,/*20,0       */20        , cPow        ,PositionalParams,0, 0}, 0, 0x1}, /* (cPow [% x]) */
-    /* 514	*/ {{2,/*21,0       */21        , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [%@P x]) */
-    /* 515	*/ {{2,/*20,10      */10260     , cPow        ,PositionalParams,0, 0}, 0, 0x1}, /* (cPow [% y]) */
-    /* 516	*/ {{2,/*7,10       */10247     , cPow        ,PositionalParams,0, 0}, Sign_Positive, 0x0}, /* (cPow [x y])@P */
-    /* 517	*/ {{2,/*20,31      */31764     , cPow        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* POW( % & )@C */
-    /* 518	*/ {{2,/*31,60      */61471     , cPow        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* POW( & 2 )@C */
-    /* 519	*/ {{2,/*39,73      */74791     , cPow        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* POW( z@C /&@C )@C */
-    /* 520	*/ {{2,/*44,72      */73772     , cPow        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* POW( a@C /%@C )@C */
-    /* 521	*/ {{2,/*376,60     */61816     , cPow        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* POW( MUL( % 0.5 )@C 2 )@C */
-    /* 522	*/ {{2,/*31,72      */73759     , cPow        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* POW( & /%@C )@C */
-    /* 523	*/ {{1,/*0          */0         , cAbs        ,PositionalParams,0, 0}, 0, 0x0}, /* (cAbs [x]) */
-    /* 524	*/ {{1,/*10         */10        , cAbs        ,PositionalParams,0, 0}, 0, 0x0}, /* (cAbs [y]) */
-    /* 525	*/ {{1,/*269        */269       , cAbs        ,PositionalParams,0, 0}, 0, 0x0}, /* (cAbs [(cMul {x y})]) */
-    /* 526	*/ {{1,/*0          */0         , cAcos       ,PositionalParams,0, 0}, 0, 0x0}, /* (cAcos [x]) */
-    /* 527	*/ {{1,/*0          */0         , cAcosh      ,PositionalParams,0, 0}, 0, 0x0}, /* (cAcosh [x]) */
-    /* 528	*/ {{1,/*330        */330       , cAsin       ,PositionalParams,0, 0}, 0, 0x0}, /* (cAsin [(cMul  <1>)]) */
-    /* 529	*/ {{1,/*0          */0         , cAsin       ,PositionalParams,0, 0}, 0, 0x0}, /* (cAsin [x]) */
-    /* 530	*/ {{1,/*157        */157       , cAsinh      ,PositionalParams,0, 0}, 0, 0x0}, /* (cAsinh [(cAdd  <1>)]) */
-    /* 531	*/ {{1,/*330        */330       , cAsinh      ,PositionalParams,0, 0}, 0, 0x0}, /* (cAsinh [(cMul  <1>)]) */
-    /* 532	*/ {{1,/*0          */0         , cAsinh      ,PositionalParams,0, 0}, 0, 0x0}, /* (cAsinh [x]) */
-    /* 533	*/ {{1,/*0          */0         , cAtan       ,PositionalParams,0, 0}, 0, 0x0}, /* (cAtan [x]) */
-    /* 534	*/ {{1,/*72         */72        , cAtan       ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* ATAN( /%@C )@C */
-    /* 535	*/ {{1,/*20         */20        , cAtan       ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* ATAN( % )@C */
-    /* 536	*/ {{2,/*0,10       */10240     , cAtan2      ,PositionalParams,0, 0}, 0, 0x0}, /* (cAtan2 [x y]) */
-    /* 537	*/ {{2,/*31,20      */20511     , cAtan2      ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* ATAN2( & % )@C */
-    /* 538	*/ {{1,/*0          */0         , cAtanh      ,PositionalParams,0, 0}, 0, 0x0}, /* (cAtanh [x]) */
-    /* 539	*/ {{1,/*92         */92        , cCeil       ,PositionalParams,0, 0}, 0, 0x0}, /* (cCeil [(cAdd {x -0.5})]) */
-    /* 540	*/ {{1,/*157        */157       , cCeil       ,PositionalParams,0, 0}, 0, 0x0}, /* (cCeil [(cAdd  <1>)]) */
-    /* 541	*/ {{1,/*330        */330       , cCeil       ,PositionalParams,0, 0}, 0, 0x0}, /* (cCeil [(cMul  <1>)]) */
-    /* 542	*/ {{1,/*0          */0         , cCeil       ,PositionalParams,0, 0}, 0, 0x4}, /* (cCeil [x]) */
-    /* 543	*/ {{1,/*0          */0         , cCeil       ,PositionalParams,0, 0}, 0, 0x0}, /* (cCeil [x]) */
-    /* 544	*/ {{1,/*0          */0         , cCos        ,PositionalParams,0, 0}, 0, 0x0}, /* (cCos [x]) */
-    /* 545	*/ {{1,/*9          */9         , cCos        ,PositionalParams,0, 0}, 0, 0x4}, /* (cCos [x@H]) */
-    /* 546	*/ {{1,/*10         */10        , cCos        ,PositionalParams,0, 0}, 0, 0x0}, /* (cCos [y]) */
-    /* 547	*/ {{1,/*115        */115       , cCos        ,PositionalParams,0, 0}, 0, 0x0}, /* (cCos [(cAdd {x (cMul {-1 y})})]) */
-    /* 548	*/ {{1,/*112        */112       , cCos        ,PositionalParams,0, 0}, 0, 0x0}, /* (cCos [(cAdd {x y})]) */
-    /* 549	*/ {{1,/*157        */157       , cCos        ,PositionalParams,0, 0}, 0, 0x0}, /* (cCos [(cAdd  <1>)]) */
-    /* 550	*/ {{1,/*0          */0         , cCos        ,PositionalParams,0, 0}, 0, 0x4}, /* (cCos [x]) */
-    /* 551	*/ {{1,/*265        */265       , cCos        ,PositionalParams,0, 0}, 0, 0x0}, /* (cCos [(cMul {-%@C x})]) */
-    /* 552	*/ {{1,/*330        */330       , cCos        ,PositionalParams,0, 0}, 0, 0x0}, /* (cCos [(cMul  <1>)]) */
-    /* 553	*/ {{1,/*344        */344       , cCos        ,PositionalParams,0, 0}, 0, 0x0}, /* (cCos [(cMul -%@C <1>)]) */
-    /* 554	*/ {{1,/*293        */293       , cCosh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cCosh [(cMul {x LOG( & )@C})]) */
-    /* 555	*/ {{1,/*265        */265       , cCosh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cCosh [(cMul {-%@C x})]) */
-    /* 556	*/ {{1,/*330        */330       , cCosh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cCosh [(cMul  <1>)]) */
-    /* 557	*/ {{1,/*605        */605       , cCosh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cCosh [(cLog [(cPow [& x])])]) */
-    /* 558	*/ {{1,/*0          */0         , cCosh       ,PositionalParams,0, 0}, 0, 0x4}, /* (cCosh [x]) */
-    /* 559	*/ {{1,/*0          */0         , cCosh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cCosh [x]) */
-    /* 560	*/ {{1,/*0          */0         , cExp        ,PositionalParams,0, 0}, 0, 0x0}, /* (cExp [x]) */
-    /* 561	*/ {{1,/*10         */10        , cExp        ,PositionalParams,0, 0}, 0, 0x0}, /* (cExp [y]) */
-    /* 562	*/ {{1,/*112        */112       , cExp        ,PositionalParams,0, 0}, 0, 0x0}, /* (cExp [(cAdd {x y})]) */
-    /* 563	*/ {{1,/*333        */333       , cExp        ,PositionalParams,0, 0}, 0, 0x0}, /* (cExp [(cMul -2 <1>)]) */
-    /* 564	*/ {{1,/*0          */0         , cExp2       ,PositionalParams,0, 0}, 0, 0x0}, /* (cExp2 [x]) */
-    /* 565	*/ {{1,/*10         */10        , cExp2       ,PositionalParams,0, 0}, 0, 0x0}, /* (cExp2 [y]) */
-    /* 566	*/ {{1,/*112        */112       , cExp2       ,PositionalParams,0, 0}, 0, 0x0}, /* (cExp2 [(cAdd {x y})]) */
-    /* 567	*/ {{1,/*93         */93        , cFloor      ,PositionalParams,0, 0}, 0, 0x0}, /* (cFloor [(cAdd {x 0.5})]) */
-    /* 568	*/ {{1,/*157        */157       , cFloor      ,PositionalParams,0, 0}, 0, 0x0}, /* (cFloor [(cAdd  <1>)]) */
-    /* 569	*/ {{1,/*330        */330       , cFloor      ,PositionalParams,0, 0}, 0, 0x0}, /* (cFloor [(cMul  <1>)]) */
-    /* 570	*/ {{1,/*0          */0         , cFloor      ,PositionalParams,0, 0}, 0, 0x4}, /* (cFloor [x]) */
-    /* 571	*/ {{1,/*0          */0         , cFloor      ,PositionalParams,0, 0}, 0, 0x0}, /* (cFloor [x]) */
-    /* 572	*/ {{2,/*419,423    */433571    , cHypot      ,PositionalParams,0, 0}, 0, 0x0}, /* (cHypot [(cPow [x MUL( % 0.5 )@C]) (cPow [y MUL( & 0.5 )@C])]) */
-    /* 573	*/ {{2,/*419,412    */422307    , cHypot      ,PositionalParams,0, 0}, 0, 0x0}, /* (cHypot [(cPow [x MUL( % 0.5 )@C]) (cPow [(cMul {y POW( z@C /&@C )@C}) MUL( & 0.5 )@C])]) */
-    /* 574	*/ {{2,/*411,412    */422299    , cHypot      ,PositionalParams,0, 0}, 0, 0x0}, /* (cHypot [(cPow [(cMul {x POW( a@C /%@C )@C}) MUL( % 0.5 )@C]) (cPow [(cMul {y POW( z@C /&@C )@C}) MUL( & 0.5 )@C])]) */
-    /* 575	*/ {{3,/*0,10,38    */39856128  , cIf         ,PositionalParams,0, 0}, 0, 0x4}, /* (cIf [x y z]) */
-    /* 576	*/ {{3,/*0,31,39    */40926208  , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x & z@C]) */
-    /* 577	*/ {{3,/*0,43,37    */38841344  , cIf         ,PositionalParams,0, 0}, 0, 0x4}, /* (cIf [x a b]) */
-    /* 578	*/ {{3,/*0,116,119  */124899328 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cAdd {y a}) (cAdd {z b})]) */
-    /* 579	*/ {{3,/*0,186,187  */196274176 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x ADD( % & )@C ADD( % z@C )@C]) */
-    /* 580	*/ {{3,/*0,294,319  */334796800 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cMul {y a}) (cMul {z b})]) */
-    /* 581	*/ {{3,/*0,387,388  */407243776 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x MUL( % & )@C MUL( % z@C )@C]) */
-    /* 582	*/ {{3,/*0,426,428  */449226752 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cPow [% z]) (cPow [& z])]) */
-    /* 583	*/ {{3,/*0,443,50   */52882432  , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cPow [1 y]) 0]) */
-    /* 584	*/ {{3,/*0,436,406  */426168320 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cPow [ADD( % 1 )@C y]) (cPow [% y])]) */
-    /* 585	*/ {{3,/*0,611,612  */642354176 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cMax [y a]) (cMax [z b])]) */
-    /* 586	*/ {{3,/*0,615,616  */646552576 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cMin [y a]) (cMin [z b])]) */
-    /* 587	*/ {{3,/*679,23,71  */74473127  , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [(cLess [x 0]) %@D1 -%@C@D1]) */
-    /* 588	*/ {{3,/*679,23,71  */74473127  , cIf         ,PositionalParams,0, 0}, 0, 0x4}, /* (cIf [(cLess [x 0]) %@D1 -%@C@D1]) */
-    /* 589	*/ {{3,/*685,23,71  */74473133  , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [(cGreater [x 0]) %@D1 -%@C@D1]) */
-    /* 590	*/ {{3,/*685,23,71  */74473133  , cIf         ,PositionalParams,0, 0}, 0, 0x4}, /* (cIf [(cGreater [x 0]) %@D1 -%@C@D1]) */
-    /* 591	*/ {{3,/*0,691,30   */32164864  , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cNot [y]) %@L]) */
-    /* 592	*/ {{3,/*0,698,10   */11200512  , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cNot [%]) y]) */
-    /* 593	*/ {{3,/*0,702,703  */737867776 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cAnd {y a}) (cAnd {z b})]) */
-    /* 594	*/ {{3,/*0,10,698   */731916288 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x y (cNot [%])]) */
-    /* 595	*/ {{3,/*0,30,691   */724596736 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x %@L (cNot [y])]) */
-    /* 596	*/ {{3,/*0,709,712  */747312128 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cOr {y a}) (cOr {z b})]) */
-    /* 597	*/ {{3,/*0,10,38    */39856128  , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x y z]) */
-    /* 598	*/ {{3,/*6,20,31    */32526342  , cIf         ,AnyParams       ,0, 0}, 0, 0x0}, /* (cIf x@L % &) */
-    /* 599	*/ {{1,/*157        */157       , cInt        ,PositionalParams,0, 0}, 0, 0x0}, /* (cInt [(cAdd  <1>)]) */
-    /* 600	*/ {{1,/*330        */330       , cLog        ,PositionalParams,0, 0}, 0, 0x0}, /* (cLog [(cMul  <1>)]) */
-    /* 601	*/ {{1,/*0          */0         , cLog        ,PositionalParams,0, 0}, 0, 0x0}, /* (cLog [x]) */
-    /* 602	*/ {{1,/*10         */10        , cLog        ,PositionalParams,0, 0}, 0, 0x0}, /* (cLog [y]) */
-    /* 603	*/ {{1,/*38         */38        , cLog        ,PositionalParams,0, 0}, 0, 0x0}, /* (cLog [z]) */
-    /* 604	*/ {{1,/*269        */269       , cLog        ,PositionalParams,0, 0}, 0, 0x0}, /* (cLog [(cMul {x y})]) */
-    /* 605	*/ {{1,/*477        */477       , cLog        ,PositionalParams,0, 0}, 0, 0x0}, /* (cLog [(cPow [& x])]) */
-    /* 606	*/ {{1,/*20         */20        , cLog        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* LOG( % )@C */
-    /* 607	*/ {{1,/*31         */31        , cLog        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* LOG( & )@C */
-    /* 608	*/ {{1,/*0          */0         , cLog10      ,PositionalParams,0, 0}, 0, 0x0}, /* (cLog10 [x]) */
-    /* 609	*/ {{1,/*0          */0         , cLog2       ,PositionalParams,0, 0}, 0, 0x0}, /* (cLog2 [x]) */
-    /* 610	*/ {{2,/*0,10       */10240     , cMax        ,PositionalParams,0, 0}, 0, 0x0}, /* (cMax [x y]) */
-    /* 611	*/ {{2,/*10,43      */44042     , cMax        ,PositionalParams,0, 0}, 0, 0x0}, /* (cMax [y a]) */
-    /* 612	*/ {{2,/*38,37      */37926     , cMax        ,PositionalParams,0, 0}, 0, 0x0}, /* (cMax [z b]) */
-    /* 613	*/ {{1,/*0          */0         , cMax        ,AnyParams       ,1, 0}, 0, 0x4}, /* (cMax x <1>) */
-    /* 614	*/ {{2,/*0,10       */10240     , cMin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cMin [x y]) */
-    /* 615	*/ {{2,/*10,43      */44042     , cMin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cMin [y a]) */
-    /* 616	*/ {{2,/*38,37      */37926     , cMin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cMin [z b]) */
-    /* 617	*/ {{1,/*0          */0         , cMin        ,AnyParams       ,1, 0}, 0, 0x4}, /* (cMin x <1>) */
-    /* 618	*/ {{2,/*20,31      */31764     , cMin        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MIN( % & )@C */
-    /* 619	*/ {{1,/*534        */534       , cSec        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* SEC( ATAN( /%@C )@C )@C */
-    /* 620	*/ {{1,/*535        */535       , cSec        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* SEC( ATAN( % )@C )@C */
-    /* 621	*/ {{1,/*537        */537       , cSec        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* SEC( ATAN2( & % )@C )@C */
-    /* 622	*/ {{1,/*0          */0         , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [x]) */
-    /* 623	*/ {{1,/*0          */0         , cSin        ,PositionalParams,0, 0}, 0, 0x4}, /* (cSin [x]) */
-    /* 624	*/ {{1,/*10         */10        , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [y]) */
-    /* 625	*/ {{1,/*112        */112       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cAdd {x y})]) */
-    /* 626	*/ {{1,/*115        */115       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cAdd {x (cMul {-1 y})})]) */
-    /* 627	*/ {{1,/*122        */122       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cAdd {x 0.7853981633974482789994908671360462903976})]) */
-    /* 628	*/ {{1,/*125        */125       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cAdd {x ATAN( /%@C )@C})]) */
-    /* 629	*/ {{1,/*126        */126       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cAdd {x ATAN( % )@C})]) */
-    /* 630	*/ {{1,/*127        */127       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cAdd {x ATAN2( & % )@C})]) */
-    /* 631	*/ {{1,/*157        */157       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cAdd  <1>)]) */
-    /* 632	*/ {{1,/*200        */200       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cMul {-1 (cAdd  <1>)})]) */
-    /* 633	*/ {{1,/*329        */329       , cSin        ,PositionalParams,0, 0}, 0, 0x5}, /* (cSin [(cMul {% x})]) */
-    /* 634	*/ {{1,/*343        */343       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cMul %@N <1>)]) */
-    /* 635	*/ {{1,/*9          */9         , cSin        ,PositionalParams,0, 0}, 0, 0x4}, /* (cSin [x@H]) */
-    /* 636	*/ {{1,/*328        */328       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cMul {x 2})]) */
-    /* 637	*/ {{1,/*330        */330       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cMul  <1>)]) */
-    /* 638	*/ {{1,/*344        */344       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cMul -%@C <1>)]) */
-    /* 639	*/ {{1,/*371        */371       , cSin        ,PositionalParams,0, 0}, 0, 0x1}, /* (cSin [(cMul % <1>)]) */
-    /* 640	*/ {{1,/*293        */293       , cSinh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cSinh [(cMul {x LOG( & )@C})]) */
-    /* 641	*/ {{1,/*329        */329       , cSinh       ,PositionalParams,0, 0}, 0, 0x5}, /* (cSinh [(cMul {% x})]) */
-    /* 642	*/ {{1,/*330        */330       , cSinh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cSinh [(cMul  <1>)]) */
-    /* 643	*/ {{1,/*343        */343       , cSinh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cSinh [(cMul %@N <1>)]) */
-    /* 644	*/ {{1,/*344        */344       , cSinh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cSinh [(cMul -%@C <1>)]) */
-    /* 645	*/ {{1,/*605        */605       , cSinh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cSinh [(cLog [(cPow [& x])])]) */
-    /* 646	*/ {{1,/*0          */0         , cSinh       ,PositionalParams,0, 0}, 0, 0x4}, /* (cSinh [x]) */
-    /* 647	*/ {{1,/*0          */0         , cSinh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cSinh [x]) */
-    /* 648	*/ {{1,/*20         */20        , cSqrt       ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* SQRT( % )@C */
-    /* 649	*/ {{1,/*60         */60        , cSqrt       ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* SQRT( 2 )@C */
-    /* 650	*/ {{1,/*0          */0         , cTan        ,PositionalParams,0, 0}, 0, 0x0}, /* (cTan [x]) */
-    /* 651	*/ {{1,/*0          */0         , cTan        ,PositionalParams,0, 0}, 0, 0x4}, /* (cTan [x]) */
-    /* 652	*/ {{1,/*153        */153       , cTan        ,PositionalParams,0, 0}, 0, 0x4}, /* (cTan [(cAdd {1.570796326794896557998981734272092580795 (cMul {-1 x})})]) */
-    /* 653	*/ {{1,/*154        */154       , cTan        ,PositionalParams,0, 0}, 0, 0x0}, /* (cTan [(cAdd {1.570796326794896557998981734272092580795 (cMul -1 <1>)})]) */
-    /* 654	*/ {{1,/*329        */329       , cTan        ,PositionalParams,0, 0}, 0, 0x0}, /* (cTan [(cMul {% x})]) */
-    /* 655	*/ {{1,/*330        */330       , cTan        ,PositionalParams,0, 0}, 0, 0x0}, /* (cTan [(cMul  <1>)]) */
-    /* 656	*/ {{1,/*371        */371       , cTan        ,PositionalParams,0, 0}, 0, 0x0}, /* (cTan [(cMul % <1>)]) */
-    /* 657	*/ {{1,/*343        */343       , cTan        ,PositionalParams,0, 0}, 0, 0x0}, /* (cTan [(cMul %@N <1>)]) */
-    /* 658	*/ {{1,/*344        */344       , cTan        ,PositionalParams,0, 0}, 0, 0x0}, /* (cTan [(cMul -%@C <1>)]) */
-    /* 659	*/ {{1,/*0          */0         , cTanh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cTanh [x]) */
-    /* 660	*/ {{1,/*0          */0         , cTanh       ,PositionalParams,0, 0}, 0, 0x4}, /* (cTanh [x]) */
-    /* 661	*/ {{1,/*292        */292       , cTanh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cTanh [(cMul {x LOG( % )@C 0.5})]) */
-    /* 662	*/ {{1,/*329        */329       , cTanh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cTanh [(cMul {% x})]) */
-    /* 663	*/ {{1,/*330        */330       , cTanh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cTanh [(cMul  <1>)]) */
-    /* 664	*/ {{1,/*343        */343       , cTanh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cTanh [(cMul %@N <1>)]) */
-    /* 665	*/ {{1,/*344        */344       , cTanh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cTanh [(cMul -%@C <1>)]) */
-    /* 666	*/ {{1,/*0          */0         , cTrunc      ,PositionalParams,0, 0}, 0, 0x0}, /* (cTrunc [x]) */
-    /* 667	*/ {{2,/*31,20      */20511     , cSub        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* SUB( & % )@C */
-    /* 668	*/ {{2,/*31,20      */20511     , cDiv        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* DIV( & % )@C */
-    /* 669	*/ {{2,/*607,606    */621151    , cDiv        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* DIV( LOG( & )@C LOG( % )@C )@C */
-    /* 670	*/ {{2,/*68,157     */160836    , cEqual      ,PositionalParams,0, 0}, 0, 0x0}, /* (cEqual [-%@C (cAdd  <1>)]) */
-    /* 671	*/ {{2,/*0,10       */10240     , cEqual      ,PositionalParams,0, 0}, 0, 0x12}, /* (cEqual [x y]) */
-    /* 672	*/ {{2,/*0,10       */10240     , cEqual      ,PositionalParams,0, 0}, 0, 0x0}, /* (cEqual [x y]) */
-    /* 673	*/ {{2,/*0,38       */38912     , cEqual      ,PositionalParams,0, 0}, 0, 0x20}, /* (cEqual [x z]) */
-    /* 674	*/ {{2,/*10,38      */38922     , cEqual      ,PositionalParams,0, 0}, 0, 0x24}, /* (cEqual [y z]) */
-    /* 675	*/ {{2,/*10,38      */38922     , cEqual      ,PositionalParams,0, 0}, 0, 0x0}, /* (cEqual [y z]) */
-    /* 676	*/ {{2,/*68,157     */160836    , cNEqual     ,PositionalParams,0, 0}, 0, 0x0}, /* (cNEqual [-%@C (cAdd  <1>)]) */
-    /* 677	*/ {{2,/*0,10       */10240     , cLess       ,PositionalParams,0, 0}, 0, 0x12}, /* (cLess [x y]) */
-    /* 678	*/ {{2,/*0,50       */51200     , cLess       ,PositionalParams,0, 0}, 0, 0x4}, /* (cLess [x 0]) */
-    /* 679	*/ {{2,/*0,50       */51200     , cLess       ,PositionalParams,0, 0}, 0, 0x0}, /* (cLess [x 0]) */
-    /* 680	*/ {{2,/*10,0       */10        , cLess       ,PositionalParams,0, 0}, 0, 0x0}, /* (cLess [y x]) */
-    /* 681	*/ {{2,/*0,10       */10240     , cLessOrEq   ,PositionalParams,0, 0}, 0, 0x0}, /* (cLessOrEq [x y]) */
-    /* 682	*/ {{2,/*330,390    */399690    , cLessOrEq   ,PositionalParams,0, 0}, 0, 0x0}, /* (cLessOrEq [(cMul  <1>) MUL( 0.5 /%@C )@C]) */
-    /* 683	*/ {{2,/*0,10       */10240     , cGreater    ,PositionalParams,0, 0}, 0, 0x12}, /* (cGreater [x y]) */
-    /* 684	*/ {{2,/*0,50       */51200     , cGreater    ,PositionalParams,0, 0}, 0, 0x4}, /* (cGreater [x 0]) */
-    /* 685	*/ {{2,/*0,50       */51200     , cGreater    ,PositionalParams,0, 0}, 0, 0x0}, /* (cGreater [x 0]) */
-    /* 686	*/ {{2,/*10,0       */10        , cGreater    ,PositionalParams,0, 0}, 0, 0x0}, /* (cGreater [y x]) */
-    /* 687	*/ {{2,/*0,10       */10240     , cGreaterOrEq,PositionalParams,0, 0}, 0, 0x0}, /* (cGreaterOrEq [x y]) */
-    /* 688	*/ {{2,/*330,390    */399690    , cGreaterOrEq,PositionalParams,0, 0}, 0, 0x0}, /* (cGreaterOrEq [(cMul  <1>) MUL( 0.5 /%@C )@C]) */
-    /* 689	*/ {{1,/*0          */0         , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [x]) */
-    /* 690	*/ {{1,/*313        */313       , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [(cMul {x 0.5 /%@C})]) */
-    /* 691	*/ {{1,/*10         */10        , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [y]) */
-    /* 692	*/ {{1,/*701        */701       , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [(cAnd {x y})]) */
-    /* 693	*/ {{1,/*704        */704       , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [(cAnd {z (cIf [x y (cNot [%])])})]) */
-    /* 694	*/ {{1,/*705        */705       , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [(cAnd {z (cIf [x (cNot [%]) y])})]) */
-    /* 695	*/ {{1,/*707        */707       , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [(cOr {x y})]) */
-    /* 696	*/ {{1,/*38         */38        , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [z]) */
-    /* 697	*/ {{1,/*710        */710       , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [(cOr {z (cIf [x y (cNot [%])])})]) */
-    /* 698	*/ {{1,/*20         */20        , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [%]) */
-    /* 699	*/ {{1,/*711        */711       , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [(cOr {z (cIf [x (cNot [%]) y])})]) */
-    /* 700	*/ {{2,/*689,10     */10929     , cAnd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAnd {(cNot [x]) y}) */
-    /* 701	*/ {{2,/*0,10       */10240     , cAnd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAnd {x y}) */
-    /* 702	*/ {{2,/*10,43      */44042     , cAnd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAnd {y a}) */
-    /* 703	*/ {{2,/*38,37      */37926     , cAnd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAnd {z b}) */
-    /* 704	*/ {{2,/*38,594     */608294    , cAnd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAnd {z (cIf [x y (cNot [%])])}) */
-    /* 705	*/ {{2,/*38,592     */606246    , cAnd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAnd {z (cIf [x (cNot [%]) y])}) */
-    /* 706	*/ {{0,/*           */0         , cAnd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAnd  <1>) */
-    /* 707	*/ {{2,/*0,10       */10240     , cOr         ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cOr {x y}) */
-    /* 708	*/ {{2,/*689,10     */10929     , cOr         ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cOr {(cNot [x]) y}) */
-    /* 709	*/ {{2,/*10,43      */44042     , cOr         ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cOr {y a}) */
-    /* 710	*/ {{2,/*38,594     */608294    , cOr         ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cOr {z (cIf [x y (cNot [%])])}) */
-    /* 711	*/ {{2,/*38,592     */606246    , cOr         ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cOr {z (cIf [x (cNot [%]) y])}) */
-    /* 712	*/ {{2,/*38,37      */37926     , cOr         ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cOr {z b}) */
-    /* 713	*/ {{1,/*0          */0         , cNotNot     ,PositionalParams,0, 0}, 0, 0x0}, /* (cNotNot [x]) */
-    /* 714	*/ {{1,/*112        */112       , cNotNot     ,PositionalParams,0, 0}, 0, 0x0}, /* (cNotNot [(cAdd {x y})]) */
-    /* 715	*/ {{1,/*171        */171       , cNotNot     ,PositionalParams,0, 0}, 0, 0x0}, /* (cNotNot [(cAdd x <1>)]) */
-    /* 716	*/ {{1,/*313        */313       , cNotNot     ,PositionalParams,0, 0}, 0, 0x0}, /* (cNotNot [(cMul {x 0.5 /%@C})]) */
-    /* 717	*/ {{1,/*314        */314       , cNotNot     ,PositionalParams,0, 0}, 0, 0x0}, /* (cNotNot [(cMul {x (cAnd  <1>)})]) */
-    /* 718	*/ {{1,/*330        */330       , cDeg        ,PositionalParams,0, 0}, 0, 0x0}, /* (cDeg [(cMul  <1>)]) */
-    /* 719	*/ {{1,/*330        */330       , cRad        ,PositionalParams,0, 0}, 0, 0x0}, /* (cRad [(cMul  <1>)]) */
-    /* 720	*/ {{2,/*0,10       */10240     , cAbsAnd     ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAbsAnd {x y}) */
-    /* 721	*/ {{2,/*0,10       */10240     , cAbsOr      ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAbsOr {x y}) */
-    /* 722	*/ {{1,/*0          */0         , cAbsNot     ,PositionalParams,0, 0}, 0, 0x0}, /* (cAbsNot [x]) */
-    /* 723	*/ {{1,/*0          */0         , cAbsNotNot  ,PositionalParams,0, 0}, 0, 0x0}, /* (cAbsNotNot [x]) */
-    /* 724	*/ {{3,/*0,10,38    */39856128  , cAbsIf      ,PositionalParams,0, 0}, 0, 0x0}, /* (cAbsIf [x y z]) */
-    /* 725	*/ {{3,/*354,10,38  */39856482  , cFma        ,PositionalParams,0, 0}, 0, 0x0}, /* (cFma [(cMul x <1>) y z]) */
-    /* 726	*/ {{3,/*0,10,68    */71313408  , cFma        ,PositionalParams,0, 0}, 0, 0x0}, /* (cFma [x y -%@C]) */
-    /* 727	*/ {{3,/*0,10,330   */346040320 , cFma        ,PositionalParams,0, 0}, 0, 0x0}, /* (cFma [x y (cMul  <1>)]) */
-    /* 728	*/ {{3,/*8,17,42    */44057608  , cFma        ,AnyParams       ,0, 0}, 0, 0x0}, /* (cFma x@M y@M z@M) */
-    /* 729	*/ {{3,/*354,10,38  */39856482  , cFms        ,PositionalParams,0, 0}, 0, 0x0}, /* (cFms [(cMul x <1>) y z]) */
-    /* 730	*/ {{3,/*0,10,330   */346040320 , cFms        ,PositionalParams,0, 0}, 0, 0x0}, /* (cFms [x y (cMul  <1>)]) */
-    /* 731	*/ {{3,/*8,17,42    */44057608  , cFms        ,AnyParams       ,0, 0}, 0, 0x0}, /* (cFms x@M y@M z@M) */
-    /* 732	*/ {{4,/*354,10,355,*/46543153506, cFmma       ,PositionalParams,0, 0}, 0, 0x0}, /* (cFmma [(cMul x <1>) y (cMul z <2>) a]) */
-    /* 733	*/ {{4,/*0,10,38,68 */73054300160, cFmma       ,PositionalParams,0, 0}, 0, 0x0}, /* (cFmma [x y z -%@C]) */
-    /* 734	*/ {{4,/*0,10,330,38*/41148229632, cFmma       ,PositionalParams,0, 0}, 0, 0x0}, /* (cFmma [x y (cMul  <1>) z]) */
-    /* 735	*/ {{4,/*0,10,356,43*/46544201728, cFmma       ,PositionalParams,0, 0}, 0, 0x0}, /* (cFmma [x y (cMul z <1>) a]) */
-    /* 736	*/ {{4,/*354,10,355,*/46543153506, cFmms       ,PositionalParams,0, 0}, 0, 0x0}, /* (cFmms [(cMul x <1>) y (cMul z <2>) a]) */
-    /* 737	*/ {{4,/*0,10,330,38*/41148229632, cFmms       ,PositionalParams,0, 0}, 0, 0x0}, /* (cFmms [x y (cMul  <1>) z]) */
-    /* 738	*/ {{4,/*0,10,356,43*/46544201728, cFmms       ,PositionalParams,0, 0}, 0, 0x0}, /* (cFmms [x y (cMul z <1>) a]) */
+    /* 76	*/ {{1,/*617        */617       , cInv        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* /LOG( & )@C@C */
+    /* 77	*/ {{1,/*658        */658       , cInv        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* /SQRT( % )@C@C */
+    /* 78	*/ {{2,/*427,431    */441771    , cAdd        ,PositionalParams,0, 0}, 0, 0x0}, /* (cAdd [(cPow [x %@E]) (cPow [y &@E])]) */
+    /* 79	*/ {{2,/*193,58     */59585     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {(cPow [x 2]) -1}) 1}) */
+    /* 80	*/ {{2,/*0,550      */563200    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x (cCeil [(cAdd  <1>)])}) */
+    /* 81	*/ {{2,/*58,400     */409658    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1 (cPow [x 2])}) */
+    /* 82	*/ {{2,/*66,350     */358466    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1.570796326794896557998981734272092580795 (cMul %@N <1>)}) */
+    /* 83	*/ {{2,/*221,220    */225501    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {a@C (cPow [x %@E])}) (cMul {z@C (cPow [y &@E])})}) */
+    /* 84	*/ {{2,/*225,47     */48353     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {2 (cPow [(cAdd {(cPow [x -1]) 1}) -1])}) -1}) */
+    /* 85	*/ {{2,/*233,47     */48361     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {(cPow [(cAdd {(cExp [(cMul -2 <1>)]) 1}) -1]) 2}) -1}) */
+    /* 86	*/ {{2,/*226,58     */59618     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {2 (cPow [(cAdd {x -1}) -1])}) 1}) */
+    /* 87	*/ {{2,/*228,58     */59620     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {2 (cPow [(cAdd {(cPow [% (cMul {x -1})]) -1}) -1])}) 1}) */
+    /* 88	*/ {{2,/*367,368    */377199    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul (cPow [x (cAdd {% -MIN( % & )@C@C})]) <1>) (cMul (cPow [x (cAdd {& -MIN( % & )@C@C})]) <2>)}) */
+    /* 89	*/ {{2,/*369,337    */345457    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul (cPow [x ADD( % -1 )@C]) <1>) (cMul  <2>)}) */
+    /* 90	*/ {{2,/*400,58     */59792     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [x 2]) 1}) */
+    /* 91	*/ {{2,/*58,203     */207930    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1 (cMul {-1 (cPow [x 2])})}) */
+    /* 92	*/ {{2,/*0,578      */591872    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x (cFloor [(cAdd  <1>)])}) */
+    /* 93	*/ {{2,/*0,48       */49152     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x -0.5}) */
+    /* 94	*/ {{2,/*0,53       */54272     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x 0.5}) */
+    /* 95	*/ {{2,/*208,610    */624848    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {LOG( % )@C y}) (cLog [(cMul  <1>)])}) */
+    /* 96	*/ {{2,/*416,1      */1440      , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [(cAdd {-1 (cPow [x 2])}) 0.5])@D4 x@D4}) */
+    /* 97	*/ {{2,/*427,220    */225707    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [x %@E]) (cMul {z@C (cPow [y &@E])})}) */
+    /* 98	*/ {{2,/*429,58     */59821     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [x -1]) 1}) */
+    /* 99	*/ {{2,/*573,58     */59965     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cExp [(cMul -2 <1>)]) 1}) */
+    /* 100	*/ {{2,/*610,616    */631394    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cLog [(cMul  <1>)]) LOG( % )@C}) */
+    /* 101	*/ {{2,/*47,400     */409647    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {-1 (cPow [x 2])}) */
+    /* 102	*/ {{2,/*58,0       */58        , cAdd        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cAdd {1 x}) */
+    /* 103	*/ {{2,/*58,215     */220218    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1 (cMul {-1 x})}) */
+    /* 104	*/ {{2,/*0,47       */48128     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x -1}) */
+    /* 105	*/ {{2,/*0,58       */59392     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x 1}) */
+    /* 106	*/ {{2,/*229,47     */48357     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {2 (cPow [(cAdd {(cPow [% x]) 1}) -1])}) -1}) */
+    /* 107	*/ {{2,/*441,47     */48569     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [% (cMul {x -1})]) -1}) */
+    /* 108	*/ {{2,/*434,58     */59826     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [% x]) 1}) */
+    /* 109	*/ {{2,/*611,31     */32355     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cLog [x]) &}) */
+    /* 110	*/ {{2,/*6,20       */20486     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x@L %}) */
+    /* 111	*/ {{2,/*400,47     */48528     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [x 2]) -1}) */
+    /* 112	*/ {{2,/*10,43      */44042     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {y a}) */
+    /* 113	*/ {{2,/*20,70      */71700     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {% -MIN( % & )@C@C}) */
+    /* 114	*/ {{2,/*20,46      */47124     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {% -2}) */
+    /* 115	*/ {{2,/*31,70      */71711     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {& -MIN( % & )@C@C}) */
+    /* 116	*/ {{2,/*38,37      */37926     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {z b}) */
+    /* 117	*/ {{2,/*336,347    */355664    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul  <1>) (cMul -1 <2>)}) */
+    /* 118	*/ {{2,/*58,347     */355386    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1 (cMul -1 <2>)}) */
+    /* 119	*/ {{2,/*246,249    */255222    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {x SQRT( % )@C}) (cMul {y MUL( 0.5 MUL( & /SQRT( % )@C@C )@C )@C})}) */
+    /* 120	*/ {{2,/*400,433    */443792    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [x 2]) (cPow [y 2])}) */
+    /* 121	*/ {{2,/*0,10       */10240     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x y}) */
+    /* 122	*/ {{2,/*0,261      */267264    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x (cMul {-1 y})}) */
+    /* 123	*/ {{2,/*47,434     */444463    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x5}, /* (cAdd {-1 (cPow [% x])}) */
+    /* 124	*/ {{2,/*47,434     */444463    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {-1 (cPow [% x])}) */
+    /* 125	*/ {{2,/*58,465     */476218    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1 (cPow [(cAdd  <1>) 2])}) */
+    /* 126	*/ {{2,/*374,58     */59766     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul (cPow [y (cAdd  <2>)]) <3>) 1}) */
+    /* 127	*/ {{2,/*0,55       */56320     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x 0.7853981633974482789994908671360462903976}) */
+    /* 128	*/ {{2,/*0,394      */403456    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x MUL( % -0.5 )@C}) */
+    /* 129	*/ {{2,/*0,384      */393216    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x MUL( % 0.5 )@C}) */
+    /* 130	*/ {{2,/*0,544      */557056    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x ATAN( /%@C )@C}) */
+    /* 131	*/ {{2,/*0,545      */558080    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x ATAN( % )@C}) */
+    /* 132	*/ {{2,/*0,547      */560128    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {x ATAN2( & % )@C}) */
+    /* 133	*/ {{2,/*323,336    */344387    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {(cAdd  <2>) (cPow [x -1])}) (cMul  <1>)}) */
+    /* 134	*/ {{2,/*324,58     */59716     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {(cAdd  <1>) (cPow [x -1])}) 1}) */
+    /* 135	*/ {{2,/*380,319    */327036    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul % & <1>) (cMul {& (cAdd  <2>)})}) */
+    /* 136	*/ {{2,/*395,320    */328075    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {MUL( % & )@C (cMul {& (cAdd  <1>)})}) */
+    /* 137	*/ {{2,/*10,327     */334858    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {y (cMul {z (cLog [x]) /LOG( & )@C@C})}) */
+    /* 138	*/ {{2,/*27,492     */503835    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cAdd {%@1 (cPow [x z])}) */
+    /* 139	*/ {{2,/*326,493    */505158    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {(cPow [x y]) %}) (cPow [x (cAdd {y z})])}) */
+    /* 140	*/ {{2,/*10,38      */38922     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {y z}) */
+    /* 141	*/ {{2,/*47,494     */505903    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {-1 (cPow [x@P z])}) */
+    /* 142	*/ {{2,/*58,494     */505914    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1 (cPow [x@P z])}) */
+    /* 143	*/ {{2,/*328,506    */518472    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {(cPow [& y]) -1}) (cPow [& (cAdd {y (cMul {z (cLog [x]) /LOG( & )@C@C})})])}) */
+    /* 144	*/ {{2,/*315,23     */23867     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {% (cPow [x@P z])})@D1 %@D1}) */
+    /* 145	*/ {{2,/*315,71     */73019     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {% (cPow [x@P z])})@D1 -%@C@D1}) */
+    /* 146	*/ {{2,/*414,324    */332190    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [y -1]) (cMul {(cAdd  <1>) (cPow [x -1])})}) */
+    /* 147	*/ {{2,/*499,506    */518643    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [& y]) (cPow [& (cAdd {y (cMul {z (cLog [x]) /LOG( & )@C@C})})])}) */
+    /* 148	*/ {{2,/*58,331     */339002    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x1}, /* (cAdd {1 (cMul {(cLog [x]) /%@C})}) */
+    /* 149	*/ {{2,/*611,20     */21091     , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cLog [x]) %}) */
+    /* 150	*/ {{2,/*58,434     */444474    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1 (cPow [% x])}) */
+    /* 151	*/ {{2,/*58,434     */444474    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x5}, /* (cAdd {1 (cPow [% x])}) */
+    /* 152	*/ {{2,/*66,215     */220226    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1.570796326794896557998981734272092580795 (cMul {-1 x})}) */
+    /* 153	*/ {{2,/*66,340     */348226    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {1.570796326794896557998981734272092580795 (cMul -1 <1>)}) */
+    /* 154	*/ {{2,/*329,335    */343369    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {(cAbs [x]) -%@C}) (cMul {x (cAdd  <1>)})}) */
+    /* 155	*/ {{2,/*330,335    */343370    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cMul {(cAbs [x]) %}) (cMul {x (cAdd  <1>)})}) */
+    /* 156	*/ {{2,/*426,384    */393642    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [x y]) MUL( % 0.5 )@C}) */
+    /* 157	*/ {{2,/*452,384    */393668    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [x (cMul {y &})]) MUL( % 0.5 )@C}) */
+    /* 158	*/ {{2,/*499,384    */393715    , cAdd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAdd {(cPow [& y]) MUL( % 0.5 )@C}) */
+    /* 159	*/ {{0,/*           */0         , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd  <1>) */
+    /* 160	*/ {{0,/*           */0         , cAdd        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cAdd  <2>) */
+    /* 161	*/ {{1,/*4          */4         , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd x@I <1>) */
+    /* 162	*/ {{1,/*53         */53        , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd 0.5 <1>) */
+    /* 163	*/ {{1,/*64         */64        , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd -1.570796326794896557998981734272092580795 <1>) */
+    /* 164	*/ {{1,/*65         */65        , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd 0 <1>) */
+    /* 165	*/ {{1,/*66         */66        , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd 1.570796326794896557998981734272092580795 <1>) */
+    /* 166	*/ {{1,/*67         */67        , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd 3.141592653589793115997963468544185161591 <1>) */
+    /* 167	*/ {{1,/*0          */0         , cAdd        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cAdd x <2>) */
+    /* 168	*/ {{1,/*33         */33        , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd &@M <1>) */
+    /* 169	*/ {{1,/*245        */245       , cAdd        ,AnyParams       ,1, 0}, 0, 0x4}, /* (cAdd (cMul {x (cPow [y -1])}) <1>) */
+    /* 170	*/ {{1,/*356        */356       , cAdd        ,AnyParams       ,1, 0}, 0, 0x16}, /* (cAdd (cMul (cPow [(cLog [z]) -1]) <2>) <1>) */
+    /* 171	*/ {{1,/*374        */374       , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd (cMul (cPow [y (cAdd  <2>)]) <3>) <1>) */
+    /* 172	*/ {{1,/*361        */361       , cAdd        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cAdd (cMul x <1>) <2>) */
+    /* 173	*/ {{1,/*361        */361       , cAdd        ,AnyParams       ,2, 0}, 0, 0x4}, /* (cAdd (cMul x <1>) <2>) */
+    /* 174	*/ {{1,/*378        */378       , cAdd        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cAdd (cMul %@M <1>) <2>) */
+    /* 175	*/ {{1,/*446        */446       , cAdd        ,AnyParams       ,1, 0}, 0, 0x16}, /* (cAdd (cPow [(cLog [z]) -1]) <1>) */
+    /* 176	*/ {{1,/*471        */471       , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd (cPow [y (cAdd  <2>)]) <1>) */
+    /* 177	*/ {{1,/*0          */0         , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd x <1>) */
+    /* 178	*/ {{1,/*0          */0         , cAdd        ,AnyParams       ,1, 0}, 0, 0x4}, /* (cAdd x <1>) */
+    /* 179	*/ {{1,/*26         */26        , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd %@M <1>) */
+    /* 180	*/ {{1,/*597        */597       , cAdd        ,AnyParams       ,1, 0}, 0, 0x4}, /* (cAdd (cIf [(cLess [x 0]) %@D1 -%@C@D1]) <1>) */
+    /* 181	*/ {{1,/*599        */599       , cAdd        ,AnyParams       ,1, 0}, 0, 0x4}, /* (cAdd (cIf [(cGreater [x 0]) %@D1 -%@C@D1]) <1>) */
+    /* 182	*/ {{1,/*0          */0         , cAdd        ,AnyParams       ,2, 0}, 0, 0x4}, /* (cAdd x <2>) */
+    /* 183	*/ {{1,/*20         */20        , cAdd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAdd % <1>) */
+    /* 184	*/ {{1,/*31         */31        , cAdd        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cAdd & <2>) */
+    /* 185	*/ {{2,/*31,68      */69663     , cAdd        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cAdd & -%@C <2>) */
+    /* 186	*/ {{0,/*           */0         , cAdd        ,AnyParams       ,1, 0}, Sign_Positive, 0x0}, /* (cAdd  <1>)@P */
+    /* 187	*/ {{2,/*20,58      */59412     , cAdd        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* ADD( % 1 )@C */
+    /* 188	*/ {{2,/*20,31      */31764     , cAdd        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* ADD( % & )@C */
+    /* 189	*/ {{2,/*20,39      */39956     , cAdd        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* ADD( % z@C )@C */
+    /* 190	*/ {{2,/*20,47      */48148     , cAdd        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* ADD( % -1 )@C */
+    /* 191	*/ {{2,/*31,389     */398367    , cAdd        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* ADD( & MUL( -2 % )@C )@C */
+    /* 192	*/ {{2,/*31,391     */400415    , cAdd        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* ADD( & MUL( 2 % )@C )@C */
+    /* 193	*/ {{2,/*400,47     */48528     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [x 2]) -1}) */
+    /* 194	*/ {{2,/*527,422    */432655    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {POW( % & )@C (cPow [(cMul  <1>) &])}) */
+    /* 195	*/ {{2,/*527,436    */446991    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {POW( % & )@C (cPow [% (cAdd  <1>)])}) */
+    /* 196	*/ {{2,/*538,47     */48666     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAsin [(cMul  <1>)]) -1}) */
+    /* 197	*/ {{2,/*538,56     */57882     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAsin [(cMul  <1>)]) -1i}) */
+    /* 198	*/ {{2,/*538,57     */58906     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAsin [(cMul  <1>)]) 1i}) */
+    /* 199	*/ {{2,/*540,47     */48668     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAsinh [(cMul  <1>)]) -1}) */
+    /* 200	*/ {{2,/*540,56     */57884     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAsinh [(cMul  <1>)]) -1i}) */
+    /* 201	*/ {{2,/*540,57     */58908     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAsinh [(cMul  <1>)]) 1i}) */
+    /* 202	*/ {{2,/*47,159     */162863    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cAdd  <1>)}) */
+    /* 203	*/ {{2,/*47,400     */409647    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cPow [x 2])}) */
+    /* 204	*/ {{2,/*47,551     */564271    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cCeil [(cMul  <1>)])}) */
+    /* 205	*/ {{2,/*47,559     */572463    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cCos [(cAdd  <1>)])}) */
+    /* 206	*/ {{2,/*47,579     */592943    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cFloor [(cMul  <1>)])}) */
+    /* 207	*/ {{2,/*102,417    */427110    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAdd {1 x})@D4 (cPow [(cAdd {1 (cMul {-1 x})}) -1])@D4}) */
+    /* 208	*/ {{2,/*616,10     */10856     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {LOG( % )@C y}) */
+    /* 209	*/ {{2,/*665,56     */58009     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cTan [(cMul  <1>)]) -1i}) */
+    /* 210	*/ {{2,/*665,57     */59033     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cTan [(cMul  <1>)]) 1i}) */
+    /* 211	*/ {{2,/*673,56     */58017     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cTanh [(cMul  <1>)]) -1i}) */
+    /* 212	*/ {{2,/*673,57     */59041     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cTanh [(cMul  <1>)]) 1i}) */
+    /* 213	*/ {{2,/*699,10     */10939     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cNot [x]) y}) */
+    /* 214	*/ {{2,/*723,10     */10963     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cNotNot [x]) y}) */
+    /* 215	*/ {{2,/*47,0       */47        , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 x}) */
+    /* 216	*/ {{2,/*548,60     */61988     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAtanh [x]) 2}) */
+    /* 217	*/ {{2,/*0,530      */542720    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x POW( a@C /%@C )@C}) */
+    /* 218	*/ {{2,/*10,38      */38922     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {y z}) */
+    /* 219	*/ {{2,/*10,529     */541706    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {y POW( z@C /&@C )@C}) */
+    /* 220	*/ {{2,/*39,431     */441383    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {z@C (cPow [y &@E])}) */
+    /* 221	*/ {{2,/*44,427     */437292    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {a@C (cPow [x %@E])}) */
+    /* 222	*/ {{2,/*47,641     */656431    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cSin [(cAdd  <1>)])}) */
+    /* 223	*/ {{2,/*47,645     */660527    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cSin [(cMul  <1>)])}) */
+    /* 224	*/ {{2,/*47,673     */689199    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cTanh [(cMul  <1>)])}) */
+    /* 225	*/ {{2,/*60,401     */410684    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {2 (cPow [(cAdd {(cPow [x -1]) 1}) -1])}) */
+    /* 226	*/ {{2,/*60,438     */448572    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {2 (cPow [(cAdd {x -1}) -1])}) */
+    /* 227	*/ {{2,/*104,439    */449640    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAdd {x -1}) (cPow [(cAdd {x 1}) -1])}) */
+    /* 228	*/ {{2,/*60,440     */450620    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {2 (cPow [(cAdd {(cPow [% (cMul {x -1})]) -1}) -1])}) */
+    /* 229	*/ {{2,/*60,405     */414780    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {2 (cPow [(cAdd {(cPow [% x]) 1}) -1])}) */
+    /* 230	*/ {{2,/*0,47       */48128     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x -1}) */
+    /* 231	*/ {{2,/*0,445      */455680    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x (cPow [(cMul  <1>) -1])}) */
+    /* 232	*/ {{2,/*448,450    */461248    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [z (cAdd  <1>)]) (cPow [2.718281828459045090795598298427648842335 (cMul  <2>)])}) */
+    /* 233	*/ {{2,/*419,60     */61859     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [(cAdd {(cExp [(cMul -2 <1>)]) 1}) -1]) 2}) */
+    /* 234	*/ {{2,/*527,430    */440847    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {POW( % & )@C (cPow [x LOG( % )@C])}) */
+    /* 235	*/ {{2,/*62,448     */458814    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {2.718281828459045090795598298427648842335 (cPow [z (cAdd  <1>)])}) */
+    /* 236	*/ {{2,/*652,56     */57996     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSinh [(cMul  <1>)]) -1i}) */
+    /* 237	*/ {{2,/*652,57     */59020     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSinh [(cMul  <1>)]) 1i}) */
+    /* 238	*/ {{2,/*47,652     */667695    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cSinh [(cMul  <1>)])}) */
+    /* 239	*/ {{2,/*0,89       */91136     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x (cAdd {(cMul (cPow [x ADD( % -1 )@C]) <1>) (cMul  <2>)})}) */
+    /* 240	*/ {{2,/*0,406      */415744    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x (cPow [(cAdd {1 (cMul {-1 (cPow [x 2])})}) -0.5])}) */
+    /* 241	*/ {{2,/*412,88     */90524     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [x MIN( % & )@C]) (cAdd {(cMul (cPow [x (cAdd {% -MIN( % & )@C@C})]) <1>) (cMul (cPow [x (cAdd {& -MIN( % & )@C@C})]) <2>)})}) */
+    /* 242	*/ {{2,/*645,56     */57989     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSin [(cMul  <1>)]) -1i}) */
+    /* 243	*/ {{2,/*645,57     */59013     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSin [(cMul  <1>)]) 1i}) */
+    /* 244	*/ {{2,/*47,665     */681007    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cTan [(cMul  <1>)])}) */
+    /* 245	*/ {{2,/*0,414      */423936    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x (cPow [y -1])}) */
+    /* 246	*/ {{2,/*0,658      */673792    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x SQRT( % )@C}) */
+    /* 247	*/ {{3,/*0,10,20    */20981760  , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {x y %}) */
+    /* 248	*/ {{3,/*0,10,114   */119547904 , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x y (cAdd {% -2})}) */
+    /* 249	*/ {{2,/*10,386     */395274    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {y MUL( 0.5 MUL( & /SQRT( % )@C@C )@C )@C}) */
+    /* 250	*/ {{2,/*20,117     */119828    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {% (cAdd {(cMul  <1>) (cMul -1 <2>)})}) */
+    /* 251	*/ {{2,/*20,118     */120852    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {% (cAdd {1 (cMul -1 <2>)})}) */
+    /* 252	*/ {{2,/*21,120     */122901    , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {%@P (cAdd {(cPow [x 2]) (cPow [y 2])})}) */
+    /* 253	*/ {{2,/*21,400     */409621    , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {%@P (cPow [x 2])}) */
+    /* 254	*/ {{2,/*20,442     */452628    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {% (cPow [(cAdd {x y}) 2])}) */
+    /* 255	*/ {{3,/*31,0,10    */10485791  , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {& x y}) */
+    /* 256	*/ {{2,/*433,388    */397745    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [y 2]) MUL( MUL( -0.25 /%@C )@C POW( & 2 )@C )@C}) */
+    /* 257	*/ {{3,/*35,0,10    */10485795  , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {&@P x y}) */
+    /* 258	*/ {{3,/*191,0,10   */10485951  , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {ADD( & MUL( -2 % )@C )@C x y}) */
+    /* 259	*/ {{2,/*20,443     */453652    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {% (cPow [(cAdd {x (cMul {-1 y})}) 2])}) */
+    /* 260	*/ {{3,/*36,0,10    */10485796  , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {&@N x y}) */
+    /* 261	*/ {{2,/*47,10      */10287     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 y}) */
+    /* 262	*/ {{3,/*192,0,10   */10485952  , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {ADD( & MUL( 2 % )@C )@C x y}) */
+    /* 263	*/ {{1,/*47         */47        , cMul        ,SelectedParams  ,1, 0}, 0, 0x0}, /* (cMul {-1 <1>}) */
+    /* 264	*/ {{2,/*470,126    */129494    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [y x]) (cAdd {(cMul (cPow [y (cAdd  <2>)]) <3>) 1})}) */
+    /* 265	*/ {{2,/*470,171    */175574    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [y x]) (cAdd (cMul (cPow [y (cAdd  <2>)]) <3>) <1>)}) */
+    /* 266	*/ {{2,/*470,176    */180694    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [y x]) (cAdd (cPow [y (cAdd  <2>)]) <1>)}) */
+    /* 267	*/ {{2,/*0,10       */10240     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x y}) */
+    /* 268	*/ {{2,/*47,483     */494639    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cPow [(cCos [x]) 2])}) */
+    /* 269	*/ {{2,/*47,490     */501807    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cPow [(cSin [x]) 2])}) */
+    /* 270	*/ {{2,/*502,47     */48630     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [/2.718281828459045090795598298427648842335@C x]) -1}) */
+    /* 271	*/ {{2,/*501,47     */48629     , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {(cPow [2.718281828459045090795598298427648842335 x]) -1}) */
+    /* 272	*/ {{2,/*554,556    */569898    , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {(cCos [x]) (cCos [y])}) */
+    /* 273	*/ {{3,/*554,556,47 */49852970  , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {(cCos [x]) (cCos [y]) -1}) */
+    /* 274	*/ {{2,/*554,633    */648746    , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {(cCos [x]) (cSin [y])}) */
+    /* 275	*/ {{3,/*554,633,47 */49931818  , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {(cCos [x]) (cSin [y]) -1}) */
+    /* 276	*/ {{2,/*554,20     */21034     , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {(cCos [x]) %}) */
+    /* 277	*/ {{2,/*554,31     */32298     , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {(cCos [x]) &}) */
+    /* 278	*/ {{2,/*567,60     */62007     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cCosh [(cLog [(cPow [& x])])]) 2}) */
+    /* 279	*/ {{2,/*632,556    */569976    , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {(cSin [x]) (cCos [y])}) */
+    /* 280	*/ {{2,/*632,633    */648824    , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {(cSin [x]) (cSin [y])}) */
+    /* 281	*/ {{2,/*47,557     */570415    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cCos [(cAdd {x (cMul {-1 y})})])}) */
+    /* 282	*/ {{3,/*632,633,47 */49931896  , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {(cSin [x]) (cSin [y]) -1}) */
+    /* 283	*/ {{2,/*637,659    */675453    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSin [(cAdd {x 0.7853981633974482789994908671360462903976})]) SQRT( 2 )@C}) */
+    /* 284	*/ {{2,/*632,20     */21112     , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {(cSin [x]) %}) */
+    /* 285	*/ {{2,/*638,392    */402046    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSin [(cAdd {x ATAN( /%@C )@C})]) MUL( % SEC( ATAN( /%@C )@C )@C )@C}) */
+    /* 286	*/ {{2,/*639,630    */645759    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSin [(cAdd {x ATAN( % )@C})]) SEC( ATAN( % )@C )@C}) */
+    /* 287	*/ {{2,/*640,393    */403072    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSin [(cAdd {x ATAN2( & % )@C})]) MUL( % SEC( ATAN2( & % )@C )@C )@C}) */
+    /* 288	*/ {{2,/*47,497     */508975    , cMul        ,SelectedParams  ,0, 0}, 0, 0x6}, /* (cMul {-1 (cPow [/&@C x])}) */
+    /* 289	*/ {{2,/*655,60     */62095     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSinh [(cLog [(cPow [& x])])]) 2}) */
+    /* 290	*/ {{2,/*47,498     */509999    , cMul        ,SelectedParams  ,0, 0}, 0, 0x6}, /* (cMul {-1 (cPow [& x])}) */
+    /* 291	*/ {{2,/*569,47     */48697     , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {(cCosh [x]) -1}) */
+    /* 292	*/ {{2,/*650,46     */47754     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSinh [(cMul {x LOG( & )@C})]) -2}) */
+    /* 293	*/ {{3,/*0,616,53   */56205312  , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x LOG( % )@C 0.5}) */
+    /* 294	*/ {{2,/*0,617      */631808    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x LOG( & )@C}) */
+    /* 295	*/ {{3,/*0,53,72    */75551744  , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x 0.5 /%@C}) */
+    /* 296	*/ {{2,/*0,716      */733184    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x (cAnd  <1>)}) */
+    /* 297	*/ {{2,/*10,31      */31754     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {y &}) */
+    /* 298	*/ {{2,/*20,426     */436244    , cMul        ,SelectedParams  ,0, 0}, 0, 0x12}, /* (cMul {% (cPow [x y])}) */
+    /* 299	*/ {{2,/*20,498     */509972    , cMul        ,SelectedParams  ,0, 0}, 0, 0x7}, /* (cMul {% (cPow [& x])}) */
+    /* 300	*/ {{2,/*68,497     */508996    , cMul        ,SelectedParams  ,0, 0}, 0, 0x7}, /* (cMul {-%@C (cPow [/&@C x])}) */
+    /* 301	*/ {{3,/*650,60,20  */21033610  , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSinh [(cMul {x LOG( & )@C})]) 2 %}) */
+    /* 302	*/ {{2,/*20,497     */508948    , cMul        ,SelectedParams  ,0, 0}, 0, 0x7}, /* (cMul {% (cPow [/&@C x])}) */
+    /* 303	*/ {{3,/*564,60,20  */21033524  , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cCosh [(cMul {x LOG( & )@C})]) 2 %}) */
+    /* 304	*/ {{2,/*47,569     */582703    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cCosh [x])}) */
+    /* 305	*/ {{2,/*47,657     */672815    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cSinh [x])}) */
+    /* 306	*/ {{2,/*502,47     */48630     , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {(cPow [/2.718281828459045090795598298427648842335@C x]) -1}) */
+    /* 307	*/ {{2,/*657,47     */48785     , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {(cSinh [x]) -1}) */
+    /* 308	*/ {{2,/*47,0       */47        , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {-1 x}) */
+    /* 309	*/ {{2,/*60,10      */10300     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {2 y}) */
+    /* 310	*/ {{2,/*10,43      */44042     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {y a}) */
+    /* 311	*/ {{2,/*20,453     */463892    , cMul        ,SelectedParams  ,0, 0}, 0, 0x14}, /* (cMul {% (cPow [x (cMul {& y})])}) */
+    /* 312	*/ {{2,/*20,0       */20        , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {% x}) */
+    /* 313	*/ {{2,/*47,400     */409647    , cMul        ,SelectedParams  ,0, 0}, 0, 0x4}, /* (cMul {-1 (cPow [x 2])}) */
+    /* 314	*/ {{2,/*47,462     */473135    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-1 (cPow [(cAdd {x MUL( % -0.5 )@C}) 2])}) */
+    /* 315	*/ {{2,/*20,494     */505876    , cMul        ,SelectedParams  ,0, 0}, 0, 0x1}, /* (cMul {% (cPow [x@P z])}) */
+    /* 316	*/ {{2,/*20,499     */510996    , cMul        ,SelectedParams  ,0, 0}, 0, 0x10}, /* (cMul {% (cPow [& y])}) */
+    /* 317	*/ {{2,/*20,0       */20        , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {% x}) */
+    /* 318	*/ {{2,/*31,10      */10271     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {& y}) */
+    /* 319	*/ {{2,/*31,160     */163871    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {& (cAdd  <2>)}) */
+    /* 320	*/ {{2,/*31,159     */162847    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {& (cAdd  <1>)}) */
+    /* 321	*/ {{2,/*38,37      */37926     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {z b}) */
+    /* 322	*/ {{2,/*68,0       */68        , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {-%@C x}) */
+    /* 323	*/ {{2,/*160,429    */439456    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAdd  <2>) (cPow [x -1])}) */
+    /* 324	*/ {{2,/*159,429    */439455    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAdd  <1>) (cPow [x -1])}) */
+    /* 325	*/ {{2,/*397,10     */10637     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {MUL( & 2 )@C y}) */
+    /* 326	*/ {{2,/*426,20     */20906     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [x y]) %}) */
+    /* 327	*/ {{3,/*38,611,76  */80317478  , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {z (cLog [x]) /LOG( & )@C@C}) */
+    /* 328	*/ {{2,/*499,47     */48627     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cPow [& y]) -1}) */
+    /* 329	*/ {{2,/*533,68     */70165     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAbs [x]) -%@C}) */
+    /* 330	*/ {{2,/*533,20     */21013     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cAbs [x]) %}) */
+    /* 331	*/ {{2,/*611,72     */74339     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cLog [x]) /%@C}) */
+    /* 332	*/ {{2,/*643,53     */54915     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSin [(cMul {x 2})]) 0.5}) */
+    /* 333	*/ {{2,/*0,60       */61440     , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x 2}) */
+    /* 334	*/ {{2,/*643,384    */393859    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {(cSin [(cMul {x 2})]) MUL( % 0.5 )@C}) */
+    /* 335	*/ {{2,/*0,159      */162816    , cMul        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cMul {x (cAdd  <1>)}) */
+    /* 336	*/ {{0,/*           */0         , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul  <1>) */
+    /* 337	*/ {{0,/*           */0         , cMul        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cMul  <2>) */
+    /* 338	*/ {{0,/*           */0         , cMul        ,AnyParams       ,3, 0}, 0, 0x0}, /* (cMul  <3>) */
+    /* 339	*/ {{1,/*46         */46        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul -2 <1>) */
+    /* 340	*/ {{1,/*47         */47        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul -1 <1>) */
+    /* 341	*/ {{1,/*56         */56        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul -1i <1>) */
+    /* 342	*/ {{1,/*57         */57        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul 1i <1>) */
+    /* 343	*/ {{1,/*2          */2         , cMul        ,AnyParams       ,1, 0}, 0, 0x4}, /* (cMul x@P <1>) */
+    /* 344	*/ {{1,/*2          */2         , cMul        ,AnyParams       ,2, 0}, 0, 0x4}, /* (cMul x@P <2>) */
+    /* 345	*/ {{1,/*3          */3         , cMul        ,AnyParams       ,1, 0}, 0, 0x4}, /* (cMul x@N@V <1>) */
+    /* 346	*/ {{1,/*3          */3         , cMul        ,AnyParams       ,2, 0}, 0, 0x4}, /* (cMul x@N@V <2>) */
+    /* 347	*/ {{1,/*47         */47        , cMul        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cMul -1 <2>) */
+    /* 348	*/ {{1,/*0          */0         , cMul        ,AnyParams       ,2, 0}, 0, 0x4}, /* (cMul x <2>) */
+    /* 349	*/ {{2,/*8,17       */17416     , cMul        ,AnyParams       ,1, Oneness_NotOne}, 0, 0x0}, /* (cMul x@M y@M <1>) */
+    /* 350	*/ {{1,/*19         */19        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul %@N <1>) */
+    /* 351	*/ {{1,/*68         */68        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul -%@C <1>) */
+    /* 352	*/ {{1,/*21         */21        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul %@P <1>) */
+    /* 353	*/ {{2,/*74,611     */625738    , cMul        ,AnyParams       ,1, 0}, 0, 0x1}, /* (cMul /LOG( % )@C@C (cLog [x]) <1>) */
+    /* 354	*/ {{1,/*429        */429       , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul (cPow [x -1]) <1>) */
+    /* 355	*/ {{1,/*415        */415       , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul (cPow [% y]) <1>) */
+    /* 356	*/ {{1,/*446        */446       , cMul        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cMul (cPow [(cLog [z]) -1]) <2>) */
+    /* 357	*/ {{2,/*446,611    */626110    , cMul        ,AnyParams       ,1, 0}, 0, 0x16}, /* (cMul (cPow [(cLog [z]) -1]) (cLog [x]) <1>) */
+    /* 358	*/ {{1,/*533        */533       , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul (cAbs [x]) <1>) */
+    /* 359	*/ {{1,/*611        */611       , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul (cLog [x]) <1>) */
+    /* 360	*/ {{1,/*616        */616       , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul LOG( % )@C <1>) */
+    /* 361	*/ {{1,/*0          */0         , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul x <1>) */
+    /* 362	*/ {{1,/*38         */38        , cMul        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cMul z <2>) */
+    /* 363	*/ {{1,/*38         */38        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul z <1>) */
+    /* 364	*/ {{2,/*42,45      */46122     , cMul        ,AnyParams       ,2, Oneness_NotOne}, 0, 0x0}, /* (cMul z@M a@M <2>) */
+    /* 365	*/ {{1,/*45         */45        , cMul        ,AnyParams       ,1, Oneness_NotOne}, 0, 0x0}, /* (cMul a@M <1>) */
+    /* 366	*/ {{1,/*407        */407       , cMul        ,AnyParams       ,1, 0}, 0, 0x4}, /* (cMul (cPow [x %@I@P]) <1>) */
+    /* 367	*/ {{1,/*408        */408       , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul (cPow [x (cAdd {% -MIN( % & )@C@C})]) <1>) */
+    /* 368	*/ {{1,/*409        */409       , cMul        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cMul (cPow [x (cAdd {& -MIN( % & )@C@C})]) <2>) */
+    /* 369	*/ {{1,/*410        */410       , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul (cPow [x ADD( % -1 )@C]) <1>) */
+    /* 370	*/ {{1,/*411        */411       , cMul        ,AnyParams       ,2, 0}, 0, 0x4}, /* (cMul (cPow [x &@I]) <2>) */
+    /* 371	*/ {{1,/*21         */21        , cMul        ,AnyParams       ,1, 0}, 0, 0x1}, /* (cMul %@P <1>) */
+    /* 372	*/ {{1,/*68         */68        , cMul        ,AnyParams       ,2, 0}, 0, 0x1}, /* (cMul -%@C <2>) */
+    /* 373	*/ {{1,/*470        */470       , cMul        ,AnyParams       ,1, 0}, 0, 0x12}, /* (cMul (cPow [y x]) <1>) */
+    /* 374	*/ {{1,/*471        */471       , cMul        ,AnyParams       ,3, 0}, 0, 0x0}, /* (cMul (cPow [y (cAdd  <2>)]) <3>) */
+    /* 375	*/ {{1,/*472        */472       , cMul        ,AnyParams       ,3, 0}, 0, 0x12}, /* (cMul (cPow [y (cAdd x <2>)]) <3>) */
+    /* 376	*/ {{1,/*0          */0         , cMul        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cMul x <2>) */
+    /* 377	*/ {{1,/*0          */0         , cMul        ,AnyParams       ,3, 0}, 0, 0x0}, /* (cMul x <3>) */
+    /* 378	*/ {{1,/*26         */26        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul %@M <1>) */
+    /* 379	*/ {{1,/*20         */20        , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul % <1>) */
+    /* 380	*/ {{2,/*20,31      */31764     , cMul        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cMul % & <1>) */
+    /* 381	*/ {{1,/*31         */31        , cMul        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cMul & <2>) */
+    /* 382	*/ {{1,/*678        */678       , cMul        ,AnyParams       ,2, 0}, 0, 0x0}, /* (cMul DIV( & % )@C <2>) */
+    /* 383	*/ {{2,/*42,45      */46122     , cMul        ,AnyParams       ,1, Oneness_NotOne}, 0, 0x0}, /* (cMul z@M a@M <1>) */
+    /* 384	*/ {{2,/*20,53      */54292     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( % 0.5 )@C */
+    /* 385	*/ {{2,/*31,53      */54303     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( & 0.5 )@C */
+    /* 386	*/ {{2,/*53,387     */396341    , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( 0.5 MUL( & /SQRT( % )@C@C )@C )@C */
+    /* 387	*/ {{2,/*31,77      */78879     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( & /SQRT( % )@C@C )@C */
+    /* 388	*/ {{2,/*390,528    */541062    , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( MUL( -0.25 /%@C )@C POW( & 2 )@C )@C */
+    /* 389	*/ {{2,/*46,20      */20526     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( -2 % )@C */
+    /* 390	*/ {{2,/*49,72      */73777     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( -0.25 /%@C )@C */
+    /* 391	*/ {{2,/*60,20      */20540     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( 2 % )@C */
+    /* 392	*/ {{2,/*20,629     */644116    , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( % SEC( ATAN( /%@C )@C )@C )@C */
+    /* 393	*/ {{2,/*20,631     */646164    , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( % SEC( ATAN2( & % )@C )@C )@C */
+    /* 394	*/ {{2,/*20,48      */49172     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( % -0.5 )@C */
+    /* 395	*/ {{2,/*20,31      */31764     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( % & )@C */
+    /* 396	*/ {{2,/*20,39      */39956     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( % z@C )@C */
+    /* 397	*/ {{2,/*31,60      */61471     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( & 2 )@C */
+    /* 398	*/ {{2,/*53,72      */73781     , cMul        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MUL( 0.5 /%@C )@C */
+    /* 399	*/ {{2,/*79,53      */54351     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cAdd {(cMul {(cPow [x 2]) -1}) 1}) 0.5]) */
+    /* 400	*/ {{2,/*0,60       */61440     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x 2]) */
+    /* 401	*/ {{2,/*98,47      */48226     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cPow [x -1]) 1}) -1]) */
+    /* 402	*/ {{2,/*81,48      */49233     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {1 (cPow [x 2])}) -0.5]) */
+    /* 403	*/ {{2,/*111,53     */54383     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cPow [x 2]) -1}) 0.5]) */
+    /* 404	*/ {{2,/*90,53      */54362     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cPow [x 2]) 1}) 0.5]) */
+    /* 405	*/ {{2,/*108,47     */48236     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cPow [% x]) 1}) -1]) */
+    /* 406	*/ {{2,/*91,48      */49243     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {1 (cMul {-1 (cPow [x 2])})}) -0.5]) */
+    /* 407	*/ {{2,/*0,24       */24576     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x %@I@P]) */
+    /* 408	*/ {{2,/*0,113      */115712    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x (cAdd {% -MIN( % & )@C@C})]) */
+    /* 409	*/ {{2,/*0,115      */117760    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x (cAdd {& -MIN( % & )@C@C})]) */
+    /* 410	*/ {{2,/*0,190      */194560    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x ADD( % -1 )@C]) */
+    /* 411	*/ {{2,/*0,34       */34816     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x &@I]) */
+    /* 412	*/ {{2,/*0,628      */643072    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x MIN( % & )@C]) */
+    /* 413	*/ {{2,/*0,60       */61440     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [x 2]) */
+    /* 414	*/ {{2,/*10,47      */48138     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [y -1]) */
+    /* 415	*/ {{2,/*20,10      */10260     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [% y]) */
+    /* 416	*/ {{2,/*101,53     */54373     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cAdd {-1 (cPow [x 2])}) 0.5]) */
+    /* 417	*/ {{2,/*103,47     */48231     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cAdd {1 (cMul {-1 x})}) -1]) */
+    /* 418	*/ {{2,/*119,60     */61559     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cMul {x SQRT( % )@C}) (cMul {y MUL( 0.5 MUL( & /SQRT( % )@C@C )@C )@C})}) 2]) */
+    /* 419	*/ {{2,/*99,47      */48227     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cExp [(cMul -2 <1>)]) 1}) -1]) */
+    /* 420	*/ {{2,/*217,384    */393433    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cMul {x POW( a@C /%@C )@C}) MUL( % 0.5 )@C]) */
+    /* 421	*/ {{2,/*219,385    */394459    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cMul {y POW( z@C /&@C )@C}) MUL( & 0.5 )@C]) */
+    /* 422	*/ {{2,/*336,31     */32080     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cMul  <1>) &]) */
+    /* 423	*/ {{2,/*0,14       */14336     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x y@O]) */
+    /* 424	*/ {{2,/*0,15       */15360     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x y@F]) */
+    /* 425	*/ {{2,/*2,10       */10242     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x@P y]) */
+    /* 426	*/ {{2,/*0,10       */10240     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x y]) */
+    /* 427	*/ {{2,/*0,22       */22528     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x %@E]) */
+    /* 428	*/ {{2,/*0,384      */393216    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x MUL( % 0.5 )@C]) */
+    /* 429	*/ {{2,/*0,47       */48128     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x -1]) */
+    /* 430	*/ {{2,/*0,616      */630784    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x LOG( % )@C]) */
+    /* 431	*/ {{2,/*10,32      */32778     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [y &@E]) */
+    /* 432	*/ {{2,/*10,385     */394250    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [y MUL( & 0.5 )@C]) */
+    /* 433	*/ {{2,/*10,60      */61450     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [y 2]) */
+    /* 434	*/ {{2,/*20,0       */20        , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [% x]) */
+    /* 435	*/ {{2,/*20,38      */38932     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [% z]) */
+    /* 436	*/ {{2,/*20,159     */162836    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [% (cAdd  <1>)]) */
+    /* 437	*/ {{2,/*31,38      */38943     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [& z]) */
+    /* 438	*/ {{2,/*104,47     */48232     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {x -1}) -1]) */
+    /* 439	*/ {{2,/*105,47     */48233     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {x 1}) -1]) */
+    /* 440	*/ {{2,/*107,47     */48235     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cPow [% (cMul {x -1})]) -1}) -1]) */
+    /* 441	*/ {{2,/*20,230     */235540    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [% (cMul {x -1})]) */
+    /* 442	*/ {{2,/*121,60     */61561     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {x y}) 2]) */
+    /* 443	*/ {{2,/*122,60     */61562     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {x (cMul {-1 y})}) 2]) */
+    /* 444	*/ {{2,/*187,10     */10427     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [ADD( % 1 )@C y]) */
+    /* 445	*/ {{2,/*336,47     */48464     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cMul  <1>) -1]) */
+    /* 446	*/ {{2,/*613,47     */48741     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cLog [z]) -1]) */
+    /* 447	*/ {{2,/*0,309      */316416    , cPow        ,PositionalParams,0, 0}, 0, 0x12}, /* (cPow [x (cMul {2 y})]) */
+    /* 448	*/ {{2,/*38,159     */162854    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [z (cAdd  <1>)]) */
+    /* 449	*/ {{2,/*58,10      */10298     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [1 y]) */
+    /* 450	*/ {{2,/*62,337     */345150    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [2.718281828459045090795598298427648842335 (cMul  <2>)]) */
+    /* 451	*/ {{2,/*156,60     */61596     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cPow [x y]) MUL( % 0.5 )@C}) 2]) */
+    /* 452	*/ {{2,/*0,297      */304128    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x (cMul {y &})]) */
+    /* 453	*/ {{2,/*0,318      */325632    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x (cMul {& y})]) */
+    /* 454	*/ {{2,/*0,325      */332800    , cPow        ,PositionalParams,0, 0}, 0, 0x14}, /* (cPow [x (cMul {MUL( & 2 )@C y})]) */
+    /* 455	*/ {{2,/*75,0       */75        , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [/2.718281828459045090795598298427648842335@C x]) */
+    /* 456	*/ {{2,/*75,541     */554059    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [/2.718281828459045090795598298427648842335@C (cAsinh [x])]) */
+    /* 457	*/ {{2,/*133,47     */48261     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cMul {(cAdd  <2>) (cPow [x -1])}) (cMul  <1>)}) -1]) */
+    /* 458	*/ {{2,/*134,47     */48262     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cMul {(cAdd  <1>) (cPow [x -1])}) 1}) -1]) */
+    /* 459	*/ {{2,/*124,47     */48252     , cPow        ,PositionalParams,0, 0}, 0, 0x5}, /* (cPow [(cAdd {-1 (cPow [% x])}) -1]) */
+    /* 460	*/ {{2,/*125,53     */54397     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {1 (cPow [(cAdd  <1>) 2])}) 0.5]) */
+    /* 461	*/ {{2,/*81,53      */54353     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cAdd {1 (cPow [x 2])}) 0.5]) */
+    /* 462	*/ {{2,/*128,60     */61568     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {x MUL( % -0.5 )@C}) 2]) */
+    /* 463	*/ {{2,/*129,60     */61569     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {x MUL( % 0.5 )@C}) 2]) */
+    /* 464	*/ {{2,/*150,47     */48278     , cPow        ,PositionalParams,0, 0}, 0, 0x5}, /* (cPow [(cAdd {1 (cPow [% x])}) -1]) */
+    /* 465	*/ {{2,/*159,60     */61599     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd  <1>) 2]) */
+    /* 466	*/ {{2,/*62,542     */555070    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [2.718281828459045090795598298427648842335 (cAsinh [(cAdd  <1>)])]) */
+    /* 467	*/ {{2,/*75,542     */555083    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [/2.718281828459045090795598298427648842335@C (cAsinh [(cAdd  <1>)])]) */
+    /* 468	*/ {{2,/*157,60     */61597     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cPow [x (cMul {y &})]) MUL( % 0.5 )@C}) 2]) */
+    /* 469	*/ {{2,/*62,541     */554046    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [2.718281828459045090795598298427648842335 (cAsinh [x])]) */
+    /* 470	*/ {{2,/*10,0       */10        , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [y x]) */
+    /* 471	*/ {{2,/*10,160     */163850    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [y (cAdd  <2>)]) */
+    /* 472	*/ {{2,/*10,167     */171018    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [y (cAdd x <2>)]) */
+    /* 473	*/ {{2,/*10,0       */10        , cPow        ,PositionalParams,0, 0}, 0, 0x12}, /* (cPow [y x]) */
+    /* 474	*/ {{2,/*10,167     */171018    , cPow        ,PositionalParams,0, 0}, 0, 0x12}, /* (cPow [y (cAdd x <2>)]) */
+    /* 475	*/ {{2,/*172,47     */48300     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cAdd (cMul x <1>) <2>) -1]) */
+    /* 476	*/ {{2,/*177,47     */48305     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cAdd x <1>) -1]) */
+    /* 477	*/ {{2,/*337,47     */48465     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cMul  <2>) -1]) */
+    /* 478	*/ {{2,/*338,47     */48466     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cMul  <3>) -1]) */
+    /* 479	*/ {{2,/*376,47     */48504     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cMul x <2>) -1]) */
+    /* 480	*/ {{2,/*377,47     */48505     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cMul x <3>) -1]) */
+    /* 481	*/ {{2,/*561,47     */48689     , cPow        ,PositionalParams,0, 0}, 0, 0x5}, /* (cPow [(cCos [(cMul {-%@C x})]) -1]) */
+    /* 482	*/ {{2,/*554,60     */61994     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cCos [x]) 2]) */
+    /* 483	*/ {{2,/*554,60     */61994     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cCos [x]) 2]) */
+    /* 484	*/ {{2,/*569,47     */48697     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cCosh [x]) -1]) */
+    /* 485	*/ {{2,/*569,47     */48697     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cCosh [x]) -1]) */
+    /* 486	*/ {{2,/*565,47     */48693     , cPow        ,PositionalParams,0, 0}, 0, 0x5}, /* (cPow [(cCosh [(cMul {-%@C x})]) -1]) */
+    /* 487	*/ {{2,/*569,20     */21049     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cCosh [x]) %]) */
+    /* 488	*/ {{2,/*569,187    */192057    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cCosh [x]) ADD( % 1 )@C]) */
+    /* 489	*/ {{2,/*632,60     */62072     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cSin [x]) 2]) */
+    /* 490	*/ {{2,/*632,60     */62072     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cSin [x]) 2]) */
+    /* 491	*/ {{2,/*0,10       */10240     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [x y]) */
+    /* 492	*/ {{2,/*0,38       */38912     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x z]) */
+    /* 493	*/ {{2,/*0,140      */143360    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x (cAdd {y z})]) */
+    /* 494	*/ {{2,/*2,38       */38914     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x@P z]) */
+    /* 495	*/ {{2,/*10,60      */61450     , cPow        ,PositionalParams,0, 0}, 0, 0x8}, /* (cPow [y 2]) */
+    /* 496	*/ {{2,/*31,0       */31        , cPow        ,PositionalParams,0, 0}, 0, 0x6}, /* (cPow [& x]) */
+    /* 497	*/ {{2,/*73,0       */73        , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [/&@C x]) */
+    /* 498	*/ {{2,/*31,0       */31        , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [& x]) */
+    /* 499	*/ {{2,/*31,10      */10271     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [& y]) */
+    /* 500	*/ {{2,/*73,0       */73        , cPow        ,PositionalParams,0, 0}, 0, 0x6}, /* (cPow [/&@C x]) */
+    /* 501	*/ {{2,/*62,0       */62        , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [2.718281828459045090795598298427648842335 x]) */
+    /* 502	*/ {{2,/*75,0       */75        , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [/2.718281828459045090795598298427648842335@C x]) */
+    /* 503	*/ {{2,/*158,60     */61598     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cAdd {(cPow [& y]) MUL( % 0.5 )@C}) 2]) */
+    /* 504	*/ {{2,/*528,10     */10768     , cPow        ,PositionalParams,0, 0}, 0, 0x10}, /* (cPow [POW( & 2 )@C y]) */
+    /* 505	*/ {{2,/*62,0       */62        , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [2.718281828459045090795598298427648842335 x]) */
+    /* 506	*/ {{2,/*31,137     */140319    , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [& (cAdd {y (cMul {z (cLog [x]) /LOG( & )@C@C})})]) */
+    /* 507	*/ {{2,/*554,47     */48682     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cCos [x]) -1]) */
+    /* 508	*/ {{2,/*554,47     */48682     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cCos [x]) -1]) */
+    /* 509	*/ {{2,/*563,47     */48691     , cPow        ,PositionalParams,0, 0}, 0, 0x1}, /* (cPow [(cCos [(cMul -%@C <1>)]) -1]) */
+    /* 510	*/ {{2,/*611,47     */48739     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cLog [x]) -1]) */
+    /* 511	*/ {{2,/*618,47     */48746     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cLog10 [x]) -1]) */
+    /* 512	*/ {{2,/*619,47     */48747     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cLog2 [x]) -1]) */
+    /* 513	*/ {{2,/*0,47       */48128     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [x -1]) */
+    /* 514	*/ {{2,/*632,47     */48760     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cSin [x]) -1]) */
+    /* 515	*/ {{2,/*657,47     */48785     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cSinh [x]) -1]) */
+    /* 516	*/ {{2,/*660,47     */48788     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cTan [x]) -1]) */
+    /* 517	*/ {{2,/*660,47     */48788     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cTan [x]) -1]) */
+    /* 518	*/ {{2,/*669,47     */48797     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cTanh [x]) -1]) */
+    /* 519	*/ {{2,/*669,47     */48797     , cPow        ,PositionalParams,0, 0}, 0, 0x4}, /* (cPow [(cTanh [x]) -1]) */
+    /* 520	*/ {{2,/*671,47     */48799     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [(cTanh [(cMul {x LOG( % )@C 0.5})]) -1]) */
+    /* 521	*/ {{2,/*0,28       */28672     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x %@E@P]) */
+    /* 522	*/ {{2,/*0,29       */29696     , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [x %@O@P]) */
+    /* 523	*/ {{2,/*20,0       */20        , cPow        ,PositionalParams,0, 0}, 0, 0x1}, /* (cPow [% x]) */
+    /* 524	*/ {{2,/*21,0       */21        , cPow        ,PositionalParams,0, 0}, 0, 0x0}, /* (cPow [%@P x]) */
+    /* 525	*/ {{2,/*20,10      */10260     , cPow        ,PositionalParams,0, 0}, 0, 0x1}, /* (cPow [% y]) */
+    /* 526	*/ {{2,/*7,10       */10247     , cPow        ,PositionalParams,0, 0}, Sign_Positive, 0x0}, /* (cPow [x y])@P */
+    /* 527	*/ {{2,/*20,31      */31764     , cPow        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* POW( % & )@C */
+    /* 528	*/ {{2,/*31,60      */61471     , cPow        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* POW( & 2 )@C */
+    /* 529	*/ {{2,/*39,73      */74791     , cPow        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* POW( z@C /&@C )@C */
+    /* 530	*/ {{2,/*44,72      */73772     , cPow        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* POW( a@C /%@C )@C */
+    /* 531	*/ {{2,/*384,60     */61824     , cPow        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* POW( MUL( % 0.5 )@C 2 )@C */
+    /* 532	*/ {{2,/*31,72      */73759     , cPow        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* POW( & /%@C )@C */
+    /* 533	*/ {{1,/*0          */0         , cAbs        ,PositionalParams,0, 0}, 0, 0x0}, /* (cAbs [x]) */
+    /* 534	*/ {{1,/*10         */10        , cAbs        ,PositionalParams,0, 0}, 0, 0x0}, /* (cAbs [y]) */
+    /* 535	*/ {{1,/*267        */267       , cAbs        ,PositionalParams,0, 0}, 0, 0x0}, /* (cAbs [(cMul {x y})]) */
+    /* 536	*/ {{1,/*0          */0         , cAcos       ,PositionalParams,0, 0}, 0, 0x0}, /* (cAcos [x]) */
+    /* 537	*/ {{1,/*0          */0         , cAcosh      ,PositionalParams,0, 0}, 0, 0x0}, /* (cAcosh [x]) */
+    /* 538	*/ {{1,/*336        */336       , cAsin       ,PositionalParams,0, 0}, 0, 0x0}, /* (cAsin [(cMul  <1>)]) */
+    /* 539	*/ {{1,/*0          */0         , cAsin       ,PositionalParams,0, 0}, 0, 0x0}, /* (cAsin [x]) */
+    /* 540	*/ {{1,/*336        */336       , cAsinh      ,PositionalParams,0, 0}, 0, 0x0}, /* (cAsinh [(cMul  <1>)]) */
+    /* 541	*/ {{1,/*0          */0         , cAsinh      ,PositionalParams,0, 0}, 0, 0x0}, /* (cAsinh [x]) */
+    /* 542	*/ {{1,/*159        */159       , cAsinh      ,PositionalParams,0, 0}, 0, 0x0}, /* (cAsinh [(cAdd  <1>)]) */
+    /* 543	*/ {{1,/*0          */0         , cAtan       ,PositionalParams,0, 0}, 0, 0x0}, /* (cAtan [x]) */
+    /* 544	*/ {{1,/*72         */72        , cAtan       ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* ATAN( /%@C )@C */
+    /* 545	*/ {{1,/*20         */20        , cAtan       ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* ATAN( % )@C */
+    /* 546	*/ {{2,/*0,10       */10240     , cAtan2      ,PositionalParams,0, 0}, 0, 0x0}, /* (cAtan2 [x y]) */
+    /* 547	*/ {{2,/*31,20      */20511     , cAtan2      ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* ATAN2( & % )@C */
+    /* 548	*/ {{1,/*0          */0         , cAtanh      ,PositionalParams,0, 0}, 0, 0x0}, /* (cAtanh [x]) */
+    /* 549	*/ {{1,/*93         */93        , cCeil       ,PositionalParams,0, 0}, 0, 0x0}, /* (cCeil [(cAdd {x -0.5})]) */
+    /* 550	*/ {{1,/*159        */159       , cCeil       ,PositionalParams,0, 0}, 0, 0x0}, /* (cCeil [(cAdd  <1>)]) */
+    /* 551	*/ {{1,/*336        */336       , cCeil       ,PositionalParams,0, 0}, 0, 0x0}, /* (cCeil [(cMul  <1>)]) */
+    /* 552	*/ {{1,/*0          */0         , cCeil       ,PositionalParams,0, 0}, 0, 0x4}, /* (cCeil [x]) */
+    /* 553	*/ {{1,/*0          */0         , cCeil       ,PositionalParams,0, 0}, 0, 0x0}, /* (cCeil [x]) */
+    /* 554	*/ {{1,/*0          */0         , cCos        ,PositionalParams,0, 0}, 0, 0x0}, /* (cCos [x]) */
+    /* 555	*/ {{1,/*9          */9         , cCos        ,PositionalParams,0, 0}, 0, 0x4}, /* (cCos [x@H]) */
+    /* 556	*/ {{1,/*10         */10        , cCos        ,PositionalParams,0, 0}, 0, 0x0}, /* (cCos [y]) */
+    /* 557	*/ {{1,/*122        */122       , cCos        ,PositionalParams,0, 0}, 0, 0x0}, /* (cCos [(cAdd {x (cMul {-1 y})})]) */
+    /* 558	*/ {{1,/*121        */121       , cCos        ,PositionalParams,0, 0}, 0, 0x0}, /* (cCos [(cAdd {x y})]) */
+    /* 559	*/ {{1,/*159        */159       , cCos        ,PositionalParams,0, 0}, 0, 0x0}, /* (cCos [(cAdd  <1>)]) */
+    /* 560	*/ {{1,/*0          */0         , cCos        ,PositionalParams,0, 0}, 0, 0x4}, /* (cCos [x]) */
+    /* 561	*/ {{1,/*322        */322       , cCos        ,PositionalParams,0, 0}, 0, 0x0}, /* (cCos [(cMul {-%@C x})]) */
+    /* 562	*/ {{1,/*336        */336       , cCos        ,PositionalParams,0, 0}, 0, 0x0}, /* (cCos [(cMul  <1>)]) */
+    /* 563	*/ {{1,/*351        */351       , cCos        ,PositionalParams,0, 0}, 0, 0x0}, /* (cCos [(cMul -%@C <1>)]) */
+    /* 564	*/ {{1,/*294        */294       , cCosh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cCosh [(cMul {x LOG( & )@C})]) */
+    /* 565	*/ {{1,/*322        */322       , cCosh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cCosh [(cMul {-%@C x})]) */
+    /* 566	*/ {{1,/*336        */336       , cCosh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cCosh [(cMul  <1>)]) */
+    /* 567	*/ {{1,/*615        */615       , cCosh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cCosh [(cLog [(cPow [& x])])]) */
+    /* 568	*/ {{1,/*0          */0         , cCosh       ,PositionalParams,0, 0}, 0, 0x4}, /* (cCosh [x]) */
+    /* 569	*/ {{1,/*0          */0         , cCosh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cCosh [x]) */
+    /* 570	*/ {{1,/*0          */0         , cExp        ,PositionalParams,0, 0}, 0, 0x0}, /* (cExp [x]) */
+    /* 571	*/ {{1,/*10         */10        , cExp        ,PositionalParams,0, 0}, 0, 0x0}, /* (cExp [y]) */
+    /* 572	*/ {{1,/*121        */121       , cExp        ,PositionalParams,0, 0}, 0, 0x0}, /* (cExp [(cAdd {x y})]) */
+    /* 573	*/ {{1,/*339        */339       , cExp        ,PositionalParams,0, 0}, 0, 0x0}, /* (cExp [(cMul -2 <1>)]) */
+    /* 574	*/ {{1,/*0          */0         , cExp2       ,PositionalParams,0, 0}, 0, 0x0}, /* (cExp2 [x]) */
+    /* 575	*/ {{1,/*10         */10        , cExp2       ,PositionalParams,0, 0}, 0, 0x0}, /* (cExp2 [y]) */
+    /* 576	*/ {{1,/*121        */121       , cExp2       ,PositionalParams,0, 0}, 0, 0x0}, /* (cExp2 [(cAdd {x y})]) */
+    /* 577	*/ {{1,/*94         */94        , cFloor      ,PositionalParams,0, 0}, 0, 0x0}, /* (cFloor [(cAdd {x 0.5})]) */
+    /* 578	*/ {{1,/*159        */159       , cFloor      ,PositionalParams,0, 0}, 0, 0x0}, /* (cFloor [(cAdd  <1>)]) */
+    /* 579	*/ {{1,/*336        */336       , cFloor      ,PositionalParams,0, 0}, 0, 0x0}, /* (cFloor [(cMul  <1>)]) */
+    /* 580	*/ {{1,/*0          */0         , cFloor      ,PositionalParams,0, 0}, 0, 0x4}, /* (cFloor [x]) */
+    /* 581	*/ {{1,/*0          */0         , cFloor      ,PositionalParams,0, 0}, 0, 0x0}, /* (cFloor [x]) */
+    /* 582	*/ {{2,/*428,432    */442796    , cHypot      ,PositionalParams,0, 0}, 0, 0x0}, /* (cHypot [(cPow [x MUL( % 0.5 )@C]) (cPow [y MUL( & 0.5 )@C])]) */
+    /* 583	*/ {{2,/*428,421    */431532    , cHypot      ,PositionalParams,0, 0}, 0, 0x0}, /* (cHypot [(cPow [x MUL( % 0.5 )@C]) (cPow [(cMul {y POW( z@C /&@C )@C}) MUL( & 0.5 )@C])]) */
+    /* 584	*/ {{2,/*420,421    */431524    , cHypot      ,PositionalParams,0, 0}, 0, 0x0}, /* (cHypot [(cPow [(cMul {x POW( a@C /%@C )@C}) MUL( % 0.5 )@C]) (cPow [(cMul {y POW( z@C /&@C )@C}) MUL( & 0.5 )@C])]) */
+    /* 585	*/ {{3,/*0,10,38    */39856128  , cIf         ,PositionalParams,0, 0}, 0, 0x4}, /* (cIf [x y z]) */
+    /* 586	*/ {{3,/*0,31,39    */40926208  , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x & z@C]) */
+    /* 587	*/ {{3,/*0,43,37    */38841344  , cIf         ,PositionalParams,0, 0}, 0, 0x4}, /* (cIf [x a b]) */
+    /* 588	*/ {{3,/*0,112,116  */121749504 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cAdd {y a}) (cAdd {z b})]) */
+    /* 589	*/ {{3,/*0,188,189  */198373376 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x ADD( % & )@C ADD( % z@C )@C]) */
+    /* 590	*/ {{3,/*0,310,321  */336910336 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cMul {y a}) (cMul {z b})]) */
+    /* 591	*/ {{3,/*0,395,396  */415640576 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x MUL( % & )@C MUL( % z@C )@C]) */
+    /* 592	*/ {{3,/*0,435,437  */458673152 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cPow [% z]) (cPow [& z])]) */
+    /* 593	*/ {{3,/*0,449,50   */52888576  , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cPow [1 y]) 0]) */
+    /* 594	*/ {{3,/*0,444,415  */435613696 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cPow [ADD( % 1 )@C y]) (cPow [% y])]) */
+    /* 595	*/ {{3,/*0,621,622  */652850176 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cMax [y a]) (cMax [z b])]) */
+    /* 596	*/ {{3,/*0,625,626  */657048576 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cMin [y a]) (cMin [z b])]) */
+    /* 597	*/ {{3,/*689,23,71  */74473137  , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [(cLess [x 0]) %@D1 -%@C@D1]) */
+    /* 598	*/ {{3,/*689,23,71  */74473137  , cIf         ,PositionalParams,0, 0}, 0, 0x4}, /* (cIf [(cLess [x 0]) %@D1 -%@C@D1]) */
+    /* 599	*/ {{3,/*695,23,71  */74473143  , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [(cGreater [x 0]) %@D1 -%@C@D1]) */
+    /* 600	*/ {{3,/*695,23,71  */74473143  , cIf         ,PositionalParams,0, 0}, 0, 0x4}, /* (cIf [(cGreater [x 0]) %@D1 -%@C@D1]) */
+    /* 601	*/ {{3,/*0,701,30   */32175104  , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cNot [y]) %@L]) */
+    /* 602	*/ {{3,/*0,712,713  */748363776 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cAnd {y a}) (cAnd {z b})]) */
+    /* 603	*/ {{3,/*0,10,708   */742402048 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x y (cNot [%])]) */
+    /* 604	*/ {{3,/*0,10,38    */39856128  , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x y z]) */
+    /* 605	*/ {{3,/*0,30,701   */735082496 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x %@L (cNot [y])]) */
+    /* 606	*/ {{3,/*0,708,10   */11210752  , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cNot [%]) y]) */
+    /* 607	*/ {{3,/*0,719,722  */757808128 , cIf         ,PositionalParams,0, 0}, 0, 0x0}, /* (cIf [x (cOr {y a}) (cOr {z b})]) */
+    /* 608	*/ {{3,/*6,20,31    */32526342  , cIf         ,AnyParams       ,0, 0}, 0, 0x0}, /* (cIf x@L % &) */
+    /* 609	*/ {{1,/*159        */159       , cInt        ,PositionalParams,0, 0}, 0, 0x0}, /* (cInt [(cAdd  <1>)]) */
+    /* 610	*/ {{1,/*336        */336       , cLog        ,PositionalParams,0, 0}, 0, 0x0}, /* (cLog [(cMul  <1>)]) */
+    /* 611	*/ {{1,/*0          */0         , cLog        ,PositionalParams,0, 0}, 0, 0x0}, /* (cLog [x]) */
+    /* 612	*/ {{1,/*10         */10        , cLog        ,PositionalParams,0, 0}, 0, 0x0}, /* (cLog [y]) */
+    /* 613	*/ {{1,/*38         */38        , cLog        ,PositionalParams,0, 0}, 0, 0x0}, /* (cLog [z]) */
+    /* 614	*/ {{1,/*267        */267       , cLog        ,PositionalParams,0, 0}, 0, 0x0}, /* (cLog [(cMul {x y})]) */
+    /* 615	*/ {{1,/*498        */498       , cLog        ,PositionalParams,0, 0}, 0, 0x0}, /* (cLog [(cPow [& x])]) */
+    /* 616	*/ {{1,/*20         */20        , cLog        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* LOG( % )@C */
+    /* 617	*/ {{1,/*31         */31        , cLog        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* LOG( & )@C */
+    /* 618	*/ {{1,/*0          */0         , cLog10      ,PositionalParams,0, 0}, 0, 0x0}, /* (cLog10 [x]) */
+    /* 619	*/ {{1,/*0          */0         , cLog2       ,PositionalParams,0, 0}, 0, 0x0}, /* (cLog2 [x]) */
+    /* 620	*/ {{2,/*0,10       */10240     , cMax        ,PositionalParams,0, 0}, 0, 0x0}, /* (cMax [x y]) */
+    /* 621	*/ {{2,/*10,43      */44042     , cMax        ,PositionalParams,0, 0}, 0, 0x0}, /* (cMax [y a]) */
+    /* 622	*/ {{2,/*38,37      */37926     , cMax        ,PositionalParams,0, 0}, 0, 0x0}, /* (cMax [z b]) */
+    /* 623	*/ {{1,/*0          */0         , cMax        ,AnyParams       ,1, 0}, 0, 0x4}, /* (cMax x <1>) */
+    /* 624	*/ {{2,/*0,10       */10240     , cMin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cMin [x y]) */
+    /* 625	*/ {{2,/*10,43      */44042     , cMin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cMin [y a]) */
+    /* 626	*/ {{2,/*38,37      */37926     , cMin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cMin [z b]) */
+    /* 627	*/ {{1,/*0          */0         , cMin        ,AnyParams       ,1, 0}, 0, 0x4}, /* (cMin x <1>) */
+    /* 628	*/ {{2,/*20,31      */31764     , cMin        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* MIN( % & )@C */
+    /* 629	*/ {{1,/*544        */544       , cSec        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* SEC( ATAN( /%@C )@C )@C */
+    /* 630	*/ {{1,/*545        */545       , cSec        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* SEC( ATAN( % )@C )@C */
+    /* 631	*/ {{1,/*547        */547       , cSec        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* SEC( ATAN2( & % )@C )@C */
+    /* 632	*/ {{1,/*0          */0         , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [x]) */
+    /* 633	*/ {{1,/*10         */10        , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [y]) */
+    /* 634	*/ {{1,/*121        */121       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cAdd {x y})]) */
+    /* 635	*/ {{1,/*122        */122       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cAdd {x (cMul {-1 y})})]) */
+    /* 636	*/ {{1,/*0          */0         , cSin        ,PositionalParams,0, 0}, 0, 0x4}, /* (cSin [x]) */
+    /* 637	*/ {{1,/*127        */127       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cAdd {x 0.7853981633974482789994908671360462903976})]) */
+    /* 638	*/ {{1,/*130        */130       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cAdd {x ATAN( /%@C )@C})]) */
+    /* 639	*/ {{1,/*131        */131       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cAdd {x ATAN( % )@C})]) */
+    /* 640	*/ {{1,/*132        */132       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cAdd {x ATAN2( & % )@C})]) */
+    /* 641	*/ {{1,/*159        */159       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cAdd  <1>)]) */
+    /* 642	*/ {{1,/*202        */202       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cMul {-1 (cAdd  <1>)})]) */
+    /* 643	*/ {{1,/*333        */333       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cMul {x 2})]) */
+    /* 644	*/ {{1,/*317        */317       , cSin        ,PositionalParams,0, 0}, 0, 0x5}, /* (cSin [(cMul {% x})]) */
+    /* 645	*/ {{1,/*336        */336       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cMul  <1>)]) */
+    /* 646	*/ {{1,/*351        */351       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cMul -%@C <1>)]) */
+    /* 647	*/ {{1,/*350        */350       , cSin        ,PositionalParams,0, 0}, 0, 0x0}, /* (cSin [(cMul %@N <1>)]) */
+    /* 648	*/ {{1,/*9          */9         , cSin        ,PositionalParams,0, 0}, 0, 0x4}, /* (cSin [x@H]) */
+    /* 649	*/ {{1,/*379        */379       , cSin        ,PositionalParams,0, 0}, 0, 0x1}, /* (cSin [(cMul % <1>)]) */
+    /* 650	*/ {{1,/*294        */294       , cSinh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cSinh [(cMul {x LOG( & )@C})]) */
+    /* 651	*/ {{1,/*317        */317       , cSinh       ,PositionalParams,0, 0}, 0, 0x5}, /* (cSinh [(cMul {% x})]) */
+    /* 652	*/ {{1,/*336        */336       , cSinh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cSinh [(cMul  <1>)]) */
+    /* 653	*/ {{1,/*350        */350       , cSinh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cSinh [(cMul %@N <1>)]) */
+    /* 654	*/ {{1,/*351        */351       , cSinh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cSinh [(cMul -%@C <1>)]) */
+    /* 655	*/ {{1,/*615        */615       , cSinh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cSinh [(cLog [(cPow [& x])])]) */
+    /* 656	*/ {{1,/*0          */0         , cSinh       ,PositionalParams,0, 0}, 0, 0x4}, /* (cSinh [x]) */
+    /* 657	*/ {{1,/*0          */0         , cSinh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cSinh [x]) */
+    /* 658	*/ {{1,/*20         */20        , cSqrt       ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* SQRT( % )@C */
+    /* 659	*/ {{1,/*60         */60        , cSqrt       ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* SQRT( 2 )@C */
+    /* 660	*/ {{1,/*0          */0         , cTan        ,PositionalParams,0, 0}, 0, 0x0}, /* (cTan [x]) */
+    /* 661	*/ {{1,/*0          */0         , cTan        ,PositionalParams,0, 0}, 0, 0x4}, /* (cTan [x]) */
+    /* 662	*/ {{1,/*152        */152       , cTan        ,PositionalParams,0, 0}, 0, 0x4}, /* (cTan [(cAdd {1.570796326794896557998981734272092580795 (cMul {-1 x})})]) */
+    /* 663	*/ {{1,/*153        */153       , cTan        ,PositionalParams,0, 0}, 0, 0x0}, /* (cTan [(cAdd {1.570796326794896557998981734272092580795 (cMul -1 <1>)})]) */
+    /* 664	*/ {{1,/*317        */317       , cTan        ,PositionalParams,0, 0}, 0, 0x0}, /* (cTan [(cMul {% x})]) */
+    /* 665	*/ {{1,/*336        */336       , cTan        ,PositionalParams,0, 0}, 0, 0x0}, /* (cTan [(cMul  <1>)]) */
+    /* 666	*/ {{1,/*379        */379       , cTan        ,PositionalParams,0, 0}, 0, 0x0}, /* (cTan [(cMul % <1>)]) */
+    /* 667	*/ {{1,/*350        */350       , cTan        ,PositionalParams,0, 0}, 0, 0x0}, /* (cTan [(cMul %@N <1>)]) */
+    /* 668	*/ {{1,/*351        */351       , cTan        ,PositionalParams,0, 0}, 0, 0x0}, /* (cTan [(cMul -%@C <1>)]) */
+    /* 669	*/ {{1,/*0          */0         , cTanh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cTanh [x]) */
+    /* 670	*/ {{1,/*0          */0         , cTanh       ,PositionalParams,0, 0}, 0, 0x4}, /* (cTanh [x]) */
+    /* 671	*/ {{1,/*293        */293       , cTanh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cTanh [(cMul {x LOG( % )@C 0.5})]) */
+    /* 672	*/ {{1,/*317        */317       , cTanh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cTanh [(cMul {% x})]) */
+    /* 673	*/ {{1,/*336        */336       , cTanh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cTanh [(cMul  <1>)]) */
+    /* 674	*/ {{1,/*350        */350       , cTanh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cTanh [(cMul %@N <1>)]) */
+    /* 675	*/ {{1,/*351        */351       , cTanh       ,PositionalParams,0, 0}, 0, 0x0}, /* (cTanh [(cMul -%@C <1>)]) */
+    /* 676	*/ {{1,/*0          */0         , cTrunc      ,PositionalParams,0, 0}, 0, 0x0}, /* (cTrunc [x]) */
+    /* 677	*/ {{2,/*31,20      */20511     , cSub        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* SUB( & % )@C */
+    /* 678	*/ {{2,/*31,20      */20511     , cDiv        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* DIV( & % )@C */
+    /* 679	*/ {{2,/*617,616    */631401    , cDiv        ,GroupFunction   ,0, 0}, Constness_Const, 0x0}, /* DIV( LOG( & )@C LOG( % )@C )@C */
+    /* 680	*/ {{2,/*68,159     */162884    , cEqual      ,PositionalParams,0, 0}, 0, 0x0}, /* (cEqual [-%@C (cAdd  <1>)]) */
+    /* 681	*/ {{2,/*0,10       */10240     , cEqual      ,PositionalParams,0, 0}, 0, 0x12}, /* (cEqual [x y]) */
+    /* 682	*/ {{2,/*0,10       */10240     , cEqual      ,PositionalParams,0, 0}, 0, 0x0}, /* (cEqual [x y]) */
+    /* 683	*/ {{2,/*0,38       */38912     , cEqual      ,PositionalParams,0, 0}, 0, 0x20}, /* (cEqual [x z]) */
+    /* 684	*/ {{2,/*10,38      */38922     , cEqual      ,PositionalParams,0, 0}, 0, 0x24}, /* (cEqual [y z]) */
+    /* 685	*/ {{2,/*10,38      */38922     , cEqual      ,PositionalParams,0, 0}, 0, 0x0}, /* (cEqual [y z]) */
+    /* 686	*/ {{2,/*68,159     */162884    , cNEqual     ,PositionalParams,0, 0}, 0, 0x0}, /* (cNEqual [-%@C (cAdd  <1>)]) */
+    /* 687	*/ {{2,/*0,10       */10240     , cLess       ,PositionalParams,0, 0}, 0, 0x12}, /* (cLess [x y]) */
+    /* 688	*/ {{2,/*0,50       */51200     , cLess       ,PositionalParams,0, 0}, 0, 0x4}, /* (cLess [x 0]) */
+    /* 689	*/ {{2,/*0,50       */51200     , cLess       ,PositionalParams,0, 0}, 0, 0x0}, /* (cLess [x 0]) */
+    /* 690	*/ {{2,/*10,0       */10        , cLess       ,PositionalParams,0, 0}, 0, 0x0}, /* (cLess [y x]) */
+    /* 691	*/ {{2,/*0,10       */10240     , cLessOrEq   ,PositionalParams,0, 0}, 0, 0x0}, /* (cLessOrEq [x y]) */
+    /* 692	*/ {{2,/*336,398    */407888    , cLessOrEq   ,PositionalParams,0, 0}, 0, 0x0}, /* (cLessOrEq [(cMul  <1>) MUL( 0.5 /%@C )@C]) */
+    /* 693	*/ {{2,/*0,10       */10240     , cGreater    ,PositionalParams,0, 0}, 0, 0x12}, /* (cGreater [x y]) */
+    /* 694	*/ {{2,/*0,50       */51200     , cGreater    ,PositionalParams,0, 0}, 0, 0x4}, /* (cGreater [x 0]) */
+    /* 695	*/ {{2,/*0,50       */51200     , cGreater    ,PositionalParams,0, 0}, 0, 0x0}, /* (cGreater [x 0]) */
+    /* 696	*/ {{2,/*10,0       */10        , cGreater    ,PositionalParams,0, 0}, 0, 0x0}, /* (cGreater [y x]) */
+    /* 697	*/ {{2,/*0,10       */10240     , cGreaterOrEq,PositionalParams,0, 0}, 0, 0x0}, /* (cGreaterOrEq [x y]) */
+    /* 698	*/ {{2,/*336,398    */407888    , cGreaterOrEq,PositionalParams,0, 0}, 0, 0x0}, /* (cGreaterOrEq [(cMul  <1>) MUL( 0.5 /%@C )@C]) */
+    /* 699	*/ {{1,/*0          */0         , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [x]) */
+    /* 700	*/ {{1,/*295        */295       , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [(cMul {x 0.5 /%@C})]) */
+    /* 701	*/ {{1,/*10         */10        , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [y]) */
+    /* 702	*/ {{1,/*711        */711       , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [(cAnd {x y})]) */
+    /* 703	*/ {{1,/*714        */714       , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [(cAnd {z (cIf [x y (cNot [%])])})]) */
+    /* 704	*/ {{1,/*715        */715       , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [(cAnd {z (cIf [x (cNot [%]) y])})]) */
+    /* 705	*/ {{1,/*717        */717       , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [(cOr {x y})]) */
+    /* 706	*/ {{1,/*38         */38        , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [z]) */
+    /* 707	*/ {{1,/*720        */720       , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [(cOr {z (cIf [x y (cNot [%])])})]) */
+    /* 708	*/ {{1,/*20         */20        , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [%]) */
+    /* 709	*/ {{1,/*721        */721       , cNot        ,PositionalParams,0, 0}, 0, 0x0}, /* (cNot [(cOr {z (cIf [x (cNot [%]) y])})]) */
+    /* 710	*/ {{2,/*699,10     */10939     , cAnd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAnd {(cNot [x]) y}) */
+    /* 711	*/ {{2,/*0,10       */10240     , cAnd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAnd {x y}) */
+    /* 712	*/ {{2,/*10,43      */44042     , cAnd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAnd {y a}) */
+    /* 713	*/ {{2,/*38,37      */37926     , cAnd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAnd {z b}) */
+    /* 714	*/ {{2,/*38,603     */617510    , cAnd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAnd {z (cIf [x y (cNot [%])])}) */
+    /* 715	*/ {{2,/*38,606     */620582    , cAnd        ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAnd {z (cIf [x (cNot [%]) y])}) */
+    /* 716	*/ {{0,/*           */0         , cAnd        ,AnyParams       ,1, 0}, 0, 0x0}, /* (cAnd  <1>) */
+    /* 717	*/ {{2,/*0,10       */10240     , cOr         ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cOr {x y}) */
+    /* 718	*/ {{2,/*699,10     */10939     , cOr         ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cOr {(cNot [x]) y}) */
+    /* 719	*/ {{2,/*10,43      */44042     , cOr         ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cOr {y a}) */
+    /* 720	*/ {{2,/*38,603     */617510    , cOr         ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cOr {z (cIf [x y (cNot [%])])}) */
+    /* 721	*/ {{2,/*38,606     */620582    , cOr         ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cOr {z (cIf [x (cNot [%]) y])}) */
+    /* 722	*/ {{2,/*38,37      */37926     , cOr         ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cOr {z b}) */
+    /* 723	*/ {{1,/*0          */0         , cNotNot     ,PositionalParams,0, 0}, 0, 0x0}, /* (cNotNot [x]) */
+    /* 724	*/ {{1,/*121        */121       , cNotNot     ,PositionalParams,0, 0}, 0, 0x0}, /* (cNotNot [(cAdd {x y})]) */
+    /* 725	*/ {{1,/*177        */177       , cNotNot     ,PositionalParams,0, 0}, 0, 0x0}, /* (cNotNot [(cAdd x <1>)]) */
+    /* 726	*/ {{1,/*295        */295       , cNotNot     ,PositionalParams,0, 0}, 0, 0x0}, /* (cNotNot [(cMul {x 0.5 /%@C})]) */
+    /* 727	*/ {{1,/*296        */296       , cNotNot     ,PositionalParams,0, 0}, 0, 0x0}, /* (cNotNot [(cMul {x (cAnd  <1>)})]) */
+    /* 728	*/ {{1,/*336        */336       , cDeg        ,PositionalParams,0, 0}, 0, 0x0}, /* (cDeg [(cMul  <1>)]) */
+    /* 729	*/ {{1,/*336        */336       , cRad        ,PositionalParams,0, 0}, 0, 0x0}, /* (cRad [(cMul  <1>)]) */
+    /* 730	*/ {{2,/*0,10       */10240     , cAbsAnd     ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAbsAnd {x y}) */
+    /* 731	*/ {{2,/*0,10       */10240     , cAbsOr      ,SelectedParams  ,0, 0}, 0, 0x0}, /* (cAbsOr {x y}) */
+    /* 732	*/ {{1,/*0          */0         , cAbsNot     ,PositionalParams,0, 0}, 0, 0x0}, /* (cAbsNot [x]) */
+    /* 733	*/ {{1,/*0          */0         , cAbsNotNot  ,PositionalParams,0, 0}, 0, 0x0}, /* (cAbsNotNot [x]) */
+    /* 734	*/ {{3,/*0,10,38    */39856128  , cAbsIf      ,PositionalParams,0, 0}, 0, 0x0}, /* (cAbsIf [x y z]) */
+    /* 735	*/ {{3,/*361,10,38  */39856489  , cFma        ,PositionalParams,0, 0}, 0, 0x0}, /* (cFma [(cMul x <1>) y z]) */
+    /* 736	*/ {{3,/*0,10,68    */71313408  , cFma        ,PositionalParams,0, 0}, 0, 0x0}, /* (cFma [x y -%@C]) */
+    /* 737	*/ {{3,/*0,10,336   */352331776 , cFma        ,PositionalParams,0, 0}, 0, 0x0}, /* (cFma [x y (cMul  <1>)]) */
+    /* 738	*/ {{3,/*8,17,42    */44057608  , cFma        ,AnyParams       ,0, 0}, 0, 0x0}, /* (cFma x@M y@M z@M) */
+    /* 739	*/ {{3,/*361,10,38  */39856489  , cFms        ,PositionalParams,0, 0}, 0, 0x0}, /* (cFms [(cMul x <1>) y z]) */
+    /* 740	*/ {{3,/*0,10,336   */352331776 , cFms        ,PositionalParams,0, 0}, 0, 0x0}, /* (cFms [x y (cMul  <1>)]) */
+    /* 741	*/ {{3,/*8,17,42    */44057608  , cFms        ,AnyParams       ,0, 0}, 0, 0x0}, /* (cFms x@M y@M z@M) */
+    /* 742	*/ {{4,/*361,10,362,*/46550493545, cFmma       ,PositionalParams,0, 0}, 0, 0x0}, /* (cFmma [(cMul x <1>) y (cMul z <2>) a]) */
+    /* 743	*/ {{4,/*0,10,38,68 */73054300160, cFmma       ,PositionalParams,0, 0}, 0, 0x0}, /* (cFmma [x y z -%@C]) */
+    /* 744	*/ {{4,/*0,10,336,38*/41154521088, cFmma       ,PositionalParams,0, 0}, 0, 0x0}, /* (cFmma [x y (cMul  <1>) z]) */
+    /* 745	*/ {{4,/*0,10,363,43*/46551541760, cFmma       ,PositionalParams,0, 0}, 0, 0x0}, /* (cFmma [x y (cMul z <1>) a]) */
+    /* 746	*/ {{4,/*361,10,362,*/46550493545, cFmms       ,PositionalParams,0, 0}, 0, 0x0}, /* (cFmms [(cMul x <1>) y (cMul z <2>) a]) */
+    /* 747	*/ {{4,/*0,10,336,38*/41154521088, cFmms       ,PositionalParams,0, 0}, 0, 0x0}, /* (cFmms [x y (cMul  <1>) z]) */
+    /* 748	*/ {{4,/*0,10,363,43*/46551541760, cFmms       ,PositionalParams,0, 0}, 0, 0x0}, /* (cFmms [x y (cMul z <1>) a]) */
     };
 
 }
 namespace FPoptimizer_Grammar
 {
-    const Rule grammar_rules[337] =
+    const Rule grammar_rules[339] =
     {
         /* 0:	@R @L (cAbs [x])
          *	->	x
          */		 {ProduceNewTree, 17, 1,/*0          */0         , {1,/*0          */0         , cAbs        ,PositionalParams,0, 0}},
         /* 1:	@F (cAsin [(cMul -1 <1>)])
          *	->	(cMul {(cAsin [(cMul  <1>)]) -1})
-         */		 {ProduceNewTree, 2, 1,/*194        */194       , {1,/*334        */334       , cAsin       ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*196        */196       , {1,/*340        */340       , cAsin       ,PositionalParams,0, 0}},
         /* 2:	@C @F (cAsin [(cMul -1i <1>)])
          *	->	(cMul {(cAsinh [(cMul  <1>)]) -1i})
-         */		 {ProduceNewTree, 10, 1,/*198        */198       , {1,/*335        */335       , cAsin       ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 10, 1,/*200        */200       , {1,/*341        */341       , cAsin       ,PositionalParams,0, 0}},
         /* 3:	@C @F (cAsin [(cMul 1i <1>)])
          *	->	(cMul {(cAsinh [(cMul  <1>)]) 1i})
-         */		 {ProduceNewTree, 10, 1,/*199        */199       , {1,/*336        */336       , cAsin       ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 10, 1,/*201        */201       , {1,/*342        */342       , cAsin       ,PositionalParams,0, 0}},
         /* 4:	@F (cAsinh [(cMul -1 <1>)])
          *	->	(cMul {(cAsinh [(cMul  <1>)]) -1})
-         */		 {ProduceNewTree, 2, 1,/*197        */197       , {1,/*334        */334       , cAsinh      ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*199        */199       , {1,/*340        */340       , cAsinh      ,PositionalParams,0, 0}},
         /* 5:	@C @F (cAsinh [(cMul -1i <1>)])
          *	->	(cMul {(cAsin [(cMul  <1>)]) -1i})
-         */		 {ProduceNewTree, 10, 1,/*195        */195       , {1,/*335        */335       , cAsinh      ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 10, 1,/*197        */197       , {1,/*341        */341       , cAsinh      ,PositionalParams,0, 0}},
         /* 6:	@C @F (cAsinh [(cMul 1i <1>)])
          *	->	(cMul {(cAsin [(cMul  <1>)]) 1i})
-         */		 {ProduceNewTree, 10, 1,/*196        */196       , {1,/*336        */336       , cAsinh      ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 10, 1,/*198        */198       , {1,/*342        */342       , cAsinh      ,PositionalParams,0, 0}},
         /* 7:	@R @F (cAtan2 [(cPow [(cAdd {(cMul {(cPow [x 2]) -1}) 1}) 0.5])@D4 x@D4])
          *	->	(cAcos [x])
-         */		 {ProduceNewTree, 18, 1,/*526        */526       , {2,/*391,1      */1415      , cAtan2      ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 18, 1,/*536        */536       , {2,/*399,1      */1423      , cAtan2      ,PositionalParams,0, 0}},
         /* 8:	@R @F (cAtan2 [x@D4 (cPow [(cAdd {(cMul {(cPow [x 2]) -1}) 1}) 0.5])@D4])
          *	->	(cAsin [x])
-         */		 {ProduceNewTree, 18, 1,/*529        */529       , {2,/*1,391      */400385    , cAtan2      ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 18, 1,/*539        */539       , {2,/*1,399      */408577    , cAtan2      ,PositionalParams,0, 0}},
         /* 9:	@R @F (cAtan2 [(cMul x@P <1>)@D4 (cMul x@P <2>)@D4])
          *	:	(cMul  <1>) (cMul  <2>)
-         */		 {ReplaceParams , 18, 2,/*330,331    */339274    , {2,/*337,338    */346449    , cAtan2      ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 18, 2,/*336,337    */345424    , {2,/*343,344    */352599    , cAtan2      ,PositionalParams,0, 0}},
         /* 10:	@R @F (cAtan2 [(cMul x@N@V <1>)@D4 (cMul x@N@V <2>)@D4])
          *	:	(cMul -1 <1>) (cMul -1 <2>)
-         */		 {ReplaceParams , 18, 2,/*334,341    */349518    , {2,/*339,340    */348499    , cAtan2      ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 18, 2,/*340,347    */355668    , {2,/*345,346    */354649    , cAtan2      ,PositionalParams,0, 0}},
         /* 11:	@F (cCeil [(cAdd x@I <1>)])
          *	->	(cAdd {x (cCeil [(cAdd  <1>)])})
-         */		 {ProduceNewTree, 2, 1,/*80         */80        , {1,/*159        */159       , cCeil       ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*80         */80        , {1,/*161        */161       , cCeil       ,PositionalParams,0, 0}},
         /* 12:	@R @F (cCeil [(cMul -1 <1>)])
          *	->	(cMul {-1 (cFloor [(cMul  <1>)])})
-         */		 {ProduceNewTree, 18, 1,/*204        */204       , {1,/*334        */334       , cCeil       ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 18, 1,/*206        */206       , {1,/*340        */340       , cCeil       ,PositionalParams,0, 0}},
         /* 13:	@F (cCos [(cAdd {1.570796326794896557998981734272092580795 (cMul %@N <1>)})])
          *	->	(cSin [(cMul -%@C <1>)])
-         */		 {ProduceNewTree, 2, 1,/*638        */638       , {1,/*82         */82        , cCos        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*646        */646       , {1,/*82         */82        , cCos        ,PositionalParams,0, 0}},
         /* 14:	@F (cCos [(cAdd -1.570796326794896557998981734272092580795 <1>)])
          *	->	(cSin [(cAdd  <1>)])
-         */		 {ProduceNewTree, 2, 1,/*631        */631       , {1,/*161        */161       , cCos        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*641        */641       , {1,/*163        */163       , cCos        ,PositionalParams,0, 0}},
         /* 15:	@F (cCos [(cAdd 1.570796326794896557998981734272092580795 <1>)])
          *	->	(cSin [(cMul {-1 (cAdd  <1>)})])
-         */		 {ProduceNewTree, 2, 1,/*632        */632       , {1,/*163        */163       , cCos        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*642        */642       , {1,/*165        */165       , cCos        ,PositionalParams,0, 0}},
         /* 16:	@F (cCos [(cAdd 3.141592653589793115997963468544185161591 <1>)])
          *	->	(cMul {-1 (cCos [(cAdd  <1>)])})
-         */		 {ProduceNewTree, 2, 1,/*203        */203       , {1,/*164        */164       , cCos        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*205        */205       , {1,/*166        */166       , cCos        ,PositionalParams,0, 0}},
         /* 17:	@F (cCos [(cAdd 0 <1>)])
          *	->	(cCos [(cAdd  <1>)])
-         */		 {ProduceNewTree, 2, 1,/*549        */549       , {1,/*162        */162       , cCos        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*559        */559       , {1,/*164        */164       , cCos        ,PositionalParams,0, 0}},
         /* 18:	@F (cCos [(cAcos [x])])
          *	->	x
-         */		 {ProduceNewTree, 2, 1,/*0          */0         , {1,/*526        */526       , cCos        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*0          */0         , {1,/*536        */536       , cCos        ,PositionalParams,0, 0}},
         /* 19:	@F (cCos [(cMul -1 <1>)])
          *	:	(cMul  <1>)
-         */		 {ReplaceParams , 2, 1,/*330        */330       , {1,/*334        */334       , cCos        ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 2, 1,/*336        */336       , {1,/*340        */340       , cCos        ,PositionalParams,0, 0}},
         /* 20:	@C @F (cCos [(cMul -1i <1>)])
          *	->	(cCosh [(cMul  <1>)])
-         */		 {ProduceNewTree, 10, 1,/*556        */556       , {1,/*335        */335       , cCos        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 10, 1,/*566        */566       , {1,/*341        */341       , cCos        ,PositionalParams,0, 0}},
         /* 21:	@C @F (cCos [(cMul 1i <1>)])
          *	->	(cCosh [(cMul  <1>)])
-         */		 {ProduceNewTree, 10, 1,/*556        */556       , {1,/*336        */336       , cCos        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 10, 1,/*566        */566       , {1,/*342        */342       , cCos        ,PositionalParams,0, 0}},
         /* 22:	@R @F (cCos [(cAtan [x])])
          *	->	(cPow [(cAdd {1 (cPow [x 2])}) -0.5])
-         */		 {ProduceNewTree, 18, 1,/*394        */394       , {1,/*533        */533       , cCos        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 18, 1,/*402        */402       , {1,/*543        */543       , cCos        ,PositionalParams,0, 0}},
         /* 23:	@R @F (cCos [(cAbs [x])])
          *	:	x
-         */		 {ReplaceParams , 18, 1,/*0          */0         , {1,/*523        */523       , cCos        ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 18, 1,/*0          */0         , {1,/*533        */533       , cCos        ,PositionalParams,0, 0}},
         /* 24:	@F (cCosh [(cAsinh [x])])
          *	->	(cPow [(cAdd {(cPow [x 2]) 1}) 0.5])
-         */		 {ProduceNewTree, 2, 1,/*396        */396       , {1,/*532        */532       , cCosh       ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*404        */404       , {1,/*541        */541       , cCosh       ,PositionalParams,0, 0}},
         /* 25:	@F (cCosh [(cAtanh [x])])
          *	->	(cPow [(cAdd {1 (cMul {-1 (cPow [x 2])})}) -0.5])
-         */		 {ProduceNewTree, 2, 1,/*398        */398       , {1,/*538        */538       , cCosh       ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*406        */406       , {1,/*548        */548       , cCosh       ,PositionalParams,0, 0}},
         /* 26:	@F (cCosh [(cMul -1 <1>)])
          *	:	(cMul  <1>)
-         */		 {ReplaceParams , 2, 1,/*330        */330       , {1,/*334        */334       , cCosh       ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 2, 1,/*336        */336       , {1,/*340        */340       , cCosh       ,PositionalParams,0, 0}},
         /* 27:	@C @F (cCosh [(cMul -1i <1>)])
          *	->	(cCos [(cMul  <1>)])
-         */		 {ProduceNewTree, 10, 1,/*552        */552       , {1,/*335        */335       , cCosh       ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 10, 1,/*562        */562       , {1,/*341        */341       , cCosh       ,PositionalParams,0, 0}},
         /* 28:	@C @F (cCosh [(cMul 1i <1>)])
          *	->	(cCos [(cMul  <1>)])
-         */		 {ProduceNewTree, 10, 1,/*552        */552       , {1,/*336        */336       , cCosh       ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 10, 1,/*562        */562       , {1,/*342        */342       , cCosh       ,PositionalParams,0, 0}},
         /* 29:	@R @F (cCosh [(cAbs [x])])
          *	:	x
-         */		 {ReplaceParams , 18, 1,/*0          */0         , {1,/*523        */523       , cCosh       ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 18, 1,/*0          */0         , {1,/*533        */533       , cCosh       ,PositionalParams,0, 0}},
         /* 30:	@F (cFloor [(cAdd 0.5 <1>)])
          *	->	(cInt [(cAdd  <1>)])
-         */		 {ProduceNewTree, 2, 1,/*599        */599       , {1,/*160        */160       , cFloor      ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*609        */609       , {1,/*162        */162       , cFloor      ,PositionalParams,0, 0}},
         /* 31:	@F (cFloor [(cAdd x@I <1>)])
          *	->	(cAdd {x (cFloor [(cAdd  <1>)])})
-         */		 {ProduceNewTree, 2, 1,/*91         */91        , {1,/*159        */159       , cFloor      ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*92         */92        , {1,/*161        */161       , cFloor      ,PositionalParams,0, 0}},
         /* 32:	@R @F (cFloor [(cMul -1 <1>)])
          *	->	(cMul {-1 (cCeil [(cMul  <1>)])})
-         */		 {ProduceNewTree, 18, 1,/*202        */202       , {1,/*334        */334       , cFloor      ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 18, 1,/*204        */204       , {1,/*340        */340       , cFloor      ,PositionalParams,0, 0}},
         /* 33:	(cIf [x 0 y])
          *	->	(cMul {(cNot [x]) y})
-         */		 {ProduceNewTree, 0, 1,/*211        */211       , {3,/*0,50,10    */10536960  , cIf         ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 0, 1,/*213        */213       , {3,/*0,50,10    */10536960  , cIf         ,PositionalParams,0, 0}},
         /* 34:	(cIf [x 0 y@L])
          *	->	(cAnd {(cNot [x]) y})
-         */		 {ProduceNewTree, 0, 1,/*700        */700       , {3,/*0,50,11    */11585536  , cIf         ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 0, 1,/*710        */710       , {3,/*0,50,11    */11585536  , cIf         ,PositionalParams,0, 0}},
         /* 35:	(cIf [x 1 y@L])
          *	->	(cOr {x y})
-         */		 {ProduceNewTree, 0, 1,/*707        */707       , {3,/*0,58,11    */11593728  , cIf         ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 0, 1,/*717        */717       , {3,/*0,58,11    */11593728  , cIf         ,PositionalParams,0, 0}},
         /* 36:	(cIf [x y 0])
          *	->	(cMul {(cNotNot [x]) y})
-         */		 {ProduceNewTree, 0, 1,/*212        */212       , {3,/*0,10,50    */52439040  , cIf         ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 0, 1,/*214        */214       , {3,/*0,10,50    */52439040  , cIf         ,PositionalParams,0, 0}},
         /* 37:	(cIf [x y@L 0])
          *	->	(cAnd {x y})
-         */		 {ProduceNewTree, 0, 1,/*701        */701       , {3,/*0,11,50    */52440064  , cIf         ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 0, 1,/*711        */711       , {3,/*0,11,50    */52440064  , cIf         ,PositionalParams,0, 0}},
         /* 38:	(cIf [x 1 0])
          *	->	(cNotNot [x])
-         */		 {ProduceNewTree, 0, 1,/*713        */713       , {3,/*0,58,50    */52488192  , cIf         ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 0, 1,/*723        */723       , {3,/*0,58,50    */52488192  , cIf         ,PositionalParams,0, 0}},
         /* 39:	(cIf [x y@L 1])
          *	->	(cOr {(cNot [x]) y})
-         */		 {ProduceNewTree, 0, 1,/*708        */708       , {3,/*0,11,58    */60828672  , cIf         ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 0, 1,/*718        */718       , {3,/*0,11,58    */60828672  , cIf         ,PositionalParams,0, 0}},
         /* 40:	(cIf [x 0 1])
          *	->	(cNot [x])
-         */		 {ProduceNewTree, 0, 1,/*689        */689       , {3,/*0,50,58    */60868608  , cIf         ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 0, 1,/*699        */699       , {3,/*0,50,58    */60868608  , cIf         ,PositionalParams,0, 0}},
         /* 41:	(cIf [(cLessOrEq [x y]) z a])
          *	:	(cLess [y x]) a z
-         */		 {ReplaceParams , 0, 3,/*680,43,38  */39890600  , {3,/*681,38,43  */45128361  , cIf         ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 0, 3,/*690,43,38  */39890610  , {3,/*691,38,43  */45128371  , cIf         ,PositionalParams,0, 0}},
         /* 42:	(cIf [(cGreaterOrEq [x y]) z a])
          *	:	(cGreater [y x]) a z
-         */		 {ReplaceParams , 0, 3,/*686,43,38  */39890606  , {3,/*687,38,43  */45128367  , cIf         ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 0, 3,/*696,43,38  */39890616  , {3,/*697,38,43  */45128377  , cIf         ,PositionalParams,0, 0}},
         /* 43:	@R (cIf [x@P y z])
          *	->	(cAbsIf [x y z])
-         */		 {ProduceNewTree, 16, 1,/*724        */724       , {3,/*2,10,38    */39856130  , cIf         ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 16, 1,/*734        */734       , {3,/*2,10,38    */39856130  , cIf         ,PositionalParams,0, 0}},
         /* 44:	@R (cIf [(cLess [x y])@D12 y@D8 x@D4])
          *	->	(cMax [x y])
-         */		 {ProduceNewTree, 16, 1,/*610        */610       , {3,/*677,12,1   */1061541   , cIf         ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 16, 1,/*620        */620       , {3,/*687,12,1   */1061551   , cIf         ,PositionalParams,0, 0}},
         /* 45:	@R (cIf [(cGreater [x y])@D12 y@D8 x@D4])
          *	->	(cMin [x y])
-         */		 {ProduceNewTree, 16, 1,/*614        */614       , {3,/*683,12,1   */1061547   , cIf         ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 16, 1,/*624        */624       , {3,/*693,12,1   */1061557   , cIf         ,PositionalParams,0, 0}},
         /* 46:	@R (cIf [(cLess [x y])@D12 x@D4 y@D8])
          *	->	(cMin [x y])
-         */		 {ProduceNewTree, 16, 1,/*614        */614       , {3,/*677,1,12   */12584613  , cIf         ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 16, 1,/*624        */624       , {3,/*687,1,12   */12584623  , cIf         ,PositionalParams,0, 0}},
         /* 47:	@R (cIf [(cGreater [x y])@D12 x@D4 y@D8])
          *	->	(cMax [x y])
-         */		 {ProduceNewTree, 16, 1,/*610        */610       , {3,/*683,1,12   */12584619  , cIf         ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 16, 1,/*620        */620       , {3,/*693,1,12   */12584629  , cIf         ,PositionalParams,0, 0}},
         /* 48:	@R (cIf [(cLess [x 0])@D4 (cCeil [x])@D4 (cFloor [x])@D4])
          *	->	(cTrunc [x])
-         */		 {ProduceNewTree, 16, 1,/*666        */666       , {3,/*678,542,570*/598244006 , cIf         ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 16, 1,/*676        */676       , {3,/*688,552,580*/608740016 , cIf         ,PositionalParams,0, 0}},
         /* 49:	@R (cIf [(cGreater [x 0])@D4 (cFloor [x])@D4 (cCeil [x])@D4])
          *	->	(cTrunc [x])
-         */		 {ProduceNewTree, 16, 1,/*666        */666       , {3,/*684,570,542*/568912556 , cIf         ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 16, 1,/*676        */676       , {3,/*694,580,552*/579408566 , cIf         ,PositionalParams,0, 0}},
         /* 50:	@F (cInt [x@P])
          *	->	(cFloor [(cAdd {x 0.5})])
-         */		 {ProduceNewTree, 2, 1,/*567        */567       , {1,/*2          */2         , cInt        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*577        */577       , {1,/*2          */2         , cInt        ,PositionalParams,0, 0}},
         /* 51:	@F (cInt [x@N])
          *	->	(cCeil [(cAdd {x -0.5})])
-         */		 {ProduceNewTree, 2, 1,/*539        */539       , {1,/*5          */5         , cInt        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*549        */549       , {1,/*5          */5         , cInt        ,PositionalParams,0, 0}},
         /* 52:	@F (cLog [(cMul %@P <1>)])
          *	->	(cAdd {(cLog [(cMul  <1>)]) LOG( % )@C})
-         */		 {ProduceNewTree, 2, 1,/*102        */102       , {1,/*345        */345       , cLog        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*100        */100       , {1,/*352        */352       , cLog        ,PositionalParams,0, 0}},
         /* 53:	@F (cLog [(cMul (cPow [% y]) <1>)])
          *	->	(cAdd {(cMul {LOG( % )@C y}) (cLog [(cMul  <1>)])})
-         */		 {ProduceNewTree, 2, 1,/*94         */94        , {1,/*348        */348       , cLog        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*95         */95        , {1,/*355        */355       , cLog        ,PositionalParams,0, 0}},
         /* 54:	@F (cLog [(cAdd {(cPow [(cAdd {-1 (cPow [x 2])}) 0.5])@D4 x@D4})])
          *	->	(cAcosh [x])
-         */		 {ProduceNewTree, 2, 1,/*527        */527       , {1,/*95         */95        , cLog        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*537        */537       , {1,/*96         */96        , cLog        ,PositionalParams,0, 0}},
         /* 55:	@F (cLog [(cMul {(cAdd {1 x})@D4 (cPow [(cAdd {1 (cMul {-1 x})}) -1])@D4})])
          *	->	(cMul {(cAtanh [x]) 2})
-         */		 {ProduceNewTree, 2, 1,/*214        */214       , {1,/*205        */205       , cLog        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*216        */216       , {1,/*207        */207       , cLog        ,PositionalParams,0, 0}},
         /* 56:	(cMax x@D4 (cMin x <1>)@D4)
          *	:	x
-         */		 {ReplaceParams , 0, 1,/*0          */0         , {2,/*1,617      */631809    , cMax        ,AnyParams       ,0, 0}},
+         */		 {ReplaceParams , 0, 1,/*0          */0         , {2,/*1,627      */642049    , cMax        ,AnyParams       ,0, 0}},
         /* 57:	@R (cMax (cIf [x y z])@D4 (cIf [x a b])@D4)
          *	:	(cIf [x (cMax [y a]) (cMax [z b])])
-         */		 {ReplaceParams , 16, 1,/*585        */585       , {2,/*575,577    */591423    , cMax        ,AnyParams       ,0, 0}},
+         */		 {ReplaceParams , 16, 1,/*595        */595       , {2,/*585,587    */601673    , cMax        ,AnyParams       ,0, 0}},
         /* 58:	(cMin x@D4 (cMax x <1>)@D4)
          *	:	x
-         */		 {ReplaceParams , 0, 1,/*0          */0         , {2,/*1,613      */627713    , cMin        ,AnyParams       ,0, 0}},
+         */		 {ReplaceParams , 0, 1,/*0          */0         , {2,/*1,623      */637953    , cMin        ,AnyParams       ,0, 0}},
         /* 59:	@R (cMin (cIf [x y z])@D4 (cIf [x a b])@D4)
          *	:	(cIf [x (cMin [y a]) (cMin [z b])])
-         */		 {ReplaceParams , 16, 1,/*586        */586       , {2,/*575,577    */591423    , cMin        ,AnyParams       ,0, 0}},
+         */		 {ReplaceParams , 16, 1,/*596        */596       , {2,/*585,587    */601673    , cMin        ,AnyParams       ,0, 0}},
         /* 60:	(cPow [(cMul %@P <1>) &])
          *	->	(cMul {POW( % & )@C (cPow [(cMul  <1>) &])})
-         */		 {ProduceNewTree, 0, 1,/*192        */192       , {2,/*345,31     */32089     , cPow        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 0, 1,/*194        */194       , {2,/*352,31     */32096     , cPow        ,PositionalParams,0, 0}},
         /* 61:	(cPow [(cIf x@L % &) z@C])
          *	->	(cIf [x (cPow [% z]) (cPow [& z])])
-         */		 {ProduceNewTree, 0, 1,/*582        */582       , {2,/*598,39     */40534     , cPow        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 0, 1,/*592        */592       , {2,/*608,39     */40544     , cPow        ,PositionalParams,0, 0}},
         /* 62:	(cPow [(cMul %@N <1>) &@E])
          *	->	(cMul {POW( % & )@C (cPow [(cMul  <1>) &])})
-         */		 {ProduceNewTree, 0, 1,/*192        */192       , {2,/*343,32     */33111     , cPow        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 0, 1,/*194        */194       , {2,/*350,32     */33118     , cPow        ,PositionalParams,0, 0}},
         /* 63:	(cPow [% (cAdd &@M <1>)])
          *	->	(cMul {POW( % & )@C (cPow [% (cAdd  <1>)])})
-         */		 {ProduceNewTree, 0, 1,/*193        */193       , {2,/*20,174     */178196    , cPow        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 0, 1,/*195        */195       , {2,/*20,168     */172052    , cPow        ,PositionalParams,0, 0}},
         /* 64:	(cPow [x@L y@I])
          *	->	x
          */		 {ProduceNewTree, 0, 1,/*0          */0         , {2,/*6,13       */13318     , cPow        ,PositionalParams,0, 0}},
         /* 65:	(cPow [(cPow [x y@O]) z])
          *	:	x (cMul {y z})
-         */		 {ReplaceParams , 0, 2,/*0,216      */221184    , {2,/*414,38     */39326     , cPow        ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 0, 2,/*0,218      */223232    , {2,/*423,38     */39335     , cPow        ,PositionalParams,0, 0}},
         /* 66:	(cPow [(cPow [x y@F]) z])
          *	:	x (cMul {y z})
-         */		 {ReplaceParams , 0, 2,/*0,216      */221184    , {2,/*415,38     */39327     , cPow        ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 0, 2,/*0,218      */223232    , {2,/*424,38     */39336     , cPow        ,PositionalParams,0, 0}},
         /* 67:	(cPow [(cPow [x@P y]) z])
          *	:	x (cMul {y z})
-         */		 {ReplaceParams , 0, 2,/*0,216      */221184    , {2,/*416,38     */39328     , cPow        ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 0, 2,/*0,218      */223232    , {2,/*425,38     */39337     , cPow        ,PositionalParams,0, 0}},
         /* 68:	(cPow [(cPow [x y])@P z])
          *	:	(cAbs [x]) (cMul {y z})
-         */		 {ReplaceParams , 0, 2,/*523,216    */221707    , {2,/*516,38     */39428     , cPow        ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 0, 2,/*533,218    */223765    , {2,/*526,38     */39438     , cPow        ,PositionalParams,0, 0}},
         /* 69:	(cPow [(cPow [x y]) z@I])
          *	:	x (cMul {y z})
-         */		 {ReplaceParams , 0, 2,/*0,216      */221184    , {2,/*417,40     */41377     , cPow        ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 0, 2,/*0,218      */223232    , {2,/*426,40     */41386     , cPow        ,PositionalParams,0, 0}},
         /* 70:	@F (cPow [(cAdd [(cPow [x %@E]) (cPow [y &@E])]) 0.5])
          *	->	(cHypot [(cPow [x MUL( % 0.5 )@C]) (cPow [y MUL( & 0.5 )@C])])
-         */		 {ProduceNewTree, 2, 1,/*572        */572       , {2,/*78,53      */54350     , cPow        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*582        */582       , {2,/*78,53      */54350     , cPow        ,PositionalParams,0, 0}},
         /* 71:	@F (cPow [(cAdd {(cPow [x %@E]) (cMul {z@C (cPow [y &@E])})}) 0.5])
          *	->	(cHypot [(cPow [x MUL( % 0.5 )@C]) (cPow [(cMul {y POW( z@C /&@C )@C}) MUL( & 0.5 )@C])])
-         */		 {ProduceNewTree, 2, 1,/*573        */573       , {2,/*97,53      */54369     , cPow        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*583        */583       , {2,/*97,53      */54369     , cPow        ,PositionalParams,0, 0}},
         /* 72:	@F (cPow [(cAdd {(cMul {a@C (cPow [x %@E])}) (cMul {z@C (cPow [y &@E])})}) 0.5])
          *	->	(cHypot [(cPow [(cMul {x POW( a@C /%@C )@C}) MUL( % 0.5 )@C]) (cPow [(cMul {y POW( z@C /&@C )@C}) MUL( & 0.5 )@C])])
-         */		 {ProduceNewTree, 2, 1,/*574        */574       , {2,/*83,53      */54355     , cPow        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*584        */584       , {2,/*83,53      */54355     , cPow        ,PositionalParams,0, 0}},
         /* 73:	@F (cPow [(cAdd {(cMul {2 (cPow [(cAdd {(cPow [x -1]) 1}) -1])}) -1}) -1])
          *	->	(cAdd {(cMul {2 (cPow [(cAdd {x -1}) -1])}) 1})
          */		 {ProduceNewTree, 2, 1,/*86         */86        , {2,/*84,47      */48212     , cPow        ,PositionalParams,0, 0}},
         /* 74:	@F (cPow [(cAdd {(cMul {2 (cPow [(cAdd {x -1}) -1])}) 1}) -1])
          *	->	(cMul {(cAdd {x -1}) (cPow [(cAdd {x 1}) -1])})
-         */		 {ProduceNewTree, 2, 1,/*225        */225       , {2,/*86,47      */48214     , cPow        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*227        */227       , {2,/*86,47      */48214     , cPow        ,PositionalParams,0, 0}},
         /* 75:	@F (cPow [(cAdd {(cMul {2 (cPow [(cAdd {(cPow [% x]) 1}) -1])}) -1}) -1])
          *	->	(cAdd {(cMul {2 (cPow [(cAdd {(cPow [% (cMul {x -1})]) -1}) -1])}) 1})
-         */		 {ProduceNewTree, 2, 1,/*87         */87        , {2,/*108,47     */48236     , cPow        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*87         */87        , {2,/*106,47     */48234     , cPow        ,PositionalParams,0, 0}},
         /* 76:	@F (cPow [(cMul (cPow [x -1]) <1>) -1])
          *	->	(cMul {x (cPow [(cMul  <1>) -1])})
-         */		 {ProduceNewTree, 2, 1,/*229        */229       , {2,/*347,47     */48475     , cPow        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*231        */231       , {2,/*354,47     */48482     , cPow        ,PositionalParams,0, 0}},
         /* 77:	@F (cPow [% (cAdd {(cLog [x]) &})])
          *	->	(cMul {POW( % & )@C (cPow [x LOG( % )@C])})
-         */		 {ProduceNewTree, 2, 1,/*232        */232       , {2,/*20,111     */113684    , cPow        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*234        */234       , {2,/*20,109     */111636    , cPow        ,PositionalParams,0, 0}},
         /* 78:	@F (cPow [z@D16 (cAdd (cMul (cPow [(cLog [z]) -1]) <2>) <1>)@D16])
          *	->	(cMul {(cPow [z (cAdd  <1>)]) (cPow [2.718281828459045090795598298427648842335 (cMul  <2>)])})
-         */		 {ProduceNewTree, 2, 1,/*230        */230       , {2,/*41,176     */180265    , cPow        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*232        */232       , {2,/*41,170     */174121    , cPow        ,PositionalParams,0, 0}},
         /* 79:	@F (cPow [z@D16 (cAdd (cPow [(cLog [z]) -1]) <1>)@D16])
          *	->	(cMul {2.718281828459045090795598298427648842335 (cPow [z (cAdd  <1>)])})
-         */		 {ProduceNewTree, 2, 1,/*233        */233       , {2,/*41,177     */181289    , cPow        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*235        */235       , {2,/*41,175     */179241    , cPow        ,PositionalParams,0, 0}},
         /* 80:	@F (cPow [x@L y@F])
          *	->	(cIf [x (cPow [1 y]) 0])
-         */		 {ProduceNewTree, 2, 1,/*583        */583       , {2,/*6,15       */15366     , cPow        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*593        */593       , {2,/*6,15       */15366     , cPow        ,PositionalParams,0, 0}},
         /* 81:	@F (cPow [(cAdd {x@L %}) y@F])
          *	->	(cIf [x (cPow [ADD( % 1 )@C y]) (cPow [% y])])
-         */		 {ProduceNewTree, 2, 1,/*584        */584       , {2,/*113,15     */15473     , cPow        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*594        */594       , {2,/*110,15     */15470     , cPow        ,PositionalParams,0, 0}},
         /* 82:	@F (cPow [% (cLog [x])])
          *	:	x LOG( % )@C
-         */		 {ReplaceParams , 2, 2,/*0,606      */620544    , {2,/*20,601     */615444    , cPow        ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 2, 2,/*0,616      */630784    , {2,/*20,611     */625684    , cPow        ,PositionalParams,0, 0}},
         /* 83:	@F (cPow [% (cMul (cLog [x]) <1>)])
          *	:	x (cMul LOG( % )@C <1>)
-         */		 {ReplaceParams , 2, 2,/*0,353      */361472    , {2,/*20,352     */360468    , cPow        ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 2, 2,/*0,360      */368640    , {2,/*20,359     */367636    , cPow        ,PositionalParams,0, 0}},
         /* 84:	@F (cPow [z@D16 (cMul (cPow [(cLog [z]) -1]) (cLog [x]) <1>)@D16])
          *	:	x (cMul  <1>)
-         */		 {ReplaceParams , 2, 2,/*0,330      */337920    , {2,/*41,350     */358441    , cPow        ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 2, 2,/*0,336      */344064    , {2,/*41,357     */365609    , cPow        ,PositionalParams,0, 0}},
         /* 85:	@F (cPow [%@D1 (cMul /LOG( % )@C@C (cLog [x]) <1>)@D1])
          *	:	x (cMul  <1>)
-         */		 {ReplaceParams , 2, 2,/*0,330      */337920    , {2,/*23,346     */354327    , cPow        ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 2, 2,/*0,336      */344064    , {2,/*23,353     */361495    , cPow        ,PositionalParams,0, 0}},
         /* 86:	@R (cPow [(cAbs [x]) y@E])
          *	:	x y
-         */		 {ReplaceParams , 16, 2,/*0,10       */10240     , {2,/*523,16     */16907     , cPow        ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 16, 2,/*0,10       */10240     , {2,/*533,16     */16917     , cPow        ,PositionalParams,0, 0}},
         /* 87:	@R (cPow [(cMul (cAbs [x]) <1>) y@E])
          *	:	(cMul x <1>) y
-         */		 {ReplaceParams , 16, 2,/*354,10     */10594     , {2,/*351,16     */16735     , cPow        ,PositionalParams,0, 0}},
+         */		 {ReplaceParams , 16, 2,/*361,10     */10601     , {2,/*358,16     */16742     , cPow        ,PositionalParams,0, 0}},
         /* 88:	@F (cSin [(cMul -1 <1>)])
          *	->	(cMul {-1 (cSin [(cMul  <1>)])})
-         */		 {ProduceNewTree, 2, 1,/*221        */221       , {1,/*334        */334       , cSin        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*223        */223       , {1,/*340        */340       , cSin        ,PositionalParams,0, 0}},
         /* 89:	@F (cSin [(cAdd {1.570796326794896557998981734272092580795 (cMul %@N <1>)})])
          *	->	(cCos [(cMul -%@C <1>)])
-         */		 {ProduceNewTree, 2, 1,/*553        */553       , {1,/*82         */82        , cSin        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*563        */563       , {1,/*82         */82        , cSin        ,PositionalParams,0, 0}},
         /* 90:	@F (cSin [(cAdd -1.570796326794896557998981734272092580795 <1>)])
          *	->	(cMul {-1 (cCos [(cAdd  <1>)])})
-         */		 {ProduceNewTree, 2, 1,/*203        */203       , {1,/*161        */161       , cSin        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*205        */205       , {1,/*163        */163       , cSin        ,PositionalParams,0, 0}},
         /* 91:	@F (cSin [(cAdd 1.570796326794896557998981734272092580795 <1>)])
          *	->	(cCos [(cAdd  <1>)])
-         */		 {ProduceNewTree, 2, 1,/*549        */549       , {1,/*163        */163       , cSin        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*559        */559       , {1,/*165        */165       , cSin        ,PositionalParams,0, 0}},
         /* 92:	@F (cSin [(cAdd 3.141592653589793115997963468544185161591 <1>)])
          *	->	(cMul {-1 (cSin [(cAdd  <1>)])})
-         */		 {ProduceNewTree, 2, 1,/*220        */220       , {1,/*164        */164       , cSin        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*222        */222       , {1,/*166        */166       , cSin        ,PositionalParams,0, 0}},
         /* 93:	@F (cSin [(cAdd 0 <1>)])
          *	->	(cSin [(cAdd  <1>)])
-         */		 {ProduceNewTree, 2, 1,/*631        */631       , {1,/*162        */162       , cSin        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*641        */641       , {1,/*164        */164       , cSin        ,PositionalParams,0, 0}},
         /* 94:	@F (cSin [(cAsin [x])])
          *	->	x
-         */		 {ProduceNewTree, 2, 1,/*0          */0         , {1,/*529        */529       , cSin        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*0          */0         , {1,/*539        */539       , cSin        ,PositionalParams,0, 0}},
         /* 95:	@C @F (cSin [(cMul -1i <1>)])
          *	->	(cMul {(cSinh [(cMul  <1>)]) -1i})
-         */		 {ProduceNewTree, 10, 1,/*234        */234       , {1,/*335        */335       , cSin        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 10, 1,/*236        */236       , {1,/*341        */341       , cSin        ,PositionalParams,0, 0}},
         /* 96:	@C @F (cSin [(cMul 1i <1>)])
          *	->	(cMul {(cSinh [(cMul  <1>)]) 1i})
-         */		 {ProduceNewTree, 10, 1,/*235        */235       , {1,/*336        */336       , cSin        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 10, 1,/*237        */237       , {1,/*342        */342       , cSin        ,PositionalParams,0, 0}},
         /* 97:	@F (cSinh [(cMul -1 <1>)])
          *	->	(cMul {-1 (cSinh [(cMul  <1>)])})
-         */		 {ProduceNewTree, 2, 1,/*236        */236       , {1,/*334        */334       , cSinh       ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*238        */238       , {1,/*340        */340       , cSinh       ,PositionalParams,0, 0}},
         /* 98:	@F (cSinh [(cAcosh [x])])
          *	->	(cPow [(cAdd {(cPow [x 2]) -1}) 0.5])
-         */		 {ProduceNewTree, 2, 1,/*395        */395       , {1,/*527        */527       , cSinh       ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*403        */403       , {1,/*537        */537       , cSinh       ,PositionalParams,0, 0}},
         /* 99:	@F (cSinh [(cAtanh [x])])
          *	->	(cMul {x (cPow [(cAdd {1 (cMul {-1 (cPow [x 2])})}) -0.5])})
-         */		 {ProduceNewTree, 2, 1,/*237        */237       , {1,/*538        */538       , cSinh       ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*240        */240       , {1,/*548        */548       , cSinh       ,PositionalParams,0, 0}},
         /* 100:	@C @F (cSinh [(cMul -1i <1>)])
          *	->	(cMul {(cSin [(cMul  <1>)]) -1i})
-         */		 {ProduceNewTree, 10, 1,/*238        */238       , {1,/*335        */335       , cSinh       ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 10, 1,/*242        */242       , {1,/*341        */341       , cSinh       ,PositionalParams,0, 0}},
         /* 101:	@C @F (cSinh [(cMul 1i <1>)])
          *	->	(cMul {(cSin [(cMul  <1>)]) 1i})
-         */		 {ProduceNewTree, 10, 1,/*239        */239       , {1,/*336        */336       , cSinh       ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 10, 1,/*243        */243       , {1,/*342        */342       , cSinh       ,PositionalParams,0, 0}},
         /* 102:	@F (cTan [(cMul -1 <1>)])
          *	->	(cMul {-1 (cTan [(cMul  <1>)])})
-         */		 {ProduceNewTree, 2, 1,/*240        */240       , {1,/*334        */334       , cTan        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*244        */244       , {1,/*340        */340       , cTan        ,PositionalParams,0, 0}},
         /* 103:	@F (cTan [(cAtan [x])])
          *	->	x
-         */		 {ProduceNewTree, 2, 1,/*0          */0         , {1,/*533        */533       , cTan        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*0          */0         , {1,/*543        */543       , cTan        ,PositionalParams,0, 0}},
         /* 104:	@F (cTan [(cAtan2 [x y])])
          *	->	(cMul {x (cPow [y -1])})
-         */		 {ProduceNewTree, 2, 1,/*241        */241       , {1,/*536        */536       , cTan        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*245        */245       , {1,/*546        */546       , cTan        ,PositionalParams,0, 0}},
         /* 105:	@C @F (cTan [(cMul -1i <1>)])
          *	->	(cMul {(cTanh [(cMul  <1>)]) -1i})
-         */		 {ProduceNewTree, 10, 1,/*209        */209       , {1,/*335        */335       , cTan        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 10, 1,/*211        */211       , {1,/*341        */341       , cTan        ,PositionalParams,0, 0}},
         /* 106:	@C @F (cTan [(cMul 1i <1>)])
          *	->	(cMul {(cTanh [(cMul  <1>)]) 1i})
-         */		 {ProduceNewTree, 10, 1,/*210        */210       , {1,/*336        */336       , cTan        ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 10, 1,/*212        */212       , {1,/*342        */342       , cTan        ,PositionalParams,0, 0}},
         /* 107:	@F (cTanh [(cMul -1 <1>)])
          *	->	(cMul {-1 (cTanh [(cMul  <1>)])})
-         */		 {ProduceNewTree, 2, 1,/*222        */222       , {1,/*334        */334       , cTanh       ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*224        */224       , {1,/*340        */340       , cTanh       ,PositionalParams,0, 0}},
         /* 108:	@F (cTanh (cMul  <1>))
          *	->	(cAdd {(cMul {(cPow [(cAdd {(cExp [(cMul -2 <1>)]) 1}) -1]) 2}) -1})
-         */		 {ProduceNewTree, 2, 1,/*85         */85        , {1,/*330        */330       , cTanh       ,AnyParams       ,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*85         */85        , {1,/*336        */336       , cTanh       ,AnyParams       ,0, 0}},
         /* 109:	@C @F (cTanh [(cMul -1i <1>)])
          *	->	(cMul {(cTan [(cMul  <1>)]) -1i})
-         */		 {ProduceNewTree, 10, 1,/*207        */207       , {1,/*335        */335       , cTanh       ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 10, 1,/*209        */209       , {1,/*341        */341       , cTanh       ,PositionalParams,0, 0}},
         /* 110:	@C @F (cTanh [(cMul 1i <1>)])
          *	->	(cMul {(cTan [(cMul  <1>)]) 1i})
-         */		 {ProduceNewTree, 10, 1,/*208        */208       , {1,/*336        */336       , cTanh       ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 10, 1,/*210        */210       , {1,/*342        */342       , cTanh       ,PositionalParams,0, 0}},
         /* 111:	@F (cTrunc [x@P])
          *	->	(cFloor [x])
-         */		 {ProduceNewTree, 2, 1,/*571        */571       , {1,/*2          */2         , cTrunc      ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*581        */581       , {1,/*2          */2         , cTrunc      ,PositionalParams,0, 0}},
         /* 112:	@F (cTrunc [x@N])
          *	->	(cCeil [x])
-         */		 {ProduceNewTree, 2, 1,/*543        */543       , {1,/*5          */5         , cTrunc      ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 2, 1,/*553        */553       , {1,/*5          */5         , cTrunc      ,PositionalParams,0, 0}},
         /* 113:	(cAdd (cMul x@M y@M <1>) z)
          *	:	(cFma [(cMul x <1>) y z])
-         */		 {ReplaceParams , 0, 1,/*725        */725       , {2,/*342,38     */39254     , cAdd        ,AnyParams       ,0, 0}},
+         */		 {ReplaceParams , 0, 1,/*735        */735       , {2,/*349,38     */39261     , cAdd        ,AnyParams       ,0, 0}},
         /* 114:	(cAdd % (cIf [x & z@C]))
          *	:	(cIf [x ADD( % & )@C ADD( % z@C )@C])
-         */		 {ReplaceParams , 0, 1,/*579        */579       , {2,/*20,576     */589844    , cAdd        ,AnyParams       ,0, 0}},
+         */		 {ReplaceParams , 0, 1,/*589        */589       , {2,/*20,586     */600084    , cAdd        ,AnyParams       ,0, 0}},
         /* 115:	(cAdd (cIf [x y z])@D4 (cIf [x a b])@D4)
          *	:	(cIf [x (cAdd {y a}) (cAdd {z b})])
-         */		 {ReplaceParams , 0, 1,/*578        */578       , {2,/*575,577    */591423    , cAdd        ,AnyParams       ,0, 0}},
+         */		 {ReplaceParams , 0, 1,/*588        */588       , {2,/*585,587    */601673    , cAdd        ,AnyParams       ,0, 0}},
         /* 116:	(cAdd (cMul x@M y@M <1>) (cMul z@M a@M <2>))
          *	:	(cFmma [(cMul x <1>) y (cMul z <2>) a])
-         */		 {ReplaceParams , 0, 1,/*732        */732       , {2,/*342,357    */365910    , cAdd        ,AnyParams       ,0, 0}},
+         */		 {ReplaceParams , 0, 1,/*742        */742       , {2,/*349,364    */373085    , cAdd        ,AnyParams       ,0, 0}},
         /* 117:	(cAdd (cFma x@M y@M z@M) (cMul a@M <1>))
          *	:	(cFmma [x y (cMul z <1>) a])
-         */		 {ReplaceParams , 0, 1,/*735        */735       , {2,/*728,358    */367320    , cAdd        ,AnyParams       ,0, 0}},
-        /* 118:	(cAdd (cMul (cPow [x %@I@P]) <1>)@D4 (cMul (cPow [x &@I]) <2>)@D4)
+         */		 {ReplaceParams , 0, 1,/*745        */745       , {2,/*738,365    */374498    , cAdd        ,AnyParams       ,0, 0}},
+        /* 118:	(cAdd (cMul (cPow [x %@I@P]) <1>)@D4 (cMul x <2>)@D4)
+         *	:	(cMul {x (cAdd {(cMul (cPow [x ADD( % -1 )@C]) <1>) (cMul  <2>)})})
+         */		 {ReplaceParams , 0, 1,/*239        */239       , {2,/*366,348    */356718    , cAdd        ,AnyParams       ,0, 0}},
+        /* 119:	(cAdd (cMul (cPow [x %@I@P]) <1>)@D4 (cMul (cPow [x &@I]) <2>)@D4)
          *	:	(cMul {(cPow [x MIN( % & )@C]) (cAdd {(cMul (cPow [x (cAdd {% -MIN( % & )@C@C})]) <1>) (cMul (cPow [x (cAdd {& -MIN( % & )@C@C})]) <2>)})})
-         */		 {ReplaceParams , 0, 1,/*191        */191       , {2,/*359,360    */368999    , cAdd        ,AnyParams       ,0, 0}},
-        /* 119:	(cAdd (cMul %@P <1>)@D1 (cMul -%@C <2>)@D1)
+         */		 {ReplaceParams , 0, 1,/*241        */241       , {2,/*366,370    */379246    , cAdd        ,AnyParams       ,0, 0}},
+        /* 120:	(cAdd (cMul %@P <1>)@D1 (cMul -%@C <2>)@D1)
          *	:	(cMul {% (cAdd {(cMul  <1>) (cMul -1 <2>)})})
-         */		 {ReplaceParams , 0, 1,/*244        */244       , {2,/*363,364    */373099    , cAdd        ,AnyParams       ,0, 0}},
-        /* 120:	(cAdd %@M@D1 (cMul -%@C <2>)@D1)
+         */		 {ReplaceParams , 0, 1,/*250        */250       , {2,/*371,372    */381299    , cAdd        ,AnyParams       ,0, 0}},
+        /* 121:	(cAdd %@M@D1 (cMul -%@C <2>)@D1)
          *	:	(cMul {% (cAdd {1 (cMul -1 <2>)})})
-         */		 {ReplaceParams , 0, 1,/*245        */245       , {2,/*25,364     */372761    , cAdd        ,AnyParams       ,0, 0}},
-        /* 121:	(cAdd (cMul {%@P (cPow [x 2])})@D4 (cMul {& x y})@D4)
+         */		 {ReplaceParams , 0, 1,/*251        */251       , {2,/*25,372     */380953    , cAdd        ,AnyParams       ,0, 0}},
+        /* 122:	(cAdd (cMul {%@P (cPow [x 2])})@D4 (cMul {& x y})@D4)
          *	:	(cPow [(cAdd {(cMul {x SQRT( % )@C}) (cMul {y MUL( 0.5 MUL( & /SQRT( % )@C@C )@C )@C})}) 2]) (cMul {(cPow [y 2]) MUL( MUL( -0.25 /%@C )@C POW( & 2 )@C )@C})
-         */		 {ReplaceParams , 0, 2,/*409,248    */254361    , {2,/*246,247    */253174    , cAdd        ,AnyParams       ,0, 0}},
-        /* 122:	(cAdd (cMul {%@P (cAdd {(cPow [x 2]) (cPow [y 2])})})@D12 (cMul {&@P x y})@D12)
+         */		 {ReplaceParams , 0, 2,/*418,256    */262562    , {2,/*253,255    */261373    , cAdd        ,AnyParams       ,0, 0}},
+        /* 123:	(cAdd (cMul {%@P (cAdd {(cPow [x 2]) (cPow [y 2])})})@D12 (cMul {&@P x y})@D12)
          *	:	(cMul {% (cPow [(cAdd {x y}) 2])}) (cMul {ADD( & MUL( -2 % )@C )@C x y})
-         */		 {ReplaceParams , 0, 2,/*251,254    */260347    , {2,/*250,253    */259322    , cAdd        ,AnyParams       ,0, 0}},
-        /* 123:	(cAdd (cMul {%@P (cAdd {(cPow [x 2]) (cPow [y 2])})})@D12 (cMul {&@N x y})@D12)
+         */		 {ReplaceParams , 0, 2,/*254,258    */264446    , {2,/*252,257    */263420    , cAdd        ,AnyParams       ,0, 0}},
+        /* 124:	(cAdd (cMul {%@P (cAdd {(cPow [x 2]) (cPow [y 2])})})@D12 (cMul {&@N x y})@D12)
          *	:	(cMul {% (cPow [(cAdd {x (cMul {-1 y})}) 2])}) (cMul {ADD( & MUL( 2 % )@C )@C x y})
-         */		 {ReplaceParams , 0, 2,/*255,258    */264447    , {2,/*250,256    */262394    , cAdd        ,AnyParams       ,0, 0}},
-        /* 124:	(cAdd (cMul {% (cPow [x y])})@D12 (cPow [x (cMul {2 y})])@D12)
+         */		 {ReplaceParams , 0, 2,/*259,262    */268547    , {2,/*252,260    */266492    , cAdd        ,AnyParams       ,0, 0}},
+        /* 125:	(cAdd (cMul {% (cPow [x y])})@D12 (cPow [x (cMul {2 y})])@D12)
          *	:	(cPow [(cAdd {(cPow [x y]) MUL( % 0.5 )@C}) 2]) -POW( MUL( % 0.5 )@C 2 )@C@C
-         */		 {ReplaceParams , 0, 2,/*435,69     */71091     , {2,/*252,403    */412924    , cAdd        ,AnyParams       ,0, 0}},
-        /* 125:	(cAdd (cMul {% (cPow [x (cMul {& y})])})@D14 (cPow [x (cMul {MUL( & 2 )@C y})])@D14)
+         */		 {ReplaceParams , 0, 2,/*451,69     */71107     , {2,/*298,447    */458026    , cAdd        ,AnyParams       ,0, 0}},
+        /* 126:	(cAdd (cMul {% (cPow [x (cMul {& y})])})@D14 (cPow [x (cMul {MUL( & 2 )@C y})])@D14)
          *	:	(cPow [(cAdd {(cPow [x (cMul {y &})]) MUL( % 0.5 )@C}) 2]) -POW( MUL( % 0.5 )@C 2 )@C@C
-         */		 {ReplaceParams , 0, 2,/*445,69     */71101     , {2,/*260,441    */451844    , cAdd        ,AnyParams       ,0, 0}},
-        /* 126:	(cAdd (cMul {% (cPow [& y])})@D10 (cPow [POW( & 2 )@C y])@D10)
+         */		 {ReplaceParams , 0, 2,/*468,69     */71124     , {2,/*311,454    */465207    , cAdd        ,AnyParams       ,0, 0}},
+        /* 127:	(cAdd (cMul {% (cPow [& y])})@D10 (cPow [POW( & 2 )@C y])@D10)
          *	:	(cPow [(cAdd {(cPow [& y]) MUL( % 0.5 )@C}) 2]) -POW( MUL( % 0.5 )@C 2 )@C@C
-         */		 {ReplaceParams , 0, 2,/*447,69     */71103     , {2,/*261,450    */461061    , cAdd        ,AnyParams       ,0, 0}},
-        /* 127:	@F (cAdd {(cMul {2 (cPow [(cAdd {(cPow [x -1]) 1}) -1])}) -1})
+         */		 {ReplaceParams , 0, 2,/*503,69     */71159     , {2,/*316,504    */516412    , cAdd        ,AnyParams       ,0, 0}},
+        /* 128:	(cAdd (cPow [x 2])@D4 (cPow [y 2])@D8 (cMul {x y %})@D12)
+         *	:	(cPow [(cAdd {x y}) 2]) (cMul {x y (cAdd {% -2})})
+         */		 {ReplaceParams , 0, 2,/*442,248    */254394    , {3,/*413,495,247*/259505565 , cAdd        ,AnyParams       ,0, 0}},
+        /* 129:	@F (cAdd {(cMul {2 (cPow [(cAdd {(cPow [x -1]) 1}) -1])}) -1})
          *	->	(cMul {(cAdd {x -1}) (cPow [(cAdd {x 1}) -1])})
-         */		 {ProduceNewTree, 2, 1,/*225        */225       , {2,/*223,47     */48351     , cAdd        ,SelectedParams  ,0, 0}},
-        /* 128:	@F (cAdd (cPow [(cAdd {1 (cPow [(cAdd  <1>) 2])}) 0.5]) <1>)
+         */		 {ProduceNewTree, 2, 1,/*227        */227       , {2,/*225,47     */48353     , cAdd        ,SelectedParams  ,0, 0}},
+        /* 130:	@F (cAdd (cPow [(cAdd {1 (cPow [(cAdd  <1>) 2])}) 0.5]) <1>)
          *	->	(cPow [2.718281828459045090795598298427648842335 (cAsinh [(cAdd  <1>)])])
-         */		 {ProduceNewTree, 2, 1,/*451        */451       , {1,/*448        */448       , cAdd        ,AnyParams       ,1, 0}},
-        /* 129:	@F (cAdd (cPow [(cAdd {1 (cPow [(cAdd  <1>) 2])}) 0.5]) (cMul {-1 <1>}))
+         */		 {ProduceNewTree, 2, 1,/*466        */466       , {1,/*460        */460       , cAdd        ,AnyParams       ,1, 0}},
+        /* 131:	@F (cAdd (cPow [(cAdd {1 (cPow [(cAdd  <1>) 2])}) 0.5]) (cMul {-1 <1>}))
          *	->	(cPow [/2.718281828459045090795598298427648842335@C (cAsinh [(cAdd  <1>)])])
-         */		 {ProduceNewTree, 2, 1,/*452        */452       , {2,/*448,264    */270784    , cAdd        ,AnyParams       ,0, 0}},
-        /* 130:	@F (cAdd (cPow [(cAdd {1 (cPow [x 2])}) 0.5])@D4 x@D4)
+         */		 {ProduceNewTree, 2, 1,/*467        */467       , {2,/*460,263    */269772    , cAdd        ,AnyParams       ,0, 0}},
+        /* 132:	@F (cAdd (cPow [(cAdd {1 (cPow [x 2])}) 0.5])@D4 x@D4)
          *	:	(cPow [2.718281828459045090795598298427648842335 (cAsinh [x])])
-         */		 {ReplaceParams , 2, 1,/*457        */457       , {2,/*456,1      */1480      , cAdd        ,AnyParams       ,0, 0}},
-        /* 131:	@F (cAdd (cMul (cPow [y x]) <1>)@D12 (cMul (cPow [y (cAdd x <2>)]) <3>)@D12)
+         */		 {ReplaceParams , 2, 1,/*469        */469       , {2,/*461,1      */1485      , cAdd        ,AnyParams       ,0, 0}},
+        /* 133:	@F (cAdd (cMul (cPow [y x]) <1>)@D12 (cMul (cPow [y (cAdd x <2>)]) <3>)@D12)
          *	:	(cMul {(cPow [y x]) (cAdd (cMul (cPow [y (cAdd  <2>)]) <3>) <1>)})
-         */		 {ReplaceParams , 2, 1,/*267        */267       , {2,/*365,367    */376173    , cAdd        ,AnyParams       ,0, 0}},
-        /* 132:	@F (cAdd (cPow [y x])@D12 (cMul (cPow [y (cAdd x <2>)]) <3>)@D12)
+         */		 {ReplaceParams , 2, 1,/*265        */265       , {2,/*373,375    */384373    , cAdd        ,AnyParams       ,0, 0}},
+        /* 134:	@F (cAdd (cPow [y x])@D12 (cMul (cPow [y (cAdd x <2>)]) <3>)@D12)
          *	:	(cMul {(cPow [y x]) (cAdd {(cMul (cPow [y (cAdd  <2>)]) <3>) 1})})
-         */		 {ReplaceParams , 2, 1,/*266        */266       , {2,/*461,367    */376269    , cAdd        ,AnyParams       ,0, 0}},
-        /* 133:	@F (cAdd (cMul (cPow [y x]) <1>)@D12 (cPow [y (cAdd x <2>)])@D12)
+         */		 {ReplaceParams , 2, 1,/*264        */264       , {2,/*473,375    */384473    , cAdd        ,AnyParams       ,0, 0}},
+        /* 135:	@F (cAdd (cMul (cPow [y x]) <1>)@D12 (cPow [y (cAdd x <2>)])@D12)
          *	:	(cMul {(cPow [y x]) (cAdd (cPow [y (cAdd  <2>)]) <1>)})
-         */		 {ReplaceParams , 2, 1,/*268        */268       , {2,/*365,462    */473453    , cAdd        ,AnyParams       ,0, 0}},
-        /* 134:	@F (cAdd (cLog [x]) (cLog [y]))
+         */		 {ReplaceParams , 2, 1,/*266        */266       , {2,/*373,474    */485749    , cAdd        ,AnyParams       ,0, 0}},
+        /* 136:	@F (cAdd (cLog [x]) (cLog [y]))
          *	:	(cLog [(cMul {x y})])
-         */		 {ReplaceParams , 2, 1,/*604        */604       , {2,/*601,602    */617049    , cAdd        ,AnyParams       ,0, 0}},
-        /* 135:	@F (cAdd (cPow [(cSin [x]) 2])@D4 (cPow [(cCos [x]) 2])@D4)
+         */		 {ReplaceParams , 2, 1,/*614        */614       , {2,/*611,612    */627299    , cAdd        ,AnyParams       ,0, 0}},
+        /* 137:	@F (cAdd (cPow [(cSin [x]) 2])@D4 (cPow [(cCos [x]) 2])@D4)
          *	:	1
-         */		 {ReplaceParams , 2, 1,/*58         */58        , {2,/*472,468    */479704    , cAdd        ,AnyParams       ,0, 0}},
-        /* 136:	@F (cAdd 1 (cMul {-1 (cPow [(cSin [x]) 2])}))
+         */		 {ReplaceParams , 2, 1,/*58         */58        , {2,/*489,482    */494057    , cAdd        ,AnyParams       ,0, 0}},
+        /* 138:	@F (cAdd 1 (cMul {-1 (cPow [(cSin [x]) 2])}))
          *	:	(cPow [(cCos [x]) 2])
-         */		 {ReplaceParams , 2, 1,/*469        */469       , {2,/*58,271     */277562    , cAdd        ,AnyParams       ,0, 0}},
-        /* 137:	@F (cAdd 1 (cMul {-1 (cPow [(cCos [x]) 2])}))
+         */		 {ReplaceParams , 2, 1,/*483        */483       , {2,/*58,269     */275514    , cAdd        ,AnyParams       ,0, 0}},
+        /* 139:	@F (cAdd 1 (cMul {-1 (cPow [(cCos [x]) 2])}))
          *	:	(cPow [(cSin [x]) 2])
-         */		 {ReplaceParams , 2, 1,/*473        */473       , {2,/*58,270     */276538    , cAdd        ,AnyParams       ,0, 0}},
-        /* 138:	@F (cAdd (cMul {(cSin [x]) (cCos [y])})@D12 (cMul {(cCos [x]) (cSin [y])})@D12)
+         */		 {ReplaceParams , 2, 1,/*490        */490       , {2,/*58,268     */274490    , cAdd        ,AnyParams       ,0, 0}},
+        /* 140:	@F (cAdd (cMul {(cSin [x]) (cCos [y])})@D12 (cMul {(cCos [x]) (cSin [y])})@D12)
          *	:	(cSin [(cAdd {x y})])
-         */		 {ReplaceParams , 2, 1,/*625        */625       , {2,/*278,274    */280854    , cAdd        ,AnyParams       ,0, 0}},
-        /* 139:	@F (cAdd (cMul {(cSin [x]) (cCos [y])})@D12 (cMul {(cCos [x]) (cSin [y]) -1})@D12)
+         */		 {ReplaceParams , 2, 1,/*634        */634       , {2,/*279,274    */280855    , cAdd        ,AnyParams       ,0, 0}},
+        /* 141:	@F (cAdd (cMul {(cSin [x]) (cCos [y])})@D12 (cMul {(cCos [x]) (cSin [y]) -1})@D12)
          *	:	(cSin [(cAdd {x (cMul {-1 y})})])
-         */		 {ReplaceParams , 2, 1,/*626        */626       , {2,/*278,275    */281878    , cAdd        ,AnyParams       ,0, 0}},
-        /* 140:	@F (cAdd (cMul {(cCos [x]) (cCos [y])})@D12 (cMul {(cSin [x]) (cSin [y])})@D12)
+         */		 {ReplaceParams , 2, 1,/*635        */635       , {2,/*279,275    */281879    , cAdd        ,AnyParams       ,0, 0}},
+        /* 142:	@F (cAdd (cMul {(cCos [x]) (cCos [y])})@D12 (cMul {(cSin [x]) (cSin [y])})@D12)
          *	:	(cCos [(cAdd {x (cMul {-1 y})})])
-         */		 {ReplaceParams , 2, 1,/*547        */547       , {2,/*272,281    */288016    , cAdd        ,AnyParams       ,0, 0}},
-        /* 141:	@F (cAdd (cMul {(cCos [x]) (cCos [y]) -1})@D12 (cMul {(cSin [x]) (cSin [y])})@D12)
+         */		 {ReplaceParams , 2, 1,/*557        */557       , {2,/*272,280    */286992    , cAdd        ,AnyParams       ,0, 0}},
+        /* 143:	@F (cAdd (cMul {(cCos [x]) (cCos [y]) -1})@D12 (cMul {(cSin [x]) (cSin [y])})@D12)
          *	:	(cMul {-1 (cCos [(cAdd {x (cMul {-1 y})})])})
-         */		 {ReplaceParams , 2, 1,/*283        */283       , {2,/*273,281    */288017    , cAdd        ,AnyParams       ,0, 0}},
-        /* 142:	@F (cAdd (cMul {(cCos [x]) (cCos [y])})@D12 (cMul {(cSin [x]) (cSin [y]) -1})@D12)
+         */		 {ReplaceParams , 2, 1,/*281        */281       , {2,/*273,280    */286993    , cAdd        ,AnyParams       ,0, 0}},
+        /* 144:	@F (cAdd (cMul {(cCos [x]) (cCos [y])})@D12 (cMul {(cSin [x]) (cSin [y]) -1})@D12)
          *	:	(cCos [(cAdd {x y})])
-         */		 {ReplaceParams , 2, 1,/*548        */548       , {2,/*272,285    */292112    , cAdd        ,AnyParams       ,0, 0}},
-        /* 143:	@F (cAdd (cSin [x])@D4 (cCos [x])@D4)
+         */		 {ReplaceParams , 2, 1,/*558        */558       , {2,/*272,282    */289040    , cAdd        ,AnyParams       ,0, 0}},
+        /* 145:	@F (cAdd (cSin [x])@D4 (cCos [x])@D4)
          *	:	(cMul {(cSin [(cAdd {x 0.7853981633974482789994908671360462903976})]) SQRT( 2 )@C})
-         */		 {ReplaceParams , 2, 1,/*286        */286       , {2,/*623,550    */563823    , cAdd        ,AnyParams       ,0, 0}},
-        /* 144:	@F (cAdd (cMul {(cSin [x]) %})@D4 (cCos [x])@D4)
+         */		 {ReplaceParams , 2, 1,/*283        */283       , {2,/*636,560    */574076    , cAdd        ,AnyParams       ,0, 0}},
+        /* 146:	@F (cAdd (cMul {(cSin [x]) %})@D4 (cCos [x])@D4)
          *	:	(cMul {(cSin [(cAdd {x ATAN( /%@C )@C})]) MUL( % SEC( ATAN( /%@C )@C )@C )@C})
-         */		 {ReplaceParams , 2, 1,/*288        */288       , {2,/*287,550    */563487    , cAdd        ,AnyParams       ,0, 0}},
-        /* 145:	@F (cAdd (cSin [x])@D4 (cMul {(cCos [x]) %})@D4)
+         */		 {ReplaceParams , 2, 1,/*285        */285       , {2,/*284,560    */573724    , cAdd        ,AnyParams       ,0, 0}},
+        /* 147:	@F (cAdd (cSin [x])@D4 (cMul {(cCos [x]) %})@D4)
          *	:	(cMul {(cSin [(cAdd {x ATAN( % )@C})]) SEC( ATAN( % )@C )@C})
-         */		 {ReplaceParams , 2, 1,/*279        */279       , {2,/*623,276    */283247    , cAdd        ,AnyParams       ,0, 0}},
-        /* 146:	@F (cAdd (cMul {(cSin [x]) %})@D4 (cMul {(cCos [x]) &})@D4)
+         */		 {ReplaceParams , 2, 1,/*286        */286       , {2,/*636,276    */283260    , cAdd        ,AnyParams       ,0, 0}},
+        /* 148:	@F (cAdd (cMul {(cSin [x]) %})@D4 (cMul {(cCos [x]) &})@D4)
          *	:	(cMul {(cSin [(cAdd {x ATAN2( & % )@C})]) MUL( % SEC( ATAN2( & % )@C )@C )@C})
-         */		 {ReplaceParams , 2, 1,/*280        */280       , {2,/*287,277    */283935    , cAdd        ,AnyParams       ,0, 0}},
-        /* 147:	@F (cAdd (cPow [& x])@D6 (cMul {-1 (cPow [/&@C x])})@D6)
+         */		 {ReplaceParams , 2, 1,/*287        */287       , {2,/*284,277    */283932    , cAdd        ,AnyParams       ,0, 0}},
+        /* 149:	@F (cAdd (cPow [& x])@D6 (cMul {-1 (cPow [/&@C x])})@D6)
          *	:	(cMul {(cSinh [(cLog [(cPow [& x])])]) 2})
-         */		 {ReplaceParams , 2, 1,/*289        */289       , {2,/*475,282    */289243    , cAdd        ,AnyParams       ,0, 0}},
-        /* 148:	@F (cAdd (cPow [& x])@D6 (cPow [/&@C x])@D6)
+         */		 {ReplaceParams , 2, 1,/*289        */289       , {2,/*496,288    */295408    , cAdd        ,AnyParams       ,0, 0}},
+        /* 150:	@F (cAdd (cPow [& x])@D6 (cPow [/&@C x])@D6)
          *	:	(cMul {(cCosh [(cLog [(cPow [& x])])]) 2})
-         */		 {ReplaceParams , 2, 1,/*284        */284       , {2,/*475,478    */489947    , cAdd        ,AnyParams       ,0, 0}},
-        /* 149:	@F (cAdd (cMul {-1 (cPow [& x])})@D6 (cPow [/&@C x])@D6)
+         */		 {ReplaceParams , 2, 1,/*278        */278       , {2,/*496,500    */512496    , cAdd        ,AnyParams       ,0, 0}},
+        /* 151:	@F (cAdd (cMul {-1 (cPow [& x])})@D6 (cPow [/&@C x])@D6)
          *	:	(cMul {(cSinh [(cMul {x LOG( & )@C})]) -2})
-         */		 {ReplaceParams , 2, 1,/*291        */291       , {2,/*290,478    */489762    , cAdd        ,AnyParams       ,0, 0}},
-        /* 150:	@F (cAdd (cMul {% (cPow [& x])})@D7 (cMul {-%@C (cPow [/&@C x])})@D7)
+         */		 {ReplaceParams , 2, 1,/*292        */292       , {2,/*290,500    */512290    , cAdd        ,AnyParams       ,0, 0}},
+        /* 152:	@F (cAdd (cMul {% (cPow [& x])})@D7 (cMul {-%@C (cPow [/&@C x])})@D7)
          *	:	(cMul {(cSinh [(cMul {x LOG( & )@C})]) 2 %})
-         */		 {ReplaceParams , 2, 1,/*302        */302       , {2,/*295,296    */303399    , cAdd        ,AnyParams       ,0, 0}},
-        /* 151:	@F (cAdd (cMul {% (cPow [& x])})@D7 (cMul {% (cPow [/&@C x])})@D7)
+         */		 {ReplaceParams , 2, 1,/*301        */301       , {2,/*299,300    */307499    , cAdd        ,AnyParams       ,0, 0}},
+        /* 153:	@F (cAdd (cMul {% (cPow [& x])})@D7 (cMul {% (cPow [/&@C x])})@D7)
          *	:	(cMul {(cCosh [(cMul {x LOG( & )@C})]) 2 %})
-         */		 {ReplaceParams , 2, 1,/*306        */306       , {2,/*295,304    */311591    , cAdd        ,AnyParams       ,0, 0}},
-        /* 152:	@F (cAdd (cCosh [x])@D4 (cSinh [x])@D4)
+         */		 {ReplaceParams , 2, 1,/*303        */303       , {2,/*299,302    */309547    , cAdd        ,AnyParams       ,0, 0}},
+        /* 154:	@F (cAdd (cCosh [x])@D4 (cSinh [x])@D4)
          *	:	(cPow [2.718281828459045090795598298427648842335 x])
-         */		 {ReplaceParams , 2, 1,/*479        */479       , {2,/*558,646    */662062    , cAdd        ,AnyParams       ,0, 0}},
-        /* 153:	@F (cAdd (cMul {(cCosh [x]) -1})@D4 (cSinh [x])@D4)
+         */		 {ReplaceParams , 2, 1,/*501        */501       , {2,/*568,656    */672312    , cAdd        ,AnyParams       ,0, 0}},
+        /* 155:	@F (cAdd (cMul {(cCosh [x]) -1})@D4 (cSinh [x])@D4)
          *	:	(cMul {(cPow [/2.718281828459045090795598298427648842335@C x]) -1})
-         */		 {ReplaceParams , 2, 1,/*297        */297       , {2,/*300,646    */661804    , cAdd        ,AnyParams       ,0, 0}},
-        /* 154:	@F (cAdd (cCosh [x])@D4 (cMul {(cPow [2.718281828459045090795598298427648842335 x]) -1})@D4)
+         */		 {ReplaceParams , 2, 1,/*270        */270       , {2,/*291,656    */672035    , cAdd        ,AnyParams       ,0, 0}},
+        /* 156:	@F (cAdd (cCosh [x])@D4 (cMul {(cPow [2.718281828459045090795598298427648842335 x]) -1})@D4)
          *	:	(cMul {-1 (cSinh [x])})
-         */		 {ReplaceParams , 2, 1,/*308        */308       , {2,/*558,298    */305710    , cAdd        ,AnyParams       ,0, 0}},
-        /* 155:	@F (cAdd (cSinh [x])@D4 (cMul {(cPow [2.718281828459045090795598298427648842335 x]) -1})@D4)
+         */		 {ReplaceParams , 2, 1,/*305        */305       , {2,/*568,271    */278072    , cAdd        ,AnyParams       ,0, 0}},
+        /* 157:	@F (cAdd (cSinh [x])@D4 (cMul {(cPow [2.718281828459045090795598298427648842335 x]) -1})@D4)
          *	:	(cMul {-1 (cCosh [x])})
-         */		 {ReplaceParams , 2, 1,/*307        */307       , {2,/*646,298    */305798    , cAdd        ,AnyParams       ,0, 0}},
-        /* 156:	@F (cAdd (cCosh [x])@D4 (cMul {(cSinh [x]) -1})@D4)
+         */		 {ReplaceParams , 2, 1,/*304        */304       , {2,/*656,271    */278160    , cAdd        ,AnyParams       ,0, 0}},
+        /* 158:	@F (cAdd (cCosh [x])@D4 (cMul {(cSinh [x]) -1})@D4)
          *	:	(cPow [/2.718281828459045090795598298427648842335@C x])
-         */		 {ReplaceParams , 2, 1,/*480        */480       , {2,/*558,310    */317998    , cAdd        ,AnyParams       ,0, 0}},
-        /* 157:	@F (cAdd (cMul {(cSinh [x]) -1})@D4 (cPow [2.718281828459045090795598298427648842335 x])@D4)
+         */		 {ReplaceParams , 2, 1,/*502        */502       , {2,/*568,307    */314936    , cAdd        ,AnyParams       ,0, 0}},
+        /* 159:	@F (cAdd (cMul {(cSinh [x]) -1})@D4 (cPow [2.718281828459045090795598298427648842335 x])@D4)
          *	:	(cCosh [x])
-         */		 {ReplaceParams , 2, 1,/*559        */559       , {2,/*310,481    */492854    , cAdd        ,AnyParams       ,0, 0}},
-        /* 158:	@F (cAdd (cMul {(cCosh [x]) -1})@D4 (cPow [2.718281828459045090795598298427648842335 x])@D4)
+         */		 {ReplaceParams , 2, 1,/*569        */569       , {2,/*307,505    */517427    , cAdd        ,AnyParams       ,0, 0}},
+        /* 160:	@F (cAdd (cMul {(cCosh [x]) -1})@D4 (cPow [2.718281828459045090795598298427648842335 x])@D4)
          *	:	(cSinh [x])
-         */		 {ReplaceParams , 2, 1,/*647        */647       , {2,/*300,481    */492844    , cAdd        ,AnyParams       ,0, 0}},
-        /* 159:	@F (cAdd (cCosh [x])@D4 (cMul {(cPow [/2.718281828459045090795598298427648842335@C x]) -1})@D4)
+         */		 {ReplaceParams , 2, 1,/*657        */657       , {2,/*291,505    */517411    , cAdd        ,AnyParams       ,0, 0}},
+        /* 161:	@F (cAdd (cCosh [x])@D4 (cMul {(cPow [/2.718281828459045090795598298427648842335@C x]) -1})@D4)
          *	:	(cSinh [x])
-         */		 {ReplaceParams , 2, 1,/*647        */647       , {2,/*558,309    */316974    , cAdd        ,AnyParams       ,0, 0}},
-        /* 160:	@F (cAdd (cSinh [x])@D4 (cPow [/2.718281828459045090795598298427648842335@C x])@D4)
+         */		 {ReplaceParams , 2, 1,/*657        */657       , {2,/*568,306    */313912    , cAdd        ,AnyParams       ,0, 0}},
+        /* 162:	@F (cAdd (cSinh [x])@D4 (cPow [/2.718281828459045090795598298427648842335@C x])@D4)
          *	:	(cCosh [x])
-         */		 {ReplaceParams , 2, 1,/*559        */559       , {2,/*646,482    */494214    , cAdd        ,AnyParams       ,0, 0}},
-        /* 161:	@F (cAdd (cMul {(cCosh [x]) -1})@D4 (cPow [/2.718281828459045090795598298427648842335@C x])@D4)
+         */		 {ReplaceParams , 2, 1,/*569        */569       , {2,/*656,455    */466576    , cAdd        ,AnyParams       ,0, 0}},
+        /* 163:	@F (cAdd (cMul {(cCosh [x]) -1})@D4 (cPow [/2.718281828459045090795598298427648842335@C x])@D4)
          *	:	(cMul {-1 (cSinh [x])})
-         */		 {ReplaceParams , 2, 1,/*308        */308       , {2,/*300,482    */493868    , cAdd        ,AnyParams       ,0, 0}},
-        /* 162:	@F (cAdd (cPow [(cAdd {1 (cPow [x 2])}) 0.5])@D4 (cMul {-1 x})@D4)
+         */		 {ReplaceParams , 2, 1,/*305        */305       , {2,/*291,455    */466211    , cAdd        ,AnyParams       ,0, 0}},
+        /* 164:	@F (cAdd (cPow [(cAdd {1 (cPow [x 2])}) 0.5])@D4 (cMul {-1 x})@D4)
          *	:	(cPow [/2.718281828459045090795598298427648842335@C (cAsinh [x])])
-         */		 {ReplaceParams , 2, 1,/*483        */483       , {2,/*456,311    */318920    , cAdd        ,AnyParams       ,0, 0}},
-        /* 163:	@F (cAdd (cMul {-1 (cPow [x 2])})@D4 (cMul {% x})@D4)
-         *	:	(cMul {-1 (cPow [(cAdd {x MUL( % -0.5 )@C}) 2])}) POW( MUL( % 0.5 )@C 2 )@C
-         */		 {ReplaceParams , 2, 2,/*316,521    */533820    , {2,/*312,315    */322872    , cAdd        ,AnyParams       ,0, 0}},
-        /* 164:	@F (cAdd (cPow [x 2])@D4 (cMul {% x})@D4)
+         */		 {ReplaceParams , 2, 1,/*456        */456       , {2,/*461,308    */315853    , cAdd        ,AnyParams       ,0, 0}},
+        /* 165:	@F (cAdd (cPow [x 2])@D4 (cMul {% x})@D4)
          *	:	(cPow [(cAdd {x MUL( % 0.5 )@C}) 2]) -POW( MUL( % 0.5 )@C 2 )@C@C
-         */		 {ReplaceParams , 2, 2,/*484,69     */71140     , {2,/*474,315    */323034    , cAdd        ,AnyParams       ,0, 0}},
-        /* 165:	(cSub [(cMul x@M y@M <1>) z])
+         */		 {ReplaceParams , 2, 2,/*463,69     */71119     , {2,/*413,312    */319901    , cAdd        ,AnyParams       ,0, 0}},
+        /* 166:	@F (cAdd (cMul {-1 (cPow [x 2])})@D4 (cMul {% x})@D4)
+         *	:	(cMul {-1 (cPow [(cAdd {x MUL( % -0.5 )@C}) 2])}) POW( MUL( % 0.5 )@C 2 )@C
+         */		 {ReplaceParams , 2, 2,/*314,531    */544058    , {2,/*313,312    */319801    , cAdd        ,AnyParams       ,0, 0}},
+        /* 167:	(cSub [(cMul x@M y@M <1>) z])
          *	->	(cFms [(cMul x <1>) y z])
-         */		 {ProduceNewTree, 0, 1,/*729        */729       , {2,/*342,38     */39254     , cSub        ,PositionalParams,0, 0}},
-        /* 166:	(cSub [(cMul x@M y@M <1>) (cMul z@M a@M <2>)])
+         */		 {ProduceNewTree, 0, 1,/*739        */739       , {2,/*349,38     */39261     , cSub        ,PositionalParams,0, 0}},
+        /* 168:	(cSub [(cMul x@M y@M <1>) (cMul z@M a@M <2>)])
          *	->	(cFmms [(cMul x <1>) y (cMul z <2>) a])
-         */		 {ProduceNewTree, 0, 1,/*736        */736       , {2,/*342,357    */365910    , cSub        ,PositionalParams,0, 0}},
-        /* 167:	(cSub [(cFms x@M y@M z@M) (cMul a@M <1>)])
+         */		 {ProduceNewTree, 0, 1,/*746        */746       , {2,/*349,364    */373085    , cSub        ,PositionalParams,0, 0}},
+        /* 169:	(cSub [(cFms x@M y@M z@M) (cMul a@M <1>)])
          *	->	(cFmms [x y (cMul z <1>) a])
-         */		 {ProduceNewTree, 0, 1,/*738        */738       , {2,/*731,358    */367323    , cSub        ,PositionalParams,0, 0}},
-        /* 168:	(cMul (cPow [(cMul x <2>) -1])@D4 x@D4)
+         */		 {ProduceNewTree, 0, 1,/*748        */748       , {2,/*741,365    */374501    , cSub        ,PositionalParams,0, 0}},
+        /* 170:	(cMul (cPow [(cMul x <2>) -1])@D4 x@D4)
          *	:	(cPow [(cMul  <2>) -1])
-         */		 {ReplaceParams , 0, 1,/*487        */487       , {2,/*488,1      */1512      , cMul        ,AnyParams       ,0, 0}},
-        /* 169:	(cMul (cAdd (cMul %@M <1>) <2>) &)
+         */		 {ReplaceParams , 0, 1,/*477        */477       , {2,/*479,1      */1503      , cMul        ,AnyParams       ,0, 0}},
+        /* 171:	(cMul (cAdd (cMul %@M <1>) <2>) &)
          *	:	(cAdd {(cMul % & <1>) (cMul {& (cAdd  <2>)})})
-         */		 {ReplaceParams , 0, 1,/*130        */130       , {2,/*169,31     */31913     , cMul        ,AnyParams       ,0, 0}},
-        /* 170:	(cMul (cAdd %@M <1>) &)
+         */		 {ReplaceParams , 0, 1,/*135        */135       , {2,/*174,31     */31918     , cMul        ,AnyParams       ,0, 0}},
+        /* 172:	(cMul (cAdd %@M <1>) &)
          *	:	(cAdd {MUL( % & )@C (cMul {& (cAdd  <1>)})})
-         */		 {ReplaceParams , 0, 1,/*131        */131       , {2,/*173,31     */31917     , cMul        ,AnyParams       ,0, 0}},
-        /* 171:	(cMul % (cIf [x & z@C]))
+         */		 {ReplaceParams , 0, 1,/*136        */136       , {2,/*179,31     */31923     , cMul        ,AnyParams       ,0, 0}},
+        /* 173:	(cMul % (cIf [x & z@C]))
          *	:	(cIf [x MUL( % & )@C MUL( % z@C )@C])
-         */		 {ReplaceParams , 0, 1,/*581        */581       , {2,/*20,576     */589844    , cMul        ,AnyParams       ,0, 0}},
-        /* 172:	(cMul (cIf [x y z])@D4 (cIf [x a b])@D4)
+         */		 {ReplaceParams , 0, 1,/*591        */591       , {2,/*20,586     */600084    , cMul        ,AnyParams       ,0, 0}},
+        /* 174:	(cMul (cIf [x y z])@D4 (cIf [x a b])@D4)
          *	:	(cIf [x (cMul {y a}) (cMul {z b})])
-         */		 {ReplaceParams , 0, 1,/*580        */580       , {2,/*575,577    */591423    , cMul        ,AnyParams       ,0, 0}},
-        /* 173:	(cMul (cPow [x y])@D4 (cAdd {%@1 (cPow [x z])})@D4)
+         */		 {ReplaceParams , 0, 1,/*590        */590       , {2,/*585,587    */601673    , cMul        ,AnyParams       ,0, 0}},
+        /* 175:	(cMul (cPow [x y])@D4 (cAdd {%@1 (cPow [x z])})@D4)
          *	:	(cAdd {(cMul {(cPow [x y]) %}) (cPow [x (cAdd {y z})])})
-         */		 {ReplaceParams , 0, 1,/*134        */134       , {2,/*489,133    */136681    , cMul        ,AnyParams       ,0, 0}},
-        /* 174:	(cMul (cPow [& y]) (cAdd {1 (cPow [x@P z])}))
+         */		 {ReplaceParams , 0, 1,/*139        */139       , {2,/*491,138    */141803    , cMul        ,AnyParams       ,0, 0}},
+        /* 176:	(cMul (cPow [& y]) (cAdd {1 (cPow [x@P z])}))
          *	:	(cAdd {(cPow [& y]) (cPow [& (cAdd {y (cMul {z (cLog [x]) /LOG( & )@C@C})})])})
-         */		 {ReplaceParams , 0, 1,/*145        */145       , {2,/*446,139    */142782    , cMul        ,AnyParams       ,0, 0}},
-        /* 175:	(cMul (cPow [& y]) (cAdd {-1 (cPow [x@P z])}))
+         */		 {ReplaceParams , 0, 1,/*147        */147       , {2,/*499,142    */145907    , cMul        ,AnyParams       ,0, 0}},
+        /* 177:	(cMul (cPow [& y]) (cAdd {-1 (cPow [x@P z])}))
          *	:	(cAdd {(cMul {(cPow [& y]) -1}) (cPow [& (cAdd {y (cMul {z (cLog [x]) /LOG( & )@C@C})})])})
-         */		 {ReplaceParams , 0, 1,/*140        */140       , {2,/*446,147    */150974    , cMul        ,AnyParams       ,0, 0}},
-        /* 176:	(cMul (cPow [& y]) (cAdd {(cMul {% (cPow [x@P z])})@D1 %@D1}))
+         */		 {ReplaceParams , 0, 1,/*143        */143       , {2,/*499,141    */144883    , cMul        ,AnyParams       ,0, 0}},
+        /* 178:	(cMul (cPow [& y]) (cAdd {(cMul {% (cPow [x@P z])})@D1 %@D1}))
          *	:	% (cAdd {(cPow [& y]) (cPow [& (cAdd {y (cMul {z (cLog [x]) /LOG( & )@C@C})})])})
-         */		 {ReplaceParams , 0, 2,/*20,145     */148500    , {2,/*446,141    */144830    , cMul        ,AnyParams       ,0, 0}},
-        /* 177:	(cMul (cPow [& y]) (cAdd {(cMul {% (cPow [x@P z])})@D1 -%@C@D1}))
+         */		 {ReplaceParams , 0, 2,/*20,147     */150548    , {2,/*499,144    */147955    , cMul        ,AnyParams       ,0, 0}},
+        /* 179:	(cMul (cPow [& y]) (cAdd {(cMul {% (cPow [x@P z])})@D1 -%@C@D1}))
          *	:	% (cAdd {(cMul {(cPow [& y]) -1}) (cPow [& (cAdd {y (cMul {z (cLog [x]) /LOG( & )@C@C})})])})
-         */		 {ReplaceParams , 0, 2,/*20,140     */143380    , {2,/*446,142    */145854    , cMul        ,AnyParams       ,0, 0}},
-        /* 178:	@F (cMul {%@D1 (cAdd {1 (cMul {(cLog [x]) /%@C})})@D1})
+         */		 {ReplaceParams , 0, 2,/*20,143     */146452    , {2,/*499,145    */148979    , cMul        ,AnyParams       ,0, 0}},
+        /* 180:	@F (cMul {%@D1 (cAdd {1 (cMul {(cLog [x]) /%@C})})@D1})
          *	->	(cAdd {(cLog [x]) %})
-         */		 {ProduceNewTree, 2, 1,/*150        */150       , {2,/*23,148     */151575    , cMul        ,SelectedParams  ,0, 0}},
-        /* 179:	@F (cMul 57.29577951308232286464772187173366546631 <1>)
+         */		 {ProduceNewTree, 2, 1,/*149        */149       , {2,/*23,148     */151575    , cMul        ,SelectedParams  ,0, 0}},
+        /* 181:	@F (cMul 57.29577951308232286464772187173366546631 <1>)
          *	->	(cDeg [(cMul  <1>)])
-         */		 {ProduceNewTree, 2, 1,/*718        */718       , {1,/*63         */63        , cMul        ,AnyParams       ,1, 0}},
-        /* 180:	@F (cMul 0.01745329251994329547437168059786927187815 <1>)
+         */		 {ProduceNewTree, 2, 1,/*728        */728       , {1,/*63         */63        , cMul        ,AnyParams       ,1, 0}},
+        /* 182:	@F (cMul 0.01745329251994329547437168059786927187815 <1>)
          *	->	(cRad [(cMul  <1>)])
-         */		 {ProduceNewTree, 2, 1,/*719        */719       , {1,/*51         */51        , cMul        ,AnyParams       ,1, 0}},
-        /* 181:	@F (cMul (cLog [x]) 0.4342944819032518166679324167489539831877)
+         */		 {ProduceNewTree, 2, 1,/*729        */729       , {1,/*51         */51        , cMul        ,AnyParams       ,1, 0}},
+        /* 183:	@F (cMul (cLog [x]) 0.4342944819032518166679324167489539831877)
          *	:	(cLog10 [x])
-         */		 {ReplaceParams , 2, 1,/*608        */608       , {2,/*601,52     */53849     , cMul        ,AnyParams       ,0, 0}},
-        /* 182:	@F (cMul (cPow [(cLog [x]) -1]) 2.302585092994045901093613792909309267998)
+         */		 {ReplaceParams , 2, 1,/*618        */618       , {2,/*611,52     */53859     , cMul        ,AnyParams       ,0, 0}},
+        /* 184:	@F (cMul (cPow [(cLog [x]) -1]) 2.302585092994045901093613792909309267998)
          *	:	(cPow [(cLog10 [x]) -1])
-         */		 {ReplaceParams , 2, 1,/*501        */501       , {2,/*500,61     */62964     , cMul        ,AnyParams       ,0, 0}},
-        /* 183:	@F (cMul (cLog [x]) 1.442695040888963387004650940070860087872)
+         */		 {ReplaceParams , 2, 1,/*511        */511       , {2,/*510,61     */62974     , cMul        ,AnyParams       ,0, 0}},
+        /* 185:	@F (cMul (cLog [x]) 1.442695040888963387004650940070860087872)
          *	:	(cLog2 [x])
-         */		 {ReplaceParams , 2, 1,/*609        */609       , {2,/*601,59     */61017     , cMul        ,AnyParams       ,0, 0}},
-        /* 184:	@F (cMul (cPow [(cLog [x]) -1]) 0.6931471805599452862267639829951804131269)
+         */		 {ReplaceParams , 2, 1,/*619        */619       , {2,/*611,59     */61027     , cMul        ,AnyParams       ,0, 0}},
+        /* 186:	@F (cMul (cPow [(cLog [x]) -1]) 0.6931471805599452862267639829951804131269)
          *	:	(cPow [(cLog2 [x]) -1])
-         */		 {ReplaceParams , 2, 1,/*502        */502       , {2,/*500,54     */55796     , cMul        ,AnyParams       ,0, 0}},
-        /* 185:	@F (cMul (cExp [x]) (cExp [y]))
+         */		 {ReplaceParams , 2, 1,/*512        */512       , {2,/*510,54     */55806     , cMul        ,AnyParams       ,0, 0}},
+        /* 187:	@F (cMul (cExp [x]) (cExp [y]))
          *	:	(cExp [(cAdd {x y})])
-         */		 {ReplaceParams , 2, 1,/*562        */562       , {2,/*560,561    */575024    , cMul        ,AnyParams       ,0, 0}},
-        /* 186:	@F (cMul (cExp2 [x]) (cExp2 [y]))
+         */		 {ReplaceParams , 2, 1,/*572        */572       , {2,/*570,571    */585274    , cMul        ,AnyParams       ,0, 0}},
+        /* 188:	@F (cMul (cExp2 [x]) (cExp2 [y]))
          *	:	(cExp2 [(cAdd {x y})])
-         */		 {ReplaceParams , 2, 1,/*566        */566       , {2,/*564,565    */579124    , cMul        ,AnyParams       ,0, 0}},
-        /* 187:	@F (cMul x@D4 (cPow [(cAdd (cMul x <1>) <2>) -1])@D4)
+         */		 {ReplaceParams , 2, 1,/*576        */576       , {2,/*574,575    */589374    , cMul        ,AnyParams       ,0, 0}},
+        /* 189:	@F (cMul x@D4 (cPow [(cAdd (cMul x <1>) <2>) -1])@D4)
          *	:	(cPow [(cAdd {(cMul {(cAdd  <2>) (cPow [x -1])}) (cMul  <1>)}) -1])
-         */		 {ReplaceParams , 2, 1,/*453        */453       , {2,/*1,485      */496641    , cMul        ,AnyParams       ,0, 0}},
-        /* 188:	@F (cMul x@D4 (cPow [(cAdd x <1>) -1])@D4)
+         */		 {ReplaceParams , 2, 1,/*457        */457       , {2,/*1,475      */486401    , cMul        ,AnyParams       ,0, 0}},
+        /* 190:	@F (cMul x@D4 (cPow [(cAdd x <1>) -1])@D4)
          *	:	(cPow [(cAdd {(cMul {(cAdd  <1>) (cPow [x -1])}) 1}) -1])
-         */		 {ReplaceParams , 2, 1,/*454        */454       , {2,/*1,486      */497665    , cMul        ,AnyParams       ,0, 0}},
-        /* 189:	@F (cMul (cPow [x -1])@D4 (cAdd (cMul {x (cPow [y -1])}) <1>)@D4)
+         */		 {ReplaceParams , 2, 1,/*458        */458       , {2,/*1,476      */487425    , cMul        ,AnyParams       ,0, 0}},
+        /* 191:	@F (cMul (cPow [x -1])@D4 (cAdd (cMul {x (cPow [y -1])}) <1>)@D4)
          *	:	(cAdd {(cPow [y -1]) (cMul {(cAdd  <1>) (cPow [x -1])})})
-         */		 {ReplaceParams , 2, 1,/*143        */143       , {2,/*503,175    */179703    , cMul        ,AnyParams       ,0, 0}},
-        /* 190:	@F (cMul -1 (cSin [(cMul %@N <1>)]))
+         */		 {ReplaceParams , 2, 1,/*146        */146       , {2,/*513,169    */173569    , cMul        ,AnyParams       ,0, 0}},
+        /* 192:	@F (cMul -1 (cSin [(cMul %@N <1>)]))
          *	:	(cSin [(cMul -%@C <1>)])
-         */		 {ReplaceParams , 2, 1,/*638        */638       , {2,/*47,634     */649263    , cMul        ,AnyParams       ,0, 0}},
-        /* 191:	@F (cMul (cSin [x@H])@D4 (cCos [x@H])@D4)
+         */		 {ReplaceParams , 2, 1,/*646        */646       , {2,/*47,647     */662575    , cMul        ,AnyParams       ,0, 0}},
+        /* 193:	@F (cMul (cSin [x@H])@D4 (cCos [x@H])@D4)
          *	:	(cMul {(cSin [(cMul {x 2})]) 0.5})
-         */		 {ReplaceParams , 2, 1,/*327        */327       , {2,/*635,545    */558715    , cMul        ,AnyParams       ,0, 0}},
-        /* 192:	@F (cMul (cPow [(cTan [x]) -1])@D4 (cSin [x])@D4)
+         */		 {ReplaceParams , 2, 1,/*332        */332       , {2,/*648,555    */568968    , cMul        ,AnyParams       ,0, 0}},
+        /* 194:	@F (cMul (cPow [(cTan [x]) -1])@D4 (cSin [x])@D4)
          *	:	(cCos [x])
-         */		 {ReplaceParams , 2, 1,/*544        */544       , {2,/*506,623    */638458    , cMul        ,AnyParams       ,0, 0}},
-        /* 193:	@F (cMul (cPow [(cSin [x]) -1])@D4 (cCos [x])@D4)
+         */		 {ReplaceParams , 2, 1,/*554        */554       , {2,/*516,636    */651780    , cMul        ,AnyParams       ,0, 0}},
+        /* 195:	@F (cMul (cPow [(cSin [x]) -1])@D4 (cCos [x])@D4)
          *	:	(cPow [(cTan [x]) -1])
-         */		 {ReplaceParams , 2, 1,/*507        */507       , {2,/*504,550    */563704    , cMul        ,AnyParams       ,0, 0}},
-        /* 194:	@F (cMul (cTan [x])@D4 (cCos [x])@D4)
+         */		 {ReplaceParams , 2, 1,/*517        */517       , {2,/*514,560    */573954    , cMul        ,AnyParams       ,0, 0}},
+        /* 196:	@F (cMul (cTan [x])@D4 (cCos [x])@D4)
          *	:	(cSin [x])
-         */		 {ReplaceParams , 2, 1,/*622        */622       , {2,/*651,550    */563851    , cMul        ,AnyParams       ,0, 0}},
-        /* 195:	@F (cMul (cTan [(cAdd {1.570796326794896557998981734272092580795 (cMul -1 <1>)})]) (cTan [(cMul  <1>)]))
+         */		 {ReplaceParams , 2, 1,/*632        */632       , {2,/*661,560    */574101    , cMul        ,AnyParams       ,0, 0}},
+        /* 197:	@F (cMul (cTan [(cAdd {1.570796326794896557998981734272092580795 (cMul -1 <1>)})]) (cTan [(cMul  <1>)]))
          *	:	1
-         */		 {ReplaceParams , 2, 1,/*58         */58        , {2,/*653,655    */671373    , cMul        ,AnyParams       ,0, 0}},
-        /* 196:	@F (cMul -1 (cSinh [(cMul %@N <1>)]))
+         */		 {ReplaceParams , 2, 1,/*58         */58        , {2,/*663,665    */681623    , cMul        ,AnyParams       ,0, 0}},
+        /* 198:	@F (cMul -1 (cSinh [(cMul %@N <1>)]))
          *	:	(cSinh [(cMul -%@C <1>)])
-         */		 {ReplaceParams , 2, 1,/*644        */644       , {2,/*47,643     */658479    , cMul        ,AnyParams       ,0, 0}},
-        /* 197:	@F (cMul (cPow [(cSinh [x]) -1])@D4 (cCosh [x])@D4)
+         */		 {ReplaceParams , 2, 1,/*654        */654       , {2,/*47,653     */668719    , cMul        ,AnyParams       ,0, 0}},
+        /* 199:	@F (cMul (cPow [(cSinh [x]) -1])@D4 (cCosh [x])@D4)
          *	:	(cPow [(cTanh [x]) -1])
-         */		 {ReplaceParams , 2, 1,/*508        */508       , {2,/*505,558    */571897    , cMul        ,AnyParams       ,0, 0}},
-        /* 198:	@F (cMul (cTanh [x])@D4 (cCosh [x])@D4)
+         */		 {ReplaceParams , 2, 1,/*518        */518       , {2,/*515,568    */582147    , cMul        ,AnyParams       ,0, 0}},
+        /* 200:	@F (cMul (cTanh [x])@D4 (cCosh [x])@D4)
          *	:	(cSinh [x])
-         */		 {ReplaceParams , 2, 1,/*647        */647       , {2,/*660,558    */572052    , cMul        ,AnyParams       ,0, 0}},
-        /* 199:	@F (cMul (cPow [(cTanh [x]) -1])@D4 (cSinh [x])@D4)
+         */		 {ReplaceParams , 2, 1,/*657        */657       , {2,/*670,568    */582302    , cMul        ,AnyParams       ,0, 0}},
+        /* 201:	@F (cMul (cPow [(cTanh [x]) -1])@D4 (cSinh [x])@D4)
          *	:	(cCosh [x])
-         */		 {ReplaceParams , 2, 1,/*559        */559       , {2,/*509,646    */662013    , cMul        ,AnyParams       ,0, 0}},
-        /* 200:	@F (cMul (cSin [x])@D4 (cPow [(cCos [x]) -1])@D4)
+         */		 {ReplaceParams , 2, 1,/*569        */569       , {2,/*519,656    */672263    , cMul        ,AnyParams       ,0, 0}},
+        /* 202:	@F (cMul (cSin [x])@D4 (cPow [(cCos [x]) -1])@D4)
          *	:	(cTan [x])
-         */		 {ReplaceParams , 2, 1,/*650        */650       , {2,/*623,494    */506479    , cMul        ,AnyParams       ,0, 0}},
-        /* 201:	@F (cMul (cTan [x])@D4 (cPow [(cSin [x]) -1])@D4)
+         */		 {ReplaceParams , 2, 1,/*660        */660       , {2,/*636,507    */519804    , cMul        ,AnyParams       ,0, 0}},
+        /* 203:	@F (cMul (cTan [x])@D4 (cPow [(cSin [x]) -1])@D4)
          *	:	(cPow [(cCos [x]) -1])
-         */		 {ReplaceParams , 2, 1,/*495        */495       , {2,/*651,504    */516747    , cMul        ,AnyParams       ,0, 0}},
-        /* 202:	@F (cMul (cTan [(cAdd {1.570796326794896557998981734272092580795 (cMul {-1 x})})])@D4 (cTan [x])@D4)
+         */		 {ReplaceParams , 2, 1,/*508        */508       , {2,/*661,514    */526997    , cMul        ,AnyParams       ,0, 0}},
+        /* 204:	@F (cMul (cTan [(cAdd {1.570796326794896557998981734272092580795 (cMul {-1 x})})])@D4 (cTan [x])@D4)
          *	:	1
-         */		 {ReplaceParams , 2, 1,/*58         */58        , {2,/*652,651    */667276    , cMul        ,AnyParams       ,0, 0}},
-        /* 203:	@F (cMul (cSin [(cMul % <1>)])@D1 (cPow [(cCos [(cMul -%@C <1>)]) -1])@D1)
+         */		 {ReplaceParams , 2, 1,/*58         */58        , {2,/*662,661    */677526    , cMul        ,AnyParams       ,0, 0}},
+        /* 205:	@F (cMul (cSin [(cMul % <1>)])@D1 (cPow [(cCos [(cMul -%@C <1>)]) -1])@D1)
          *	:	(cTan [(cMul % <1>)])
-         */		 {ReplaceParams , 2, 1,/*656        */656       , {2,/*639,496    */508543    , cMul        ,AnyParams       ,0, 0}},
-        /* 204:	@F (cMul -1 (cTan [(cMul %@N <1>)]))
+         */		 {ReplaceParams , 2, 1,/*666        */666       , {2,/*649,509    */521865    , cMul        ,AnyParams       ,0, 0}},
+        /* 206:	@F (cMul -1 (cTan [(cMul %@N <1>)]))
          *	:	(cTan [(cMul -%@C <1>)])
-         */		 {ReplaceParams , 2, 1,/*658        */658       , {2,/*47,657     */672815    , cMul        ,AnyParams       ,0, 0}},
-        /* 205:	@F (cMul (cSinh [x])@D4 (cPow [(cCosh [x]) -1])@D4)
+         */		 {ReplaceParams , 2, 1,/*668        */668       , {2,/*47,667     */683055    , cMul        ,AnyParams       ,0, 0}},
+        /* 207:	@F (cMul (cSinh [x])@D4 (cPow [(cCosh [x]) -1])@D4)
          *	:	(cTanh [x])
-         */		 {ReplaceParams , 2, 1,/*659        */659       , {2,/*646,497    */509574    , cMul        ,AnyParams       ,0, 0}},
-        /* 206:	@F (cMul (cTanh [x])@D4 (cPow [(cSinh [x]) -1])@D4)
+         */		 {ReplaceParams , 2, 1,/*669        */669       , {2,/*656,484    */496272    , cMul        ,AnyParams       ,0, 0}},
+        /* 208:	@F (cMul (cTanh [x])@D4 (cPow [(cSinh [x]) -1])@D4)
          *	:	(cPow [(cCosh [x]) -1])
-         */		 {ReplaceParams , 2, 1,/*498        */498       , {2,/*660,505    */517780    , cMul        ,AnyParams       ,0, 0}},
-        /* 207:	@F (cMul (cSinh [(cMul {% x})])@D5 (cPow [(cCosh [(cMul {-%@C x})]) -1])@D5)
+         */		 {ReplaceParams , 2, 1,/*485        */485       , {2,/*670,515    */528030    , cMul        ,AnyParams       ,0, 0}},
+        /* 209:	@F (cMul (cSinh [(cMul {% x})])@D5 (cPow [(cCosh [(cMul {-%@C x})]) -1])@D5)
          *	:	(cTanh [(cMul {% x})])
-         */		 {ReplaceParams , 2, 1,/*662        */662       , {2,/*641,499    */511617    , cMul        ,AnyParams       ,0, 0}},
-        /* 208:	@F (cMul (cSin [(cMul {% x})])@D5 (cPow [(cCos [(cMul {-%@C x})]) -1])@D5)
+         */		 {ReplaceParams , 2, 1,/*672        */672       , {2,/*651,486    */498315    , cMul        ,AnyParams       ,0, 0}},
+        /* 210:	@F (cMul (cSin [(cMul {% x})])@D5 (cPow [(cCos [(cMul {-%@C x})]) -1])@D5)
          *	:	(cTan [(cMul {% x})])
-         */		 {ReplaceParams , 2, 1,/*654        */654       , {2,/*633,467    */478841    , cMul        ,AnyParams       ,0, 0}},
-        /* 209:	@F (cMul -1 (cTanh [(cMul %@N <1>)]))
+         */		 {ReplaceParams , 2, 1,/*664        */664       , {2,/*644,481    */493188    , cMul        ,AnyParams       ,0, 0}},
+        /* 211:	@F (cMul -1 (cTanh [(cMul %@N <1>)]))
          *	:	(cTanh [(cMul -%@C <1>)])
-         */		 {ReplaceParams , 2, 1,/*665        */665       , {2,/*47,664     */679983    , cMul        ,AnyParams       ,0, 0}},
-        /* 210:	@F (cMul (cAdd {-1 (cPow [% x])})@D5 (cPow [(cAdd {1 (cPow [% x])}) -1])@D5)
+         */		 {ReplaceParams , 2, 1,/*675        */675       , {2,/*47,674     */690223    , cMul        ,AnyParams       ,0, 0}},
+        /* 212:	@F (cMul (cAdd {-1 (cPow [% x])})@D5 (cPow [(cAdd {1 (cPow [% x])}) -1])@D5)
          *	:	(cTanh [(cMul {x LOG( % )@C 0.5})])
-         */		 {ReplaceParams , 2, 1,/*661        */661       , {2,/*136,464    */475272    , cMul        ,AnyParams       ,0, 0}},
-        /* 211:	@F (cMul (cAdd {1 (cPow [% x])})@D5 (cPow [(cAdd {-1 (cPow [% x])}) -1])@D5)
+         */		 {ReplaceParams , 2, 1,/*671        */671       , {2,/*123,464    */475259    , cMul        ,AnyParams       ,0, 0}},
+        /* 213:	@F (cMul (cAdd {1 (cPow [% x])})@D5 (cPow [(cAdd {-1 (cPow [% x])}) -1])@D5)
          *	:	(cPow [(cTanh [(cMul {x LOG( % )@C 0.5})]) -1])
-         */		 {ReplaceParams , 2, 1,/*510        */510       , {2,/*152,455    */466072    , cMul        ,AnyParams       ,0, 0}},
-        /* 212:	@F (cMul (cAdd (cMul x <1>) <2>)@D4 (cPow [(cMul x <3>) -1])@D4)
+         */		 {ReplaceParams , 2, 1,/*520        */520       , {2,/*151,459    */470167    , cMul        ,AnyParams       ,0, 0}},
+        /* 214:	@F (cMul (cAdd (cMul x <1>) <2>)@D4 (cPow [(cMul x <3>) -1])@D4)
          *	:	(cAdd {(cMul {(cAdd  <2>) (cPow [x -1])}) (cMul  <1>)}) (cPow [(cMul  <3>) -1])
-         */		 {ReplaceParams , 2, 2,/*128,465    */476288    , {2,/*168,466    */477352    , cMul        ,AnyParams       ,0, 0}},
-        /* 213:	@F (cMul (cAdd x <1>)@D4 (cPow [(cMul x <2>) -1])@D4)
+         */		 {ReplaceParams , 2, 2,/*133,478    */489605    , {2,/*173,480    */491693    , cMul        ,AnyParams       ,0, 0}},
+        /* 215:	@F (cMul (cAdd x <1>)@D4 (cPow [(cMul x <2>) -1])@D4)
          *	:	(cAdd {(cMul {(cAdd  <1>) (cPow [x -1])}) 1}) (cPow [(cMul  <2>) -1])
-         */		 {ReplaceParams , 2, 2,/*129,487    */498817    , {2,/*172,488    */499884    , cMul        ,AnyParams       ,0, 0}},
-        /* 214:	@F (cMul (cSinh [x])@D4 (cPow [(cCosh [x]) %])@D4)
+         */		 {ReplaceParams , 2, 2,/*134,477    */488582    , {2,/*178,479    */490674    , cMul        ,AnyParams       ,0, 0}},
+        /* 216:	@F (cMul (cSinh [x])@D4 (cPow [(cCosh [x]) %])@D4)
          *	:	(cTanh [x]) (cPow [(cCosh [x]) ADD( % 1 )@C])
-         */		 {ReplaceParams , 2, 2,/*659,471    */482963    , {2,/*646,470    */481926    , cMul        ,AnyParams       ,0, 0}},
-        /* 215:	@F (cMul (cSin [x])@D4 (cCos [x])@D4 %)
+         */		 {ReplaceParams , 2, 2,/*669,488    */500381    , {2,/*656,487    */499344    , cMul        ,AnyParams       ,0, 0}},
+        /* 217:	@F (cMul (cSin [x])@D4 (cCos [x])@D4 %)
          *	:	(cMul {(cSin [(cMul {x 2})]) MUL( % 0.5 )@C})
-         */		 {ReplaceParams , 2, 1,/*301        */301       , {3,/*623,550,20 */21535343  , cMul        ,AnyParams       ,0, 0}},
-        /* 216:	@R (cMul (cAdd (cIf [(cLess [x 0]) %@D1 -%@C@D1]) <1>)@D4 x@D4)
+         */		 {ReplaceParams , 2, 1,/*334        */334       , {3,/*636,560,20 */21545596  , cMul        ,AnyParams       ,0, 0}},
+        /* 218:	@R (cMul (cAdd (cIf [(cLess [x 0]) %@D1 -%@C@D1]) <1>)@D4 x@D4)
          *	:	(cAdd {(cMul {(cAbs [x]) -%@C}) (cMul {x (cAdd  <1>)})})
-         */		 {ReplaceParams , 16, 1,/*155        */155       , {2,/*178,1      */1202      , cMul        ,AnyParams       ,0, 0}},
-        /* 217:	@R (cMul (cAdd (cIf [(cGreater [x 0]) %@D1 -%@C@D1]) <1>)@D4 x@D4)
+         */		 {ReplaceParams , 16, 1,/*154        */154       , {2,/*180,1      */1204      , cMul        ,AnyParams       ,0, 0}},
+        /* 219:	@R (cMul (cAdd (cIf [(cGreater [x 0]) %@D1 -%@C@D1]) <1>)@D4 x@D4)
          *	:	(cAdd {(cMul {(cAbs [x]) %}) (cMul {x (cAdd  <1>)})})
-         */		 {ReplaceParams , 16, 1,/*156        */156       , {2,/*179,1      */1203      , cMul        ,AnyParams       ,0, 0}},
-        /* 218:	@R (cMul (cAbs [x]) (cAbs [y]))
+         */		 {ReplaceParams , 16, 1,/*155        */155       , {2,/*181,1      */1205      , cMul        ,AnyParams       ,0, 0}},
+        /* 220:	@R (cMul (cAbs [x]) (cAbs [y]))
          *	:	(cAbs [(cMul {x y})])
-         */		 {ReplaceParams , 16, 1,/*525        */525       , {2,/*523,524    */537099    , cMul        ,AnyParams       ,0, 0}},
-        /* 219:	@R (cMul (cIf [(cLess [x 0]) %@D1 -%@C@D1])@D4 x@D4)
+         */		 {ReplaceParams , 16, 1,/*535        */535       , {2,/*533,534    */547349    , cMul        ,AnyParams       ,0, 0}},
+        /* 221:	@R (cMul (cIf [(cLess [x 0]) %@D1 -%@C@D1])@D4 x@D4)
          *	:	(cAbs [x]) -%@C
-         */		 {ReplaceParams , 16, 2,/*523,68     */70155     , {2,/*588,1      */1612      , cMul        ,AnyParams       ,0, 0}},
-        /* 220:	@R (cMul (cIf [(cGreater [x 0]) %@D1 -%@C@D1])@D4 x@D4)
+         */		 {ReplaceParams , 16, 2,/*533,68     */70165     , {2,/*598,1      */1622      , cMul        ,AnyParams       ,0, 0}},
+        /* 222:	@R (cMul (cIf [(cGreater [x 0]) %@D1 -%@C@D1])@D4 x@D4)
          *	:	(cAbs [x]) %
-         */		 {ReplaceParams , 16, 2,/*523,20     */21003     , {2,/*590,1      */1614      , cMul        ,AnyParams       ,0, 0}},
-        /* 221:	@R @L (cMul (cAbs [x]))
+         */		 {ReplaceParams , 16, 2,/*533,20     */21013     , {2,/*600,1      */1624      , cMul        ,AnyParams       ,0, 0}},
+        /* 223:	@R @L (cMul (cAbs [x]))
          *	:	x
-         */		 {ReplaceParams , 17, 1,/*0          */0         , {1,/*523        */523       , cMul        ,AnyParams       ,0, 0}},
-        /* 222:	@R @L (cMul %@N)
+         */		 {ReplaceParams , 17, 1,/*0          */0         , {1,/*533        */533       , cMul        ,AnyParams       ,0, 0}},
+        /* 224:	@R @L (cMul %@N)
          *	:	-%@C
          */		 {ReplaceParams , 17, 1,/*68         */68        , {1,/*19         */19        , cMul        ,AnyParams       ,0, 0}},
-        /* 223:	@I (cEqual [0 x])
+        /* 225:	@I (cEqual [0 x])
          *	->	(cNot [x])
-         */		 {ProduceNewTree, 4, 1,/*689        */689       , {2,/*50,0       */50        , cEqual      ,PositionalParams,0, 0}},
-        /* 224:	@I (cEqual [1 x@L])
+         */		 {ProduceNewTree, 4, 1,/*699        */699       , {2,/*50,0       */50        , cEqual      ,PositionalParams,0, 0}},
+        /* 226:	@I (cEqual [1 x@L])
          *	->	x
          */		 {ProduceNewTree, 4, 1,/*0          */0         , {2,/*58,6       */6202      , cEqual      ,PositionalParams,0, 0}},
-        /* 225:	@R (cEqual [0 (cAbs [x])])
+        /* 227:	@R (cEqual [0 (cAbs [x])])
          *	:	x 0
-         */		 {ReplaceParams , 16, 2,/*0,50       */51200     , {2,/*50,523     */535602    , cEqual      ,PositionalParams,0, 0}},
-        /* 226:	@R (cEqual [(cAdd % <1>) &])
+         */		 {ReplaceParams , 16, 2,/*0,50       */51200     , {2,/*50,533     */545842    , cEqual      ,PositionalParams,0, 0}},
+        /* 228:	@R (cEqual [(cAdd % <1>) &])
          *	:	(cAdd  <1>) SUB( & % )@C
-         */		 {ReplaceParams , 16, 2,/*157,667    */683165    , {2,/*181,31     */31925     , cEqual      ,PositionalParams,0, 0}},
-        /* 227:	@R (cEqual [(cAdd % <1>) (cAdd & <2>)])
+         */		 {ReplaceParams , 16, 2,/*159,677    */693407    , {2,/*183,31     */31927     , cEqual      ,PositionalParams,0, 0}},
+        /* 229:	@R (cEqual [(cAdd % <1>) (cAdd & <2>)])
          *	:	(cAdd  <1>) (cAdd & -%@C <2>)
-         */		 {ReplaceParams , 16, 2,/*157,183    */187549    , {2,/*181,182    */186549    , cEqual      ,PositionalParams,0, 0}},
-        /* 228:	@R (cEqual [(cAdd x <1>)@D4 (cAdd x <2>)@D4])
+         */		 {ReplaceParams , 16, 2,/*159,185    */189599    , {2,/*183,184    */188599    , cEqual      ,PositionalParams,0, 0}},
+        /* 230:	@R (cEqual [(cAdd x <1>)@D4 (cAdd x <2>)@D4])
          *	:	(cAdd  <1>) (cAdd  <2>)
-         */		 {ReplaceParams , 16, 2,/*157,158    */161949    , {2,/*172,180    */184492    , cEqual      ,PositionalParams,0, 0}},
-        /* 229:	@R @F (cEqual [(cMul % <1>) &])
+         */		 {ReplaceParams , 16, 2,/*159,160    */163999    , {2,/*178,182    */186546    , cEqual      ,PositionalParams,0, 0}},
+        /* 231:	@R @F (cEqual [(cMul % <1>) &])
          *	:	(cMul  <1>) DIV( & % )@C
-         */		 {ReplaceParams , 18, 2,/*330,668    */684362    , {2,/*371,31     */32115     , cEqual      ,PositionalParams,0, 0}},
-        /* 230:	@R @F (cEqual [(cPow [x %@E@P]) &])
+         */		 {ReplaceParams , 18, 2,/*336,678    */694608    , {2,/*379,31     */32123     , cEqual      ,PositionalParams,0, 0}},
+        /* 232:	@R @F (cEqual [(cPow [x %@E@P]) &])
          *	:	(cAbs [x]) POW( & /%@C )@C
-         */		 {ReplaceParams , 18, 2,/*523,522    */535051    , {2,/*511,31     */32255     , cEqual      ,PositionalParams,0, 0}},
-        /* 231:	@R @F (cEqual [(cPow [x %@O@P]) &])
+         */		 {ReplaceParams , 18, 2,/*533,532    */545301    , {2,/*521,31     */32265     , cEqual      ,PositionalParams,0, 0}},
+        /* 233:	@R @F (cEqual [(cPow [x %@O@P]) &])
          *	:	x POW( & /%@C )@C
-         */		 {ReplaceParams , 18, 2,/*0,522      */534528    , {2,/*512,31     */32256     , cEqual      ,PositionalParams,0, 0}},
-        /* 232:	@R @F (cEqual [(cMul % <1>) (cMul & <2>)])
+         */		 {ReplaceParams , 18, 2,/*0,532      */544768    , {2,/*522,31     */32266     , cEqual      ,PositionalParams,0, 0}},
+        /* 234:	@R @F (cEqual [(cMul % <1>) (cMul & <2>)])
          *	:	(cMul  <1>) (cMul DIV( & % )@C <2>)
-         */		 {ReplaceParams , 18, 2,/*330,374    */383306    , {2,/*371,373    */382323    , cEqual      ,PositionalParams,0, 0}},
-        /* 233:	@R @F (cEqual [(cPow [% x])@D1 (cPow [% y])@D1])
+         */		 {ReplaceParams , 18, 2,/*336,382    */391504    , {2,/*379,381    */390523    , cEqual      ,PositionalParams,0, 0}},
+        /* 235:	@R @F (cEqual [(cPow [% x])@D1 (cPow [% y])@D1])
          *	:	x y
-         */		 {ReplaceParams , 18, 2,/*0,10       */10240     , {2,/*513,515    */527873    , cEqual      ,PositionalParams,0, 0}},
-        /* 234:	@R @F (cEqual [&@P (cPow [%@P x])])
+         */		 {ReplaceParams , 18, 2,/*0,10       */10240     , {2,/*523,525    */538123    , cEqual      ,PositionalParams,0, 0}},
+        /* 236:	@R @F (cEqual [&@P (cPow [%@P x])])
          *	:	DIV( LOG( & )@C LOG( % )@C )@C x
-         */		 {ReplaceParams , 18, 2,/*669,0      */669       , {2,/*35,514     */526371    , cEqual      ,PositionalParams,0, 0}},
-        /* 235:	@I (cNEqual [0 x])
+         */		 {ReplaceParams , 18, 2,/*679,0      */679       , {2,/*35,524     */536611    , cEqual      ,PositionalParams,0, 0}},
+        /* 237:	@I (cNEqual [0 x])
          *	->	(cNotNot [x])
-         */		 {ProduceNewTree, 4, 1,/*713        */713       , {2,/*50,0       */50        , cNEqual     ,PositionalParams,0, 0}},
-        /* 236:	@I (cNEqual [1 x@L])
+         */		 {ProduceNewTree, 4, 1,/*723        */723       , {2,/*50,0       */50        , cNEqual     ,PositionalParams,0, 0}},
+        /* 238:	@I (cNEqual [1 x@L])
          *	->	(cNot [x])
-         */		 {ProduceNewTree, 4, 1,/*689        */689       , {2,/*58,6       */6202      , cNEqual     ,PositionalParams,0, 0}},
-        /* 237:	@R (cNEqual [0 (cAbs [x])])
+         */		 {ProduceNewTree, 4, 1,/*699        */699       , {2,/*58,6       */6202      , cNEqual     ,PositionalParams,0, 0}},
+        /* 239:	@R (cNEqual [0 (cAbs [x])])
          *	:	x 0
-         */		 {ReplaceParams , 16, 2,/*0,50       */51200     , {2,/*50,523     */535602    , cNEqual     ,PositionalParams,0, 0}},
-        /* 238:	@R (cNEqual [(cAdd % <1>) &])
+         */		 {ReplaceParams , 16, 2,/*0,50       */51200     , {2,/*50,533     */545842    , cNEqual     ,PositionalParams,0, 0}},
+        /* 240:	@R (cNEqual [(cAdd % <1>) &])
          *	:	(cAdd  <1>) SUB( & % )@C
-         */		 {ReplaceParams , 16, 2,/*157,667    */683165    , {2,/*181,31     */31925     , cNEqual     ,PositionalParams,0, 0}},
-        /* 239:	@R (cNEqual [(cAdd % <1>) (cAdd & <2>)])
+         */		 {ReplaceParams , 16, 2,/*159,677    */693407    , {2,/*183,31     */31927     , cNEqual     ,PositionalParams,0, 0}},
+        /* 241:	@R (cNEqual [(cAdd % <1>) (cAdd & <2>)])
          *	:	(cAdd  <1>) (cAdd & -%@C <2>)
-         */		 {ReplaceParams , 16, 2,/*157,183    */187549    , {2,/*181,182    */186549    , cNEqual     ,PositionalParams,0, 0}},
-        /* 240:	@R (cNEqual [(cAdd x <1>)@D4 (cAdd x <2>)@D4])
+         */		 {ReplaceParams , 16, 2,/*159,185    */189599    , {2,/*183,184    */188599    , cNEqual     ,PositionalParams,0, 0}},
+        /* 242:	@R (cNEqual [(cAdd x <1>)@D4 (cAdd x <2>)@D4])
          *	:	(cAdd  <1>) (cAdd  <2>)
-         */		 {ReplaceParams , 16, 2,/*157,158    */161949    , {2,/*172,180    */184492    , cNEqual     ,PositionalParams,0, 0}},
-        /* 241:	@R @F (cNEqual [(cMul % <1>) &])
+         */		 {ReplaceParams , 16, 2,/*159,160    */163999    , {2,/*178,182    */186546    , cNEqual     ,PositionalParams,0, 0}},
+        /* 243:	@R @F (cNEqual [(cMul % <1>) &])
          *	:	(cMul  <1>) DIV( & % )@C
-         */		 {ReplaceParams , 18, 2,/*330,668    */684362    , {2,/*371,31     */32115     , cNEqual     ,PositionalParams,0, 0}},
-        /* 242:	@R @F (cNEqual [(cPow [x %@E@P]) &])
+         */		 {ReplaceParams , 18, 2,/*336,678    */694608    , {2,/*379,31     */32123     , cNEqual     ,PositionalParams,0, 0}},
+        /* 244:	@R @F (cNEqual [(cPow [x %@E@P]) &])
          *	:	(cAbs [x]) POW( & /%@C )@C
-         */		 {ReplaceParams , 18, 2,/*523,522    */535051    , {2,/*511,31     */32255     , cNEqual     ,PositionalParams,0, 0}},
-        /* 243:	@R @F (cNEqual [(cPow [x %@O@P]) &])
+         */		 {ReplaceParams , 18, 2,/*533,532    */545301    , {2,/*521,31     */32265     , cNEqual     ,PositionalParams,0, 0}},
+        /* 245:	@R @F (cNEqual [(cPow [x %@O@P]) &])
          *	:	x POW( & /%@C )@C
-         */		 {ReplaceParams , 18, 2,/*0,522      */534528    , {2,/*512,31     */32256     , cNEqual     ,PositionalParams,0, 0}},
-        /* 244:	@R @F (cNEqual [(cMul % <1>) (cMul & <2>)])
+         */		 {ReplaceParams , 18, 2,/*0,532      */544768    , {2,/*522,31     */32266     , cNEqual     ,PositionalParams,0, 0}},
+        /* 246:	@R @F (cNEqual [(cMul % <1>) (cMul & <2>)])
          *	:	(cMul  <1>) (cMul DIV( & % )@C <2>)
-         */		 {ReplaceParams , 18, 2,/*330,374    */383306    , {2,/*371,373    */382323    , cNEqual     ,PositionalParams,0, 0}},
-        /* 245:	@R @F (cNEqual [(cPow [% x])@D1 (cPow [% y])@D1])
+         */		 {ReplaceParams , 18, 2,/*336,382    */391504    , {2,/*379,381    */390523    , cNEqual     ,PositionalParams,0, 0}},
+        /* 247:	@R @F (cNEqual [(cPow [% x])@D1 (cPow [% y])@D1])
          *	:	x y
-         */		 {ReplaceParams , 18, 2,/*0,10       */10240     , {2,/*513,515    */527873    , cNEqual     ,PositionalParams,0, 0}},
-        /* 246:	@R @F (cNEqual [&@P (cPow [%@P x])])
+         */		 {ReplaceParams , 18, 2,/*0,10       */10240     , {2,/*523,525    */538123    , cNEqual     ,PositionalParams,0, 0}},
+        /* 248:	@R @F (cNEqual [&@P (cPow [%@P x])])
          *	:	DIV( LOG( & )@C LOG( % )@C )@C x
-         */		 {ReplaceParams , 18, 2,/*669,0      */669       , {2,/*35,514     */526371    , cNEqual     ,PositionalParams,0, 0}},
-        /* 247:	@R (cLess [(cAdd % <1>) &])
+         */		 {ReplaceParams , 18, 2,/*679,0      */679       , {2,/*35,524     */536611    , cNEqual     ,PositionalParams,0, 0}},
+        /* 249:	@R (cLess [(cAdd % <1>) &])
          *	:	(cAdd  <1>) SUB( & % )@C
-         */		 {ReplaceParams , 16, 2,/*157,667    */683165    , {2,/*181,31     */31925     , cLess       ,PositionalParams,0, 0}},
-        /* 248:	@R (cLess [(cAdd % <1>) (cAdd & <2>)])
+         */		 {ReplaceParams , 16, 2,/*159,677    */693407    , {2,/*183,31     */31927     , cLess       ,PositionalParams,0, 0}},
+        /* 250:	@R (cLess [(cAdd % <1>) (cAdd & <2>)])
          *	:	(cAdd  <1>) (cAdd & -%@C <2>)
-         */		 {ReplaceParams , 16, 2,/*157,183    */187549    , {2,/*181,182    */186549    , cLess       ,PositionalParams,0, 0}},
-        /* 249:	@R (cLess [(cAdd x <1>)@D4 (cAdd x <2>)@D4])
+         */		 {ReplaceParams , 16, 2,/*159,185    */189599    , {2,/*183,184    */188599    , cLess       ,PositionalParams,0, 0}},
+        /* 251:	@R (cLess [(cAdd x <1>)@D4 (cAdd x <2>)@D4])
          *	:	(cAdd  <1>) (cAdd  <2>)
-         */		 {ReplaceParams , 16, 2,/*157,158    */161949    , {2,/*172,180    */184492    , cLess       ,PositionalParams,0, 0}},
-        /* 250:	@R @F (cLess [x 0.5])
+         */		 {ReplaceParams , 16, 2,/*159,160    */163999    , {2,/*178,182    */186546    , cLess       ,PositionalParams,0, 0}},
+        /* 252:	@R @F (cLess [x 0.5])
          *	->	(cAbsNot [x])
-         */		 {ProduceNewTree, 18, 1,/*722        */722       , {2,/*0,53       */54272     , cLess       ,PositionalParams,0, 0}},
-        /* 251:	@R @F (cLess [(cMul %@P <1>) &])
+         */		 {ProduceNewTree, 18, 1,/*732        */732       , {2,/*0,53       */54272     , cLess       ,PositionalParams,0, 0}},
+        /* 253:	@R @F (cLess [(cMul %@P <1>) &])
          *	:	(cMul  <1>) DIV( & % )@C
-         */		 {ReplaceParams , 18, 2,/*330,668    */684362    , {2,/*345,31     */32089     , cLess       ,PositionalParams,0, 0}},
-        /* 252:	@R @F (cLess [(cMul %@N <1>) &])
+         */		 {ReplaceParams , 18, 2,/*336,678    */694608    , {2,/*352,31     */32096     , cLess       ,PositionalParams,0, 0}},
+        /* 254:	@R @F (cLess [(cMul %@N <1>) &])
          *	:	DIV( & % )@C (cMul  <1>)
-         */		 {ReplaceParams , 18, 2,/*668,330    */338588    , {2,/*343,31     */32087     , cLess       ,PositionalParams,0, 0}},
-        /* 253:	@R @F (cLess [(cPow [x %@E@P]) &])
+         */		 {ReplaceParams , 18, 2,/*678,336    */344742    , {2,/*350,31     */32094     , cLess       ,PositionalParams,0, 0}},
+        /* 255:	@R @F (cLess [(cPow [x %@E@P]) &])
          *	:	(cAbs [x]) POW( & /%@C )@C
-         */		 {ReplaceParams , 18, 2,/*523,522    */535051    , {2,/*511,31     */32255     , cLess       ,PositionalParams,0, 0}},
-        /* 254:	@R @F (cLess [(cPow [x %@O@P]) &])
+         */		 {ReplaceParams , 18, 2,/*533,532    */545301    , {2,/*521,31     */32265     , cLess       ,PositionalParams,0, 0}},
+        /* 256:	@R @F (cLess [(cPow [x %@O@P]) &])
          *	:	x POW( & /%@C )@C
-         */		 {ReplaceParams , 18, 2,/*0,522      */534528    , {2,/*512,31     */32256     , cLess       ,PositionalParams,0, 0}},
-        /* 255:	@R @F (cLess [(cMul %@P <1>) (cMul & <2>)])
+         */		 {ReplaceParams , 18, 2,/*0,532      */544768    , {2,/*522,31     */32266     , cLess       ,PositionalParams,0, 0}},
+        /* 257:	@R @F (cLess [(cMul %@P <1>) (cMul & <2>)])
          *	:	(cMul  <1>) (cMul DIV( & % )@C <2>)
-         */		 {ReplaceParams , 18, 2,/*330,374    */383306    , {2,/*345,373    */382297    , cLess       ,PositionalParams,0, 0}},
-        /* 256:	@R @F (cLess [(cMul %@N <1>) (cMul & <2>)])
+         */		 {ReplaceParams , 18, 2,/*336,382    */391504    , {2,/*352,381    */390496    , cLess       ,PositionalParams,0, 0}},
+        /* 258:	@R @F (cLess [(cMul %@N <1>) (cMul & <2>)])
          *	:	(cMul DIV( & % )@C <2>) (cMul  <1>)
-         */		 {ReplaceParams , 18, 2,/*374,330    */338294    , {2,/*343,373    */382295    , cLess       ,PositionalParams,0, 0}},
-        /* 257:	@R @F (cLess [(cPow [% x])@D1 (cPow [% y])@D1])
+         */		 {ReplaceParams , 18, 2,/*382,336    */344446    , {2,/*350,381    */390494    , cLess       ,PositionalParams,0, 0}},
+        /* 259:	@R @F (cLess [(cPow [% x])@D1 (cPow [% y])@D1])
          *	:	x y
-         */		 {ReplaceParams , 18, 2,/*0,10       */10240     , {2,/*513,515    */527873    , cLess       ,PositionalParams,0, 0}},
-        /* 258:	@R @F (cLess [&@P (cPow [%@P x])])
+         */		 {ReplaceParams , 18, 2,/*0,10       */10240     , {2,/*523,525    */538123    , cLess       ,PositionalParams,0, 0}},
+        /* 260:	@R @F (cLess [&@P (cPow [%@P x])])
          *	:	DIV( LOG( & )@C LOG( % )@C )@C x
-         */		 {ReplaceParams , 18, 2,/*669,0      */669       , {2,/*35,514     */526371    , cLess       ,PositionalParams,0, 0}},
-        /* 259:	@R @I (cLess [0 (cAbs [x])])
+         */		 {ReplaceParams , 18, 2,/*679,0      */679       , {2,/*35,524     */536611    , cLess       ,PositionalParams,0, 0}},
+        /* 261:	@R @I (cLess [0 (cAbs [x])])
          *	->	(cNotNot [x])
-         */		 {ProduceNewTree, 20, 1,/*713        */713       , {2,/*50,523     */535602    , cLess       ,PositionalParams,0, 0}},
-        /* 260:	@R (cLessOrEq [(cAdd % <1>) &])
+         */		 {ProduceNewTree, 20, 1,/*723        */723       , {2,/*50,533     */545842    , cLess       ,PositionalParams,0, 0}},
+        /* 262:	@R (cLessOrEq [(cAdd % <1>) &])
          *	:	(cAdd  <1>) SUB( & % )@C
-         */		 {ReplaceParams , 16, 2,/*157,667    */683165    , {2,/*181,31     */31925     , cLessOrEq   ,PositionalParams,0, 0}},
-        /* 261:	@R (cLessOrEq [(cAdd % <1>) (cAdd & <2>)])
+         */		 {ReplaceParams , 16, 2,/*159,677    */693407    , {2,/*183,31     */31927     , cLessOrEq   ,PositionalParams,0, 0}},
+        /* 263:	@R (cLessOrEq [(cAdd % <1>) (cAdd & <2>)])
          *	:	(cAdd  <1>) (cAdd & -%@C <2>)
-         */		 {ReplaceParams , 16, 2,/*157,183    */187549    , {2,/*181,182    */186549    , cLessOrEq   ,PositionalParams,0, 0}},
-        /* 262:	@R (cLessOrEq [(cAdd x <1>)@D4 (cAdd x <2>)@D4])
+         */		 {ReplaceParams , 16, 2,/*159,185    */189599    , {2,/*183,184    */188599    , cLessOrEq   ,PositionalParams,0, 0}},
+        /* 264:	@R (cLessOrEq [(cAdd x <1>)@D4 (cAdd x <2>)@D4])
          *	:	(cAdd  <1>) (cAdd  <2>)
-         */		 {ReplaceParams , 16, 2,/*157,158    */161949    , {2,/*172,180    */184492    , cLessOrEq   ,PositionalParams,0, 0}},
-        /* 263:	@R @F (cLessOrEq [% (cAbs [x])])
+         */		 {ReplaceParams , 16, 2,/*159,160    */163999    , {2,/*178,182    */186546    , cLessOrEq   ,PositionalParams,0, 0}},
+        /* 265:	@R @F (cLessOrEq [% (cAbs [x])])
          *	->	(cNotNot [(cMul {x 0.5 /%@C})])
-         */		 {ProduceNewTree, 18, 1,/*716        */716       , {2,/*20,523     */535572    , cLessOrEq   ,PositionalParams,0, 0}},
-        /* 264:	@R @F (cLessOrEq [(cMul %@P <1>) &])
+         */		 {ProduceNewTree, 18, 1,/*726        */726       , {2,/*20,533     */545812    , cLessOrEq   ,PositionalParams,0, 0}},
+        /* 266:	@R @F (cLessOrEq [(cMul %@P <1>) &])
          *	:	(cMul  <1>) DIV( & % )@C
-         */		 {ReplaceParams , 18, 2,/*330,668    */684362    , {2,/*345,31     */32089     , cLessOrEq   ,PositionalParams,0, 0}},
-        /* 265:	@R @F (cLessOrEq [(cMul %@N <1>) &])
+         */		 {ReplaceParams , 18, 2,/*336,678    */694608    , {2,/*352,31     */32096     , cLessOrEq   ,PositionalParams,0, 0}},
+        /* 267:	@R @F (cLessOrEq [(cMul %@N <1>) &])
          *	:	DIV( & % )@C (cMul  <1>)
-         */		 {ReplaceParams , 18, 2,/*668,330    */338588    , {2,/*343,31     */32087     , cLessOrEq   ,PositionalParams,0, 0}},
-        /* 266:	@R @F (cLessOrEq [(cPow [x %@E@P]) &])
+         */		 {ReplaceParams , 18, 2,/*678,336    */344742    , {2,/*350,31     */32094     , cLessOrEq   ,PositionalParams,0, 0}},
+        /* 268:	@R @F (cLessOrEq [(cPow [x %@E@P]) &])
          *	:	(cAbs [x]) POW( & /%@C )@C
-         */		 {ReplaceParams , 18, 2,/*523,522    */535051    , {2,/*511,31     */32255     , cLessOrEq   ,PositionalParams,0, 0}},
-        /* 267:	@R @F (cLessOrEq [(cPow [x %@O@P]) &])
+         */		 {ReplaceParams , 18, 2,/*533,532    */545301    , {2,/*521,31     */32265     , cLessOrEq   ,PositionalParams,0, 0}},
+        /* 269:	@R @F (cLessOrEq [(cPow [x %@O@P]) &])
          *	:	x POW( & /%@C )@C
-         */		 {ReplaceParams , 18, 2,/*0,522      */534528    , {2,/*512,31     */32256     , cLessOrEq   ,PositionalParams,0, 0}},
-        /* 268:	@R @F (cLessOrEq [(cMul %@P <1>) (cMul & <2>)])
+         */		 {ReplaceParams , 18, 2,/*0,532      */544768    , {2,/*522,31     */32266     , cLessOrEq   ,PositionalParams,0, 0}},
+        /* 270:	@R @F (cLessOrEq [(cMul %@P <1>) (cMul & <2>)])
          *	:	(cMul  <1>) (cMul DIV( & % )@C <2>)
-         */		 {ReplaceParams , 18, 2,/*330,374    */383306    , {2,/*345,373    */382297    , cLessOrEq   ,PositionalParams,0, 0}},
-        /* 269:	@R @F (cLessOrEq [(cMul %@N <1>) (cMul & <2>)])
+         */		 {ReplaceParams , 18, 2,/*336,382    */391504    , {2,/*352,381    */390496    , cLessOrEq   ,PositionalParams,0, 0}},
+        /* 271:	@R @F (cLessOrEq [(cMul %@N <1>) (cMul & <2>)])
          *	:	(cMul DIV( & % )@C <2>) (cMul  <1>)
-         */		 {ReplaceParams , 18, 2,/*374,330    */338294    , {2,/*343,373    */382295    , cLessOrEq   ,PositionalParams,0, 0}},
-        /* 270:	@R @F (cLessOrEq [(cPow [% x])@D1 (cPow [% y])@D1])
+         */		 {ReplaceParams , 18, 2,/*382,336    */344446    , {2,/*350,381    */390494    , cLessOrEq   ,PositionalParams,0, 0}},
+        /* 272:	@R @F (cLessOrEq [(cPow [% x])@D1 (cPow [% y])@D1])
          *	:	x y
-         */		 {ReplaceParams , 18, 2,/*0,10       */10240     , {2,/*513,515    */527873    , cLessOrEq   ,PositionalParams,0, 0}},
-        /* 271:	@R @F (cLessOrEq [&@P (cPow [%@P x])])
+         */		 {ReplaceParams , 18, 2,/*0,10       */10240     , {2,/*523,525    */538123    , cLessOrEq   ,PositionalParams,0, 0}},
+        /* 273:	@R @F (cLessOrEq [&@P (cPow [%@P x])])
          *	:	DIV( LOG( & )@C LOG( % )@C )@C x
-         */		 {ReplaceParams , 18, 2,/*669,0      */669       , {2,/*35,514     */526371    , cLessOrEq   ,PositionalParams,0, 0}},
-        /* 272:	@R @I (cLessOrEq [1 (cAbs [x])])
+         */		 {ReplaceParams , 18, 2,/*679,0      */679       , {2,/*35,524     */536611    , cLessOrEq   ,PositionalParams,0, 0}},
+        /* 274:	@R @I (cLessOrEq [1 (cAbs [x])])
          *	->	(cNotNot [x])
-         */		 {ProduceNewTree, 20, 1,/*713        */713       , {2,/*58,523     */535610    , cLessOrEq   ,PositionalParams,0, 0}},
-        /* 273:	@R (cGreater [(cAdd % <1>) &])
+         */		 {ProduceNewTree, 20, 1,/*723        */723       , {2,/*58,533     */545850    , cLessOrEq   ,PositionalParams,0, 0}},
+        /* 275:	@R (cGreater [(cAdd % <1>) &])
          *	:	(cAdd  <1>) SUB( & % )@C
-         */		 {ReplaceParams , 16, 2,/*157,667    */683165    , {2,/*181,31     */31925     , cGreater    ,PositionalParams,0, 0}},
-        /* 274:	@R (cGreater [(cAdd % <1>) (cAdd & <2>)])
+         */		 {ReplaceParams , 16, 2,/*159,677    */693407    , {2,/*183,31     */31927     , cGreater    ,PositionalParams,0, 0}},
+        /* 276:	@R (cGreater [(cAdd % <1>) (cAdd & <2>)])
          *	:	(cAdd  <1>) (cAdd & -%@C <2>)
-         */		 {ReplaceParams , 16, 2,/*157,183    */187549    , {2,/*181,182    */186549    , cGreater    ,PositionalParams,0, 0}},
-        /* 275:	@R (cGreater [(cAdd x <1>)@D4 (cAdd x <2>)@D4])
+         */		 {ReplaceParams , 16, 2,/*159,185    */189599    , {2,/*183,184    */188599    , cGreater    ,PositionalParams,0, 0}},
+        /* 277:	@R (cGreater [(cAdd x <1>)@D4 (cAdd x <2>)@D4])
          *	:	(cAdd  <1>) (cAdd  <2>)
-         */		 {ReplaceParams , 16, 2,/*157,158    */161949    , {2,/*172,180    */184492    , cGreater    ,PositionalParams,0, 0}},
-        /* 276:	@R @F (cGreater [% (cAbs [x])])
+         */		 {ReplaceParams , 16, 2,/*159,160    */163999    , {2,/*178,182    */186546    , cGreater    ,PositionalParams,0, 0}},
+        /* 278:	@R @F (cGreater [% (cAbs [x])])
          *	->	(cNot [(cMul {x 0.5 /%@C})])
-         */		 {ProduceNewTree, 18, 1,/*690        */690       , {2,/*20,523     */535572    , cGreater    ,PositionalParams,0, 0}},
-        /* 277:	@R @F (cGreater [(cMul %@P <1>) &])
+         */		 {ProduceNewTree, 18, 1,/*700        */700       , {2,/*20,533     */545812    , cGreater    ,PositionalParams,0, 0}},
+        /* 279:	@R @F (cGreater [(cMul %@P <1>) &])
          *	:	(cMul  <1>) DIV( & % )@C
-         */		 {ReplaceParams , 18, 2,/*330,668    */684362    , {2,/*345,31     */32089     , cGreater    ,PositionalParams,0, 0}},
-        /* 278:	@R @F (cGreater [(cMul %@N <1>) &])
+         */		 {ReplaceParams , 18, 2,/*336,678    */694608    , {2,/*352,31     */32096     , cGreater    ,PositionalParams,0, 0}},
+        /* 280:	@R @F (cGreater [(cMul %@N <1>) &])
          *	:	DIV( & % )@C (cMul  <1>)
-         */		 {ReplaceParams , 18, 2,/*668,330    */338588    , {2,/*343,31     */32087     , cGreater    ,PositionalParams,0, 0}},
-        /* 279:	@R @F (cGreater [(cPow [x %@E@P]) &])
+         */		 {ReplaceParams , 18, 2,/*678,336    */344742    , {2,/*350,31     */32094     , cGreater    ,PositionalParams,0, 0}},
+        /* 281:	@R @F (cGreater [(cPow [x %@E@P]) &])
          *	:	(cAbs [x]) POW( & /%@C )@C
-         */		 {ReplaceParams , 18, 2,/*523,522    */535051    , {2,/*511,31     */32255     , cGreater    ,PositionalParams,0, 0}},
-        /* 280:	@R @F (cGreater [(cPow [x %@O@P]) &])
+         */		 {ReplaceParams , 18, 2,/*533,532    */545301    , {2,/*521,31     */32265     , cGreater    ,PositionalParams,0, 0}},
+        /* 282:	@R @F (cGreater [(cPow [x %@O@P]) &])
          *	:	x POW( & /%@C )@C
-         */		 {ReplaceParams , 18, 2,/*0,522      */534528    , {2,/*512,31     */32256     , cGreater    ,PositionalParams,0, 0}},
-        /* 281:	@R @F (cGreater [(cMul %@P <1>) (cMul & <2>)])
+         */		 {ReplaceParams , 18, 2,/*0,532      */544768    , {2,/*522,31     */32266     , cGreater    ,PositionalParams,0, 0}},
+        /* 283:	@R @F (cGreater [(cMul %@P <1>) (cMul & <2>)])
          *	:	(cMul  <1>) (cMul DIV( & % )@C <2>)
-         */		 {ReplaceParams , 18, 2,/*330,374    */383306    , {2,/*345,373    */382297    , cGreater    ,PositionalParams,0, 0}},
-        /* 282:	@R @F (cGreater [(cMul %@N <1>) (cMul & <2>)])
+         */		 {ReplaceParams , 18, 2,/*336,382    */391504    , {2,/*352,381    */390496    , cGreater    ,PositionalParams,0, 0}},
+        /* 284:	@R @F (cGreater [(cMul %@N <1>) (cMul & <2>)])
          *	:	(cMul DIV( & % )@C <2>) (cMul  <1>)
-         */		 {ReplaceParams , 18, 2,/*374,330    */338294    , {2,/*343,373    */382295    , cGreater    ,PositionalParams,0, 0}},
-        /* 283:	@R @F (cGreater [(cPow [% x])@D1 (cPow [% y])@D1])
+         */		 {ReplaceParams , 18, 2,/*382,336    */344446    , {2,/*350,381    */390494    , cGreater    ,PositionalParams,0, 0}},
+        /* 285:	@R @F (cGreater [(cPow [% x])@D1 (cPow [% y])@D1])
          *	:	x y
-         */		 {ReplaceParams , 18, 2,/*0,10       */10240     , {2,/*513,515    */527873    , cGreater    ,PositionalParams,0, 0}},
-        /* 284:	@R @F (cGreater [&@P (cPow [%@P x])])
+         */		 {ReplaceParams , 18, 2,/*0,10       */10240     , {2,/*523,525    */538123    , cGreater    ,PositionalParams,0, 0}},
+        /* 286:	@R @F (cGreater [&@P (cPow [%@P x])])
          *	:	DIV( LOG( & )@C LOG( % )@C )@C x
-         */		 {ReplaceParams , 18, 2,/*669,0      */669       , {2,/*35,514     */526371    , cGreater    ,PositionalParams,0, 0}},
-        /* 285:	@R @I (cGreater [1 (cAbs [x])])
+         */		 {ReplaceParams , 18, 2,/*679,0      */679       , {2,/*35,524     */536611    , cGreater    ,PositionalParams,0, 0}},
+        /* 287:	@R @I (cGreater [1 (cAbs [x])])
          *	->	(cNot [x])
-         */		 {ProduceNewTree, 20, 1,/*689        */689       , {2,/*58,523     */535610    , cGreater    ,PositionalParams,0, 0}},
-        /* 286:	@R (cGreaterOrEq [(cAdd % <1>) &])
+         */		 {ProduceNewTree, 20, 1,/*699        */699       , {2,/*58,533     */545850    , cGreater    ,PositionalParams,0, 0}},
+        /* 288:	@R (cGreaterOrEq [(cAdd % <1>) &])
          *	:	(cAdd  <1>) SUB( & % )@C
-         */		 {ReplaceParams , 16, 2,/*157,667    */683165    , {2,/*181,31     */31925     , cGreaterOrEq,PositionalParams,0, 0}},
-        /* 287:	@R (cGreaterOrEq [(cAdd % <1>) (cAdd & <2>)])
+         */		 {ReplaceParams , 16, 2,/*159,677    */693407    , {2,/*183,31     */31927     , cGreaterOrEq,PositionalParams,0, 0}},
+        /* 289:	@R (cGreaterOrEq [(cAdd % <1>) (cAdd & <2>)])
          *	:	(cAdd  <1>) (cAdd & -%@C <2>)
-         */		 {ReplaceParams , 16, 2,/*157,183    */187549    , {2,/*181,182    */186549    , cGreaterOrEq,PositionalParams,0, 0}},
-        /* 288:	@R (cGreaterOrEq [(cAdd x <1>)@D4 (cAdd x <2>)@D4])
+         */		 {ReplaceParams , 16, 2,/*159,185    */189599    , {2,/*183,184    */188599    , cGreaterOrEq,PositionalParams,0, 0}},
+        /* 290:	@R (cGreaterOrEq [(cAdd x <1>)@D4 (cAdd x <2>)@D4])
          *	:	(cAdd  <1>) (cAdd  <2>)
-         */		 {ReplaceParams , 16, 2,/*157,158    */161949    , {2,/*172,180    */184492    , cGreaterOrEq,PositionalParams,0, 0}},
-        /* 289:	@R @F (cGreaterOrEq [x 0.5])
+         */		 {ReplaceParams , 16, 2,/*159,160    */163999    , {2,/*178,182    */186546    , cGreaterOrEq,PositionalParams,0, 0}},
+        /* 291:	@R @F (cGreaterOrEq [x 0.5])
          *	->	(cAbsNotNot [x])
-         */		 {ProduceNewTree, 18, 1,/*723        */723       , {2,/*0,53       */54272     , cGreaterOrEq,PositionalParams,0, 0}},
-        /* 290:	@R @F (cGreaterOrEq [(cMul %@P <1>) &])
+         */		 {ProduceNewTree, 18, 1,/*733        */733       , {2,/*0,53       */54272     , cGreaterOrEq,PositionalParams,0, 0}},
+        /* 292:	@R @F (cGreaterOrEq [(cMul %@P <1>) &])
          *	:	(cMul  <1>) DIV( & % )@C
-         */		 {ReplaceParams , 18, 2,/*330,668    */684362    , {2,/*345,31     */32089     , cGreaterOrEq,PositionalParams,0, 0}},
-        /* 291:	@R @F (cGreaterOrEq [(cMul %@N <1>) &])
+         */		 {ReplaceParams , 18, 2,/*336,678    */694608    , {2,/*352,31     */32096     , cGreaterOrEq,PositionalParams,0, 0}},
+        /* 293:	@R @F (cGreaterOrEq [(cMul %@N <1>) &])
          *	:	DIV( & % )@C (cMul  <1>)
-         */		 {ReplaceParams , 18, 2,/*668,330    */338588    , {2,/*343,31     */32087     , cGreaterOrEq,PositionalParams,0, 0}},
-        /* 292:	@R @F (cGreaterOrEq [(cPow [x %@E@P]) &])
+         */		 {ReplaceParams , 18, 2,/*678,336    */344742    , {2,/*350,31     */32094     , cGreaterOrEq,PositionalParams,0, 0}},
+        /* 294:	@R @F (cGreaterOrEq [(cPow [x %@E@P]) &])
          *	:	(cAbs [x]) POW( & /%@C )@C
-         */		 {ReplaceParams , 18, 2,/*523,522    */535051    , {2,/*511,31     */32255     , cGreaterOrEq,PositionalParams,0, 0}},
-        /* 293:	@R @F (cGreaterOrEq [(cPow [x %@O@P]) &])
+         */		 {ReplaceParams , 18, 2,/*533,532    */545301    , {2,/*521,31     */32265     , cGreaterOrEq,PositionalParams,0, 0}},
+        /* 295:	@R @F (cGreaterOrEq [(cPow [x %@O@P]) &])
          *	:	x POW( & /%@C )@C
-         */		 {ReplaceParams , 18, 2,/*0,522      */534528    , {2,/*512,31     */32256     , cGreaterOrEq,PositionalParams,0, 0}},
-        /* 294:	@R @F (cGreaterOrEq [(cMul %@P <1>) (cMul & <2>)])
+         */		 {ReplaceParams , 18, 2,/*0,532      */544768    , {2,/*522,31     */32266     , cGreaterOrEq,PositionalParams,0, 0}},
+        /* 296:	@R @F (cGreaterOrEq [(cMul %@P <1>) (cMul & <2>)])
          *	:	(cMul  <1>) (cMul DIV( & % )@C <2>)
-         */		 {ReplaceParams , 18, 2,/*330,374    */383306    , {2,/*345,373    */382297    , cGreaterOrEq,PositionalParams,0, 0}},
-        /* 295:	@R @F (cGreaterOrEq [(cMul %@N <1>) (cMul & <2>)])
+         */		 {ReplaceParams , 18, 2,/*336,382    */391504    , {2,/*352,381    */390496    , cGreaterOrEq,PositionalParams,0, 0}},
+        /* 297:	@R @F (cGreaterOrEq [(cMul %@N <1>) (cMul & <2>)])
          *	:	(cMul DIV( & % )@C <2>) (cMul  <1>)
-         */		 {ReplaceParams , 18, 2,/*374,330    */338294    , {2,/*343,373    */382295    , cGreaterOrEq,PositionalParams,0, 0}},
-        /* 296:	@R @F (cGreaterOrEq [(cPow [% x])@D1 (cPow [% y])@D1])
+         */		 {ReplaceParams , 18, 2,/*382,336    */344446    , {2,/*350,381    */390494    , cGreaterOrEq,PositionalParams,0, 0}},
+        /* 298:	@R @F (cGreaterOrEq [(cPow [% x])@D1 (cPow [% y])@D1])
          *	:	x y
-         */		 {ReplaceParams , 18, 2,/*0,10       */10240     , {2,/*513,515    */527873    , cGreaterOrEq,PositionalParams,0, 0}},
-        /* 297:	@R @F (cGreaterOrEq [&@P (cPow [%@P x])])
+         */		 {ReplaceParams , 18, 2,/*0,10       */10240     , {2,/*523,525    */538123    , cGreaterOrEq,PositionalParams,0, 0}},
+        /* 299:	@R @F (cGreaterOrEq [&@P (cPow [%@P x])])
          *	:	DIV( LOG( & )@C LOG( % )@C )@C x
-         */		 {ReplaceParams , 18, 2,/*669,0      */669       , {2,/*35,514     */526371    , cGreaterOrEq,PositionalParams,0, 0}},
-        /* 298:	@R @I (cGreaterOrEq [0 (cAbs [x])])
+         */		 {ReplaceParams , 18, 2,/*679,0      */679       , {2,/*35,524     */536611    , cGreaterOrEq,PositionalParams,0, 0}},
+        /* 300:	@R @I (cGreaterOrEq [0 (cAbs [x])])
          *	->	(cNot [x])
-         */		 {ProduceNewTree, 20, 1,/*689        */689       , {2,/*50,523     */535602    , cGreaterOrEq,PositionalParams,0, 0}},
-        /* 299:	@I (cNot [(cAdd % <1>)])
+         */		 {ProduceNewTree, 20, 1,/*699        */699       , {2,/*50,533     */545842    , cGreaterOrEq,PositionalParams,0, 0}},
+        /* 301:	@I (cNot [(cAdd % <1>)])
          *	->	(cEqual [-%@C (cAdd  <1>)])
-         */		 {ProduceNewTree, 4, 1,/*670        */670       , {1,/*181        */181       , cNot        ,PositionalParams,0, 0}},
-        /* 300:	@R (cNot [x@P])
+         */		 {ProduceNewTree, 4, 1,/*680        */680       , {1,/*183        */183       , cNot        ,PositionalParams,0, 0}},
+        /* 302:	@R (cNot [x@P])
          *	->	(cAbsNot [x])
-         */		 {ProduceNewTree, 16, 1,/*722        */722       , {1,/*2          */2         , cNot        ,PositionalParams,0, 0}},
-        /* 301:	(cAnd (cIf [x y z])@D4 (cIf [x a b])@D4)
+         */		 {ProduceNewTree, 16, 1,/*732        */732       , {1,/*2          */2         , cNot        ,PositionalParams,0, 0}},
+        /* 303:	(cAnd (cIf [x y z])@D4 (cIf [x a b])@D4)
          *	:	(cIf [x (cAnd {y a}) (cAnd {z b})])
-         */		 {ReplaceParams , 0, 1,/*593        */593       , {2,/*575,577    */591423    , cAnd        ,AnyParams       ,0, 0}},
-        /* 302:	(cAnd (cEqual [x y])@D12 (cEqual [y z])@D24 (cEqual [x z])@D20)
+         */		 {ReplaceParams , 0, 1,/*602        */602       , {2,/*585,587    */601673    , cAnd        ,AnyParams       ,0, 0}},
+        /* 304:	(cAnd (cEqual [x y])@D12 (cEqual [y z])@D24 (cEqual [x z])@D20)
          *	:	(cEqual [x y]) (cEqual [y z])
-         */		 {ReplaceParams , 0, 2,/*672,675    */691872    , {3,/*671,674,673*/706382495 , cAnd        ,AnyParams       ,0, 0}},
-        /* 303:	@R (cAnd x@L <1>)
+         */		 {ReplaceParams , 0, 2,/*682,685    */702122    , {3,/*681,684,683*/716878505 , cAnd        ,AnyParams       ,0, 0}},
+        /* 305:	@R (cAnd x@L <1>)
          *	->	(cNotNot [(cMul {x (cAnd  <1>)})])
-         */		 {ProduceNewTree, 16, 1,/*717        */717       , {1,/*6          */6         , cAnd        ,AnyParams       ,1, 0}},
-        /* 304:	@R (cAnd x@P y@P)
+         */		 {ProduceNewTree, 16, 1,/*727        */727       , {1,/*6          */6         , cAnd        ,AnyParams       ,1, 0}},
+        /* 306:	@R (cAnd x@P y@P)
          *	:	(cAbsAnd {x y})
-         */		 {ReplaceParams , 16, 1,/*720        */720       , {2,/*2,18       */18434     , cAnd        ,AnyParams       ,0, 0}},
-        /* 305:	@R (cAnd (cNot [x]) (cNot [y]))
+         */		 {ReplaceParams , 16, 1,/*730        */730       , {2,/*2,18       */18434     , cAnd        ,AnyParams       ,0, 0}},
+        /* 307:	@R (cAnd (cNot [x]) (cNot [y]))
          *	:	(cNot [(cOr {x y})])
-         */		 {ReplaceParams , 16, 1,/*695        */695       , {2,/*689,691    */708273    , cAnd        ,AnyParams       ,0, 0}},
-        /* 306:	@R (cAnd (cNot [z]) (cIf [x (cNot [y]) %@L]))
+         */		 {ReplaceParams , 16, 1,/*705        */705       , {2,/*699,701    */718523    , cAnd        ,AnyParams       ,0, 0}},
+        /* 308:	@R (cAnd (cNot [z]) (cIf [x (cNot [y]) %@L]))
          *	:	(cNot [(cOr {z (cIf [x y (cNot [%])])})])
-         */		 {ReplaceParams , 16, 1,/*697        */697       , {2,/*696,591    */605880    , cAnd        ,AnyParams       ,0, 0}},
-        /* 307:	@R (cAnd (cNot [z]) (cIf [x %@L (cNot [y])]))
+         */		 {ReplaceParams , 16, 1,/*707        */707       , {2,/*706,601    */616130    , cAnd        ,AnyParams       ,0, 0}},
+        /* 309:	@R (cAnd (cNot [z]) (cIf [x %@L (cNot [y])]))
          *	:	(cNot [(cOr {z (cIf [x (cNot [%]) y])})])
-         */		 {ReplaceParams , 16, 1,/*699        */699       , {2,/*696,595    */609976    , cAnd        ,AnyParams       ,0, 0}},
-        /* 308:	(cOr (cIf [x y z])@D4 (cIf [x a b])@D4)
+         */		 {ReplaceParams , 16, 1,/*709        */709       , {2,/*706,605    */620226    , cAnd        ,AnyParams       ,0, 0}},
+        /* 310:	(cOr (cIf [x y z])@D4 (cIf [x a b])@D4)
          *	:	(cIf [x (cOr {y a}) (cOr {z b})])
-         */		 {ReplaceParams , 0, 1,/*596        */596       , {2,/*575,577    */591423    , cOr         ,AnyParams       ,0, 0}},
-        /* 309:	@R (cOr x@P y@P)
+         */		 {ReplaceParams , 0, 1,/*607        */607       , {2,/*585,587    */601673    , cOr         ,AnyParams       ,0, 0}},
+        /* 311:	@R (cOr x@P y@P)
          *	:	(cAbsOr {x y})
-         */		 {ReplaceParams , 16, 1,/*721        */721       , {2,/*2,18       */18434     , cOr         ,AnyParams       ,0, 0}},
-        /* 310:	@R (cOr x@L y@L)
+         */		 {ReplaceParams , 16, 1,/*731        */731       , {2,/*2,18       */18434     , cOr         ,AnyParams       ,0, 0}},
+        /* 312:	@R (cOr x@L y@L)
          *	:	(cNotNot [(cAdd {x y})])
-         */		 {ReplaceParams , 16, 1,/*714        */714       , {2,/*6,11       */11270     , cOr         ,AnyParams       ,0, 0}},
-        /* 311:	@R (cOr (cNot [x]) (cNot [y]))
+         */		 {ReplaceParams , 16, 1,/*724        */724       , {2,/*6,11       */11270     , cOr         ,AnyParams       ,0, 0}},
+        /* 313:	@R (cOr (cNot [x]) (cNot [y]))
          *	:	(cNot [(cAnd {x y})])
-         */		 {ReplaceParams , 16, 1,/*692        */692       , {2,/*689,691    */708273    , cOr         ,AnyParams       ,0, 0}},
-        /* 312:	@R (cOr (cNot [z]) (cIf [x (cNot [y]) %@L]))
+         */		 {ReplaceParams , 16, 1,/*702        */702       , {2,/*699,701    */718523    , cOr         ,AnyParams       ,0, 0}},
+        /* 314:	@R (cOr (cNot [z]) (cIf [x (cNot [y]) %@L]))
          *	:	(cNot [(cAnd {z (cIf [x y (cNot [%])])})])
-         */		 {ReplaceParams , 16, 1,/*693        */693       , {2,/*696,591    */605880    , cOr         ,AnyParams       ,0, 0}},
-        /* 313:	@R (cOr (cNot [z]) (cIf [x %@L (cNot [y])]))
+         */		 {ReplaceParams , 16, 1,/*703        */703       , {2,/*706,601    */616130    , cOr         ,AnyParams       ,0, 0}},
+        /* 315:	@R (cOr (cNot [z]) (cIf [x %@L (cNot [y])]))
          *	:	(cNot [(cAnd {z (cIf [x (cNot [%]) y])})])
-         */		 {ReplaceParams , 16, 1,/*694        */694       , {2,/*696,595    */609976    , cOr         ,AnyParams       ,0, 0}},
-        /* 314:	@R (cOr x@L (cAdd  <1>)@P)
+         */		 {ReplaceParams , 16, 1,/*704        */704       , {2,/*706,605    */620226    , cOr         ,AnyParams       ,0, 0}},
+        /* 316:	@R (cOr x@L (cAdd  <1>)@P)
          *	:	(cNotNot [(cAdd x <1>)])
-         */		 {ReplaceParams , 16, 1,/*715        */715       , {2,/*6,184      */188422    , cOr         ,AnyParams       ,0, 0}},
-        /* 315:	@I (cNotNot [(cAdd % <1>)])
+         */		 {ReplaceParams , 16, 1,/*725        */725       , {2,/*6,186      */190470    , cOr         ,AnyParams       ,0, 0}},
+        /* 317:	@I (cNotNot [(cAdd % <1>)])
          *	->	(cNEqual [-%@C (cAdd  <1>)])
-         */		 {ProduceNewTree, 4, 1,/*676        */676       , {1,/*181        */181       , cNotNot     ,PositionalParams,0, 0}},
-        /* 316:	@R (cNotNot [x@P])
+         */		 {ProduceNewTree, 4, 1,/*686        */686       , {1,/*183        */183       , cNotNot     ,PositionalParams,0, 0}},
+        /* 318:	@R (cNotNot [x@P])
          *	->	(cAbsNotNot [x])
-         */		 {ProduceNewTree, 16, 1,/*723        */723       , {1,/*2          */2         , cNotNot     ,PositionalParams,0, 0}},
-        /* 317:	@R @L (cNotNot [x])
+         */		 {ProduceNewTree, 16, 1,/*733        */733       , {1,/*2          */2         , cNotNot     ,PositionalParams,0, 0}},
+        /* 319:	@R @L (cNotNot [x])
          *	->	x
          */		 {ProduceNewTree, 17, 1,/*0          */0         , {1,/*0          */0         , cNotNot     ,PositionalParams,0, 0}},
-        /* 318:	@R @F (cAbsNotNot (cMul %@P <1>))
+        /* 320:	@R @F (cAbsNotNot (cMul %@P <1>))
          *	->	(cGreaterOrEq [(cMul  <1>) MUL( 0.5 /%@C )@C])
-         */		 {ProduceNewTree, 18, 1,/*688        */688       , {1,/*345        */345       , cAbsNotNot  ,AnyParams       ,0, 0}},
-        /* 319:	@R @F (cAbsNotNot (cMul %@N <1>))
+         */		 {ProduceNewTree, 18, 1,/*698        */698       , {1,/*352        */352       , cAbsNotNot  ,AnyParams       ,0, 0}},
+        /* 321:	@R @F (cAbsNotNot (cMul %@N <1>))
          *	->	(cLessOrEq [(cMul  <1>) MUL( 0.5 /%@C )@C])
-         */		 {ProduceNewTree, 18, 1,/*682        */682       , {1,/*343        */343       , cAbsNotNot  ,AnyParams       ,0, 0}},
-        /* 320:	(cAbsIf [x 1 0])
+         */		 {ProduceNewTree, 18, 1,/*692        */692       , {1,/*350        */350       , cAbsNotNot  ,AnyParams       ,0, 0}},
+        /* 322:	(cAbsIf [x 1 0])
          *	->	(cAbsNotNot [x])
-         */		 {ProduceNewTree, 0, 1,/*723        */723       , {3,/*0,58,50    */52488192  , cAbsIf      ,PositionalParams,0, 0}},
-        /* 321:	(cAbsIf [x 0 1])
+         */		 {ProduceNewTree, 0, 1,/*733        */733       , {3,/*0,58,50    */52488192  , cAbsIf      ,PositionalParams,0, 0}},
+        /* 323:	(cAbsIf [x 0 1])
          *	->	(cAbsNot [x])
-         */		 {ProduceNewTree, 0, 1,/*722        */722       , {3,/*0,50,58    */60868608  , cAbsIf      ,PositionalParams,0, 0}},
-        /* 322:	@R (cAbsIf [(cNotNot [x]) y z])
+         */		 {ProduceNewTree, 0, 1,/*732        */732       , {3,/*0,50,58    */60868608  , cAbsIf      ,PositionalParams,0, 0}},
+        /* 324:	@R (cAbsIf [(cNotNot [x]) y z])
          *	->	(cIf [x y z])
-         */		 {ProduceNewTree, 16, 1,/*597        */597       , {3,/*713,10,38  */39856841  , cAbsIf      ,PositionalParams,0, 0}},
-        /* 323:	@R (cAbsIf [(cLessOrEq [x y]) z a])
+         */		 {ProduceNewTree, 16, 1,/*604        */604       , {3,/*723,10,38  */39856851  , cAbsIf      ,PositionalParams,0, 0}},
+        /* 325:	@R (cAbsIf [(cLessOrEq [x y]) z a])
          *	:	(cLess [y x]) a z
-         */		 {ReplaceParams , 16, 3,/*680,43,38  */39890600  , {3,/*681,38,43  */45128361  , cAbsIf      ,PositionalParams,0, 0}},
-        /* 324:	(cFma [x y (cMul z@M a@M <1>)])
+         */		 {ReplaceParams , 16, 3,/*690,43,38  */39890610  , {3,/*691,38,43  */45128371  , cAbsIf      ,PositionalParams,0, 0}},
+        /* 326:	(cFma [x y (cMul z@M a@M <1>)])
          *	->	(cFmma [x y (cMul z <1>) a])
-         */		 {ProduceNewTree, 0, 1,/*735        */735       , {3,/*0,10,375   */393226240 , cFma        ,PositionalParams,0, 0}},
-        /* 325:	(cFma [x y (cMul -1 <1>)])
+         */		 {ProduceNewTree, 0, 1,/*745        */745       , {3,/*0,10,383   */401614848 , cFma        ,PositionalParams,0, 0}},
+        /* 327:	(cFma [x y (cMul -1 <1>)])
          *	->	(cFms [x y (cMul  <1>)])
-         */		 {ProduceNewTree, 0, 1,/*730        */730       , {3,/*0,10,334   */350234624 , cFma        ,PositionalParams,0, 0}},
-        /* 326:	(cFms [x y %])
+         */		 {ProduceNewTree, 0, 1,/*740        */740       , {3,/*0,10,340   */356526080 , cFma        ,PositionalParams,0, 0}},
+        /* 328:	(cFms [x y %])
          *	->	(cFma [x y -%@C])
-         */		 {ProduceNewTree, 0, 1,/*726        */726       , {3,/*0,10,20    */20981760  , cFms        ,PositionalParams,0, 0}},
-        /* 327:	(cFms [x y (cMul z@M a@M <1>)])
+         */		 {ProduceNewTree, 0, 1,/*736        */736       , {3,/*0,10,20    */20981760  , cFms        ,PositionalParams,0, 0}},
+        /* 329:	(cFms [x y (cMul z@M a@M <1>)])
          *	->	(cFmms [x y (cMul z <1>) a])
-         */		 {ProduceNewTree, 0, 1,/*738        */738       , {3,/*0,10,375   */393226240 , cFms        ,PositionalParams,0, 0}},
-        /* 328:	(cFms [x y (cMul -1 <1>)])
+         */		 {ProduceNewTree, 0, 1,/*748        */748       , {3,/*0,10,383   */401614848 , cFms        ,PositionalParams,0, 0}},
+        /* 330:	(cFms [x y (cMul -1 <1>)])
          *	->	(cFma [x y (cMul  <1>)])
-         */		 {ProduceNewTree, 0, 1,/*727        */727       , {3,/*0,10,334   */350234624 , cFms        ,PositionalParams,0, 0}},
-        /* 329:	(cFmma [(cMul -1 <1>) z x y])
+         */		 {ProduceNewTree, 0, 1,/*737        */737       , {3,/*0,10,340   */356526080 , cFms        ,PositionalParams,0, 0}},
+        /* 331:	(cFmma [(cMul -1 <1>) z x y])
          *	->	(cFmms [x y (cMul  <1>) z])
-         */		 {ProduceNewTree, 0, 1,/*737        */737       , {4,/*334,38,0,10*/10737457486, cFmma       ,PositionalParams,0, 0}},
-        /* 330:	(cFmma [z (cMul -1 <1>) x y])
+         */		 {ProduceNewTree, 0, 1,/*747        */747       , {4,/*340,38,0,10*/10737457492, cFmma       ,PositionalParams,0, 0}},
+        /* 332:	(cFmma [z (cMul -1 <1>) x y])
          *	->	(cFmms [x y (cMul  <1>) z])
-         */		 {ProduceNewTree, 0, 1,/*737        */737       , {4,/*38,334,0,10*/10737760294, cFmma       ,PositionalParams,0, 0}},
-        /* 331:	(cFmma [x y (cMul -1 <1>) z])
+         */		 {ProduceNewTree, 0, 1,/*747        */747       , {4,/*38,340,0,10*/10737766438, cFmma       ,PositionalParams,0, 0}},
+        /* 333:	(cFmma [x y (cMul -1 <1>) z])
          *	->	(cFmms [x y (cMul  <1>) z])
-         */		 {ProduceNewTree, 0, 1,/*737        */737       , {4,/*0,10,334,38*/41152423936, cFmma       ,PositionalParams,0, 0}},
-        /* 332:	(cFmma [x y z (cMul -1 <1>)])
+         */		 {ProduceNewTree, 0, 1,/*747        */747       , {4,/*0,10,340,38*/41158715392, cFmma       ,PositionalParams,0, 0}},
+        /* 334:	(cFmma [x y z (cMul -1 <1>)])
          *	->	(cFmms [x y (cMul  <1>) z])
-         */		 {ProduceNewTree, 0, 1,/*737        */737       , {4,/*0,10,38,334*/358669625344, cFmma       ,PositionalParams,0, 0}},
-        /* 333:	(cFmms [x y % z])
+         */		 {ProduceNewTree, 0, 1,/*747        */747       , {4,/*0,10,38,340*/365112076288, cFmma       ,PositionalParams,0, 0}},
+        /* 335:	(cFmms [x y % z])
          *	->	(cFmma [x y z -%@C])
-         */		 {ProduceNewTree, 0, 1,/*733        */733       , {4,/*0,10,20,38 */40823171072, cFmms       ,PositionalParams,0, 0}},
-        /* 334:	(cFmms [x y (cMul -1 <1>) z])
+         */		 {ProduceNewTree, 0, 1,/*743        */743       , {4,/*0,10,20,38 */40823171072, cFmms       ,PositionalParams,0, 0}},
+        /* 336:	(cFmms [x y (cMul -1 <1>) z])
          *	->	(cFmma [x y (cMul  <1>) z])
-         */		 {ProduceNewTree, 0, 1,/*734        */734       , {4,/*0,10,334,38*/41152423936, cFmms       ,PositionalParams,0, 0}},
-        /* 335:	(cFmms [x y z %])
+         */		 {ProduceNewTree, 0, 1,/*744        */744       , {4,/*0,10,340,38*/41158715392, cFmms       ,PositionalParams,0, 0}},
+        /* 337:	(cFmms [x y z %])
          *	->	(cFmma [x y z -%@C])
-         */		 {ProduceNewTree, 0, 1,/*733        */733       , {4,/*0,10,38,20 */21514692608, cFmms       ,PositionalParams,0, 0}},
-        /* 336:	(cFmms [x y z (cMul -1 <1>)])
+         */		 {ProduceNewTree, 0, 1,/*743        */743       , {4,/*0,10,38,20 */21514692608, cFmms       ,PositionalParams,0, 0}},
+        /* 338:	(cFmms [x y z (cMul -1 <1>)])
          *	->	(cFmma [x y (cMul  <1>) z])
-         */		 {ProduceNewTree, 0, 1,/*734        */734       , {4,/*0,10,38,334*/358669625344, cFmms       ,PositionalParams,0, 0}},
+         */		 {ProduceNewTree, 0, 1,/*744        */744       , {4,/*0,10,38,340*/365112076288, cFmms       ,PositionalParams,0, 0}},
     };
 
     struct grammar_optimize_abslogical_type
@@ -1816,7 +1832,7 @@ namespace FPoptimizer_Grammar
         grammar_optimize_abslogical_type grammar_optimize_abslogical =
         {
             9,
-            { 43,250,289,300,304,309,316,322,323
+            { 43,252,291,302,306,311,318,324,325
     }   };  }
     struct grammar_optimize_ignore_if_sideeffects_type
     {
@@ -1830,10 +1846,10 @@ namespace FPoptimizer_Grammar
             59,
             { 0,33,34,35,36,37,38,39,40,41,
               42,44,45,46,47,48,49,56,57,58,
-              59,114,115,171,172,216,217,219,220,221,
-              222,223,224,225,235,236,237,259,263,272,
-              276,285,298,299,301,302,305,306,307,308,
-              311,312,313,315,317,318,319,320,321
+              59,114,115,173,174,218,219,221,222,223,
+              224,225,226,227,237,238,239,261,265,274,
+              278,287,300,301,303,304,307,308,309,310,
+              313,314,315,317,319,320,321,322,323
     }   };  }
     struct grammar_optimize_nonshortcut_logical_evaluation_type
     {
@@ -1846,39 +1862,39 @@ namespace FPoptimizer_Grammar
         {
             56,
             { 0,38,40,41,42,44,45,46,47,48,
-              49,56,57,58,59,114,115,171,172,216,
-              217,219,220,221,222,223,224,225,235,236,
-              237,259,263,272,276,285,298,299,301,302,
-              303,305,306,307,308,310,311,312,313,314,
-              315,317,318,319,320,321
+              49,56,57,58,59,114,115,173,174,218,
+              219,221,222,223,224,225,226,227,237,238,
+              239,261,265,274,278,287,300,301,303,304,
+              305,307,308,309,310,312,313,314,315,316,
+              317,319,320,321,322,323
     }   };  }
     struct grammar_optimize_recreate_type
     {
         unsigned c;
-        unsigned short l[54];
+        unsigned short l[56];
     };
     extern "C"
     {
         grammar_optimize_recreate_type grammar_optimize_recreate =
         {
-            54,
+            56,
             { 30,70,71,72,73,74,75,76,113,116,
-              117,118,119,120,121,122,123,127,131,132,
-              133,163,164,165,166,167,169,170,179,180,
-              181,182,183,184,185,186,187,188,189,212,
-              213,324,325,326,327,328,329,330,331,332,
-              333,334,335,336
+              117,118,119,120,121,122,123,124,128,129,
+              133,134,135,165,166,167,168,169,171,172,
+              181,182,183,184,185,186,187,188,189,190,
+              191,214,215,326,327,328,329,330,331,332,
+              333,334,335,336,337,338
     }   };  }
     struct grammar_optimize_round1_type
     {
         unsigned c;
-        unsigned short l[162];
+        unsigned short l[164];
     };
     extern "C"
     {
         grammar_optimize_round1_type grammar_optimize_round1 =
         {
-            162,
+            164,
             { 0,1,2,3,4,5,6,7,8,9,
               10,12,13,14,15,16,17,18,19,20,
               21,22,23,27,28,32,38,40,41,42,
@@ -1888,14 +1904,14 @@ namespace FPoptimizer_Grammar
               85,86,87,88,89,90,91,92,93,94,
               95,96,100,101,105,106,109,110,114,115,
               118,119,120,121,122,123,124,125,126,127,
-              131,132,133,134,135,136,137,138,139,140,
-              141,142,143,144,145,146,163,164,168,169,
-              170,171,172,173,174,175,176,177,178,187,
-              188,189,190,191,212,213,215,216,217,218,
-              219,220,221,222,223,224,225,235,236,237,
-              259,263,272,276,285,298,299,301,302,305,
-              306,307,308,311,312,313,315,317,318,319,
-              320,321
+              128,129,133,134,135,136,137,138,139,140,
+              141,142,143,144,145,146,147,148,165,166,
+              170,171,172,173,174,175,176,177,178,179,
+              180,189,190,191,192,193,214,215,217,218,
+              219,220,221,222,223,224,225,226,227,237,
+              238,239,261,265,274,278,287,300,301,303,
+              304,307,308,309,310,313,314,315,317,319,
+              320,321,322,323
     }   };  }
     struct grammar_optimize_round2_type
     {
@@ -1910,37 +1926,37 @@ namespace FPoptimizer_Grammar
             { 0,24,25,26,29,38,40,41,42,44,
               45,46,47,48,49,54,55,56,57,58,
               59,60,62,63,65,66,67,68,69,78,
-              79,86,87,97,98,99,108,114,115,124,
-              125,126,128,129,130,147,148,149,150,151,
-              152,153,154,155,156,157,158,159,160,161,
-              162,168,171,172,173,174,175,176,177,196,
-              214,216,217,218,219,220,221,222,223,224,
-              225,235,236,237,259,263,272,276,285,298,
-              299,301,302,305,306,307,308,311,312,313,
-              315,317,318,319,320,321
+              79,86,87,97,98,99,108,114,115,125,
+              126,127,130,131,132,149,150,151,152,153,
+              154,155,156,157,158,159,160,161,162,163,
+              164,170,173,174,175,176,177,178,179,198,
+              216,218,219,220,221,222,223,224,225,226,
+              227,237,238,239,261,265,274,278,287,300,
+              301,303,304,307,308,309,310,313,314,315,
+              317,319,320,321,322,323
     }   };  }
     struct grammar_optimize_round3_type
     {
         unsigned c;
-        unsigned short l[118];
+        unsigned short l[120];
     };
     extern "C"
     {
         grammar_optimize_round3_type grammar_optimize_round3 =
         {
-            118,
+            120,
             { 11,31,50,51,61,64,73,74,75,76,
               80,81,102,103,104,107,111,112,118,119,
-              120,121,122,123,127,131,132,133,163,164,
-              169,170,187,188,189,192,193,194,195,197,
-              198,199,200,201,202,203,204,205,206,207,
-              208,209,210,211,212,213,226,227,228,229,
-              230,231,232,233,234,238,239,240,241,242,
-              243,244,245,246,247,248,249,251,252,253,
-              254,255,256,257,258,260,261,262,264,265,
-              266,267,268,269,270,271,273,274,275,277,
-              278,279,280,281,282,283,284,286,287,288,
-              290,291,292,293,294,295,296,297
+              120,121,122,123,124,128,129,133,134,135,
+              165,166,171,172,189,190,191,194,195,196,
+              197,199,200,201,202,203,204,205,206,207,
+              208,209,210,211,212,213,214,215,228,229,
+              230,231,232,233,234,235,236,240,241,242,
+              243,244,245,246,247,248,249,250,251,253,
+              254,255,256,257,258,259,260,262,263,264,
+              266,267,268,269,270,271,272,273,275,276,
+              277,279,280,281,282,283,284,285,286,288,
+              289,290,292,293,294,295,296,297,298,299
     }   };  }
     struct grammar_optimize_round4_type
     {
@@ -1952,10 +1968,10 @@ namespace FPoptimizer_Grammar
         grammar_optimize_round4_type grammar_optimize_round4 =
         {
             31,
-            { 30,70,71,72,113,116,117,165,166,167,
-              179,180,181,182,183,184,185,186,324,325,
-              326,327,328,329,330,331,332,333,334,335,
-              336
+            { 30,70,71,72,113,116,117,167,168,169,
+              181,182,183,184,185,186,187,188,326,327,
+              328,329,330,331,332,333,334,335,336,337,
+              338
     }   };  }
     struct grammar_optimize_shortcut_logical_evaluation_type
     {
@@ -1968,11 +1984,11 @@ namespace FPoptimizer_Grammar
         {
             53,
             { 0,38,40,41,42,44,45,46,47,48,
-              49,56,57,58,59,114,115,171,172,216,
-              217,219,220,221,222,223,224,225,235,236,
-              237,259,263,272,276,285,298,299,301,302,
-              305,306,307,308,311,312,313,315,317,318,
-              319,320,321
+              49,56,57,58,59,114,115,173,174,218,
+              219,221,222,223,224,225,226,227,237,238,
+              239,261,265,274,278,287,300,301,303,304,
+              307,308,309,310,313,314,315,317,319,320,
+              321,322,323
     }   };  }
 }
 namespace FPoptimizer_Grammar

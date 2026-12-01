@@ -519,6 +519,12 @@ cAdd (cMul {% (cPow[&          y  ])}) (cPow[POW(& 2)        y  ]) : (cPow[(cAdd
 # The benchmark results seem too varying, so it is hard to tell
 # whether this rule had some advantage. It _looks_ like it did
 # though, so better keep it, I suppose. -Bisqwit
+cAdd (cPow[x 2]) (cPow[y 2]) (cMul {x y %}) : (cPow [(cAdd [x y]) 2]) (cMul [x y (cAdd [% -2])])
+
+# ax^2+bx -> x*(ax+b)  -- Horner factoring
+cAdd (cMul (cPow[x %@I@P]) <1>) (cMul x <2>) : (cMul [x (cAdd (cMul (cPow[x +(% -1)]) <1>) (cMul <2>))])
+
+
 #
 # How about this?
 # (a+b+c)^2 = c^2 + 2*b*c + 2*a*c + b^2 + 2*a*b + a^2
@@ -624,6 +630,8 @@ cMul (cAdd %@M <1>) &  : (cAdd *(% &) (cMul & (cAdd <1>)))     # TEST 20/addcons
 # Ideally we would do in bytecode "X Y cDiv cInv -> Y X cDiv",
 # but because either X and Y is likely to be a complicated expression,
 # it's best done in the tree optimizer.
+
+#@F cAdd (cPow [x 2]) %@N : (cMul (cAdd x -SQRT(-%)) (cAdd x SQRT(-%)))
 
 [TRIGONOMETRIC]
 
