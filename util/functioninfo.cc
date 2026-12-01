@@ -161,6 +161,7 @@ namespace
     bool gIgnoreErrors = false;
     bool gOnlySuppliedValues = false;
     bool gPrintByteCodeExpressions = true;
+    bool gNoEval = false;
     int gVerbosityLevel = 1;
 
     template<typename Value_t> Value_t epsilon() { return Value_t(1e-9); }
@@ -500,7 +501,7 @@ namespace
                 ParserData<Value_t>::gVarValues.push_back(userGivenVarValues);
             }
 
-            if(gOnlySuppliedValues) return true;
+            if(gOnlySuppliedValues || gNoEval) return true;
 
             std::vector<std::size_t> immedCounter(varsAmount, 0);
 
@@ -636,7 +637,7 @@ namespace
                     functions[i].mValidVarValues = userGivenVarValues;
                 ParserData<Value_t>::gVarValues.push_back(userGivenVarValues);
             }
-            if(gOnlySuppliedValues) return true;
+            if(gOnlySuppliedValues || gNoEval) return true;
 
             std::vector<std::size_t> immedCounter(valuesAmount, 0);
 
@@ -855,25 +856,25 @@ namespace
             // before printByteCodes() is reached, such as
             // within Optimize() or Eval().
 
-            ////std::cout << "Not optimized:\n"; parser2.PrintByteCode(std::cout);
+            if(gNoEval) { std::cout << "Not optimized:\n"; parser2.PrintByteCode(std::cout); std::flush(std::cout); }
             if(gVerbosityLevel > 1) std::cout << "--func " << ind1 << "-- optimize\n";
             parser2.Optimize(); // parser 2 is optimized once
 
-            ////std::cout << "Is optimized:\n"; parser2.PrintByteCode(std::cout);
+            if(gNoEval) { std::cout << "Is optimized:\n"; parser2.PrintByteCode(std::cout); }
 
-            if(!compareFunctions(ind1, ind1, parser1, not_optimized,
+            if(!gNoEval && !compareFunctions(ind1, ind1, parser1, not_optimized,
                                  parser2, optimized))
                 errors = true;
 
             parser2.Optimize(); // parser 2 is optimized twice
-            ////std::cout << "Twice optimized:\n"; parser2.PrintByteCode(std::cout);
+            if(gNoEval) { std::cout << "Twice optimized:\n"; parser2.PrintByteCode(std::cout); std::flush(std::cout); }
 
-            if(!compareFunctions(ind1, ind1, parser1, not_optimized,
+            if(!gNoEval && !compareFunctions(ind1, ind1, parser1, not_optimized,
                                  parser2, optimized2))
                 errors = had_double_optimization_problems = true;
 
             parser1.Optimize(); // parser 1 is optimized once
-            if(!compareFunctions(ind1, ind1, parser1, optimized,
+            if(!gNoEval && !compareFunctions(ind1, ind1, parser1, optimized,
                                  parser2, optimized2))
                 errors = had_double_optimization_problems = true;
 
@@ -892,7 +893,7 @@ namespace
                     for(int n_optimizes2 = 0; n_optimizes2 <= 2; ++n_optimizes2)
                     {
                         if(n_optimizes2 > 0) parser2.Optimize();
-                        bool ok = compareFunctions(ind1, ind2,
+                        bool ok = gNoEval || compareFunctions(ind1, ind2,
                             parser1, optimize_labels[n_optimizes1],
                             parser2, optimize_labels[n_optimizes2]);
                         if(!ok)
@@ -1261,10 +1262,10 @@ int functionInfo(const char* const parserTypeString,
     for(std::size_t i = 0; i < functions.size(); ++i)
         std::cout << "- Function " << i+1 << ": \""
                   << functions[i].mFunctionString << "\"\n";
-    const std::size_t varsAmount = ParserData<Value_t>::gVarValues[0].size();
+    const std::size_t varsAmount = gNoEval ? 0 : ParserData<Value_t>::gVarValues[0].size();
     const std::size_t varValueSetsAmount = ParserData<Value_t>::gVarValues.size();
     std::cout << "- Var string: \"" << gVarString << "\" ("
-              << ParserData<Value_t>::gVarValues[0].size()
+              << (gNoEval ? 0 : ParserData<Value_t>::gVarValues[0].size())
               << (varsAmount == 1 ? " var" : " vars")
               << ") (using " << varValueSetsAmount << " set"
               << (varValueSetsAmount == 1 ? ")\n" : "s)\n");
@@ -1306,7 +1307,7 @@ int functionInfo(const char* const parserTypeString,
         printFunctionTimings(functions);
     }
 
-    if(!evalVarValues.empty())
+    if(!evalVarValues.empty() && !gNoEval)
     {
         evaluateFunctionsAndPrintResult(functions, evalVarValues);
     }
@@ -1367,6 +1368,8 @@ int main(int argc, char* argv[])
         }
         else if(std::strcmp(argv[i], "-noexpr") == 0)
             gPrintByteCodeExpressions = false;
+        else if(std::strcmp(argv[i], "-noeval") == 0)
+            gNoEval = true;
         else if(std::strcmp(argv[i], "-noerr") == 0)
             gIgnoreErrors = true;
         else if(std::strcmp(argv[i], "-only") == 0)
