@@ -2272,6 +2272,11 @@ bool runRegressionTests(unsigned n_threads,
         //fp.PrintByteCode(std::cout);
         if(gVerbosityLevel >= 3)
         {
+#ifdef FUNCTIONPARSER_SUPPORT_DEBUGGING
+            if(gVerbosityLevel >= 4)
+                fp.PrintByteCode(std::cout);
+#endif
+
             Value_t n_testvalues = (paramMax - paramMin) / paramStep;
             bool use_complex_stepping = IsComplexType<Value_t>::value
                                      && fp_imag(paramStep) == Value_t();
@@ -2282,7 +2287,8 @@ bool runRegressionTests(unsigned n_threads,
             }
             out << /*std::right <<*/ std::setw(2)
                 << testData.testName << ": \""
-                << testData.funcString << "\" ("
+                << testData.funcString << "\" (\""
+                << testData.paramString << "\") ("
                 << std::pow(makeLongInteger(n_testvalues),
                             (long)testData.paramAmount)
                 << " param. combinations): " << std::flush;
@@ -2318,11 +2324,20 @@ bool runRegressionTests(unsigned n_threads,
         {
             if(gVerbosityLevel >= 3) out << "Ok." << std::endl;
 
+#ifdef FUNCTIONPARSER_SUPPORT_DEBUGGING
+            if(gVerbosityLevel >= 4)
+                fp.PrintByteCode(std::cout);
+#endif
             fp.Optimize();
-            //fp.PrintByteCode(out);
 
             if(gVerbosityLevel >= 3)
+            {
                 out << "    Optimized: " << std::flush;
+#ifdef FUNCTIONPARSER_SUPPORT_DEBUGGING
+                if(gVerbosityLevel >= 4)
+                    fp.PrintByteCode(std::cout);
+#endif
+            }
 
             thisTestOk =
                 runRegressionTest(fp, testIndex,
@@ -2337,6 +2352,11 @@ bool runRegressionTests(unsigned n_threads,
 
                 for(int j = 0; j < 20; ++j)
                     fp.Optimize();
+
+#ifdef FUNCTIONPARSER_SUPPORT_DEBUGGING
+                if(gVerbosityLevel >= 4)
+                    fp.PrintByteCode(std::cout);
+#endif
 
                 /* Sometimes literals drift when the optimizer is run many
                    times, which can become significant with floats. The only
