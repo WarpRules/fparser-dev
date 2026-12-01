@@ -1031,14 +1031,14 @@ namespace
             return std::make_pair(good, in_line);
         };
 
-        unsigned linenumber = 0;
+        //unsigned linenumber = 0;
         std::string c_code;
         for(;;)
         {
             auto got = getline();
             if(!got.first) break;
             std::string in_line = std::move(got.second);
-            ++linenumber;
+            //++linenumber;
 
             if(in_line.empty()) continue;
             if(in_line.back() == '\\') // Backslash continuation?
@@ -1050,7 +1050,7 @@ namespace
                     got = getline();
                     if(!got.first) break;
                     std::string in_line2 = std::move(got.second);
-                    ++linenumber;
+                    //++linenumber;
                     if(in_line2.empty() || in_line2.back() != '\\')
                     {
                         in_line += std::move(in_line2);
@@ -1320,7 +1320,7 @@ Value_t evaluate_test(unsigned which, const Value_t* vars);
 template<typename Value_t, unsigned type_mask = fp_type_mask<Value_t>::value>
 struct evaluator { };
 )";
-    for(unsigned n=1, m=1; m<=highest_mask; m<<=1, ++n)
+    for(unsigned /*n=1, */m=1; m<=highest_mask; m<<=1/*, ++n*/)
         outStream << R"(
 template<typename Value_t> struct evaluator<Value_t,)" << m << R"(>
     { static Value_t calc(unsigned which, const Value_t* vars); };
