@@ -71,10 +71,6 @@ namespace FPoptimizer_CodeTree
             size_t& stacktop_max);
 
         void SynthesizeByteCode(
-            FPoptimizer_ByteCode::ByteCodeSynth<Value_t>& synth,
-            bool MustPopTemps=true) const;
-
-        size_t SynthCommonSubExpressions(
             FPoptimizer_ByteCode::ByteCodeSynth<Value_t>& synth) const;
 
         void SetParams(const std::vector<CodeTree>& RefParams);

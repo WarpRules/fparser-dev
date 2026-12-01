@@ -148,7 +148,6 @@ FP_MODULES = 	fparser.o \
 		fpoptimizer/opcodename.o \
 		fpoptimizer/bytecodesynth.o \
 		fpoptimizer/transformations.o \
-		fpoptimizer/cse.o \
 		fpoptimizer/debug.o \
 		fpoptimizer/hash.o \
 		$(ADDITIONAL_MODULES)
@@ -292,6 +291,7 @@ FPOPTIMIZER_CC_FILES=\
 	    fpoptimizer/optimize_match.cc \
 	    fpoptimizer/optimize_synth.cc \
 	    fpoptimizer/optimize_debug.cc \
+	    fpoptimizer/optimize_finalpass.hh \
 	    fpoptimizer/hash.cc \
 	    fpoptimizer/makebytecode.cc \
 	    fpoptimizer/readbytecode.cc \
@@ -299,7 +299,6 @@ FPOPTIMIZER_CC_FILES=\
 	    fpoptimizer/valuerange.cc \
 	    fpoptimizer/rangeestimation.cc \
 	    fpoptimizer/transformations.cc \
-	    fpoptimizer/cse.cc \
 	    fpoptimizer/optimize_main.cc
 
 fpoptimizer.cc: fpoptimizer/fpoptimizer_header.txt \

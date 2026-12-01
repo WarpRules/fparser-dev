@@ -55,7 +55,7 @@ namespace
     } SinCosTanData[12] =
     {
         { cTan, cCot, { cSin,cCos, cCsc,cSec } },
-        { cCot, cCot, { cCos,cSin, cSec,cCsc } },
+        { cCot, cTan, { cCos,cSin, cSec,cCsc } },
         // tan(x) = 1/cot(x)
         //        = sin(x) / cos(x)
         //        = sin(x) * sec(x)
@@ -77,31 +77,6 @@ namespace
         { cNop, cSinh, { cNop, cTanh, cCosh,cNop } },
         { cNop, cCosh, { cTanh,cSinh, cNop,cNop } }
     };
-    /*
-    TODO:
-    If we need to synthesize two of these three groups for the same parameter:
-      cSin cCsc
-      cCos cSec
-      cTan cCot
-    we can instead use cSinCos.
-
-    After cSinCos,
-          if we needed Sin, all done.
-          if we needed Cos, all done.
-          if we needed Tan,
-             - If there is no need for Sin,Cos,Csc,Sec, we do cDiv.
-             - If there is no need for     Cos,    Sec, we do cDup and cDiv.
-             - If there is no need for Sin,    Csc,     we use SinCosTanDataType
-          if we needed Cot,
-             - If there is no need for Sin,Cos,Csc,Sec, we do cRDiv.
-             - If there is no need for     Cos,    Sec, we do cDup and cRDiv.
-             - If there is no need for Sin,    Csc,     we use SinCosTanDataType
-          If we need Csc, we take TODO
-          If we need Sec, we take TODO
-          if we need Tan, we add cDiv.
-          if we need Cot, we take [2]/[1]
-
-    */
 }
 
 namespace FPoptimizer_CodeTree
@@ -141,7 +116,7 @@ namespace FPoptimizer_CodeTree
         FPoptimizer_ByteCode::ByteCodeSynth<Value_t> synth;
 
         /* Then synthesize the actual expression */
-        SynthesizeByteCode(synth, false);
+        SynthesizeByteCode(synth);
         /* The "false" parameters tells SynthesizeByteCode
          * that at the outermost synthesizing level, it does
          * not matter if leftover temps are left in the stack.
@@ -151,8 +126,7 @@ namespace FPoptimizer_CodeTree
 
     template<typename Value_t>
     void CodeTree<Value_t>::SynthesizeByteCode(
-        FPoptimizer_ByteCode::ByteCodeSynth<Value_t>& synth,
-        bool MustPopTemps) const
+        FPoptimizer_ByteCode::ByteCodeSynth<Value_t>& synth) const
     {
         // If the synth can already locate our operand in the stack,
         // never mind synthesizing it again, just dup it.
@@ -269,8 +243,6 @@ namespace FPoptimizer_CodeTree
                 return;
             }
         }
-
-        size_t n_subexpressions_synthesized = SynthCommonSubExpressions(synth);
 
         switch(GetOpcode())
         {
@@ -455,13 +427,6 @@ namespace FPoptimizer_CodeTree
 
         // Tell the synthesizer which tree was just produced in the stack
         synth.StackTopIs(*this);
-
-        // If we added subexpressions, peel them off the stack now
-        if(MustPopTemps && n_subexpressions_synthesized > 0)
-        {
-            size_t top = synth.GetStackTop();
-            synth.DoPopNMov(top-1-n_subexpressions_synthesized, top-1);
-        }
     }
 }
 

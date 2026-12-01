@@ -5,6 +5,10 @@
 #include "codetree.hh"
 #include "optimize.hh"
 
+#include "optimize_finalpass.hh"
+
+#include <cassert>
+
 #ifdef FP_SUPPORT_OPTIMIZER
 
 template<typename Value_t>
@@ -12,6 +16,9 @@ void FunctionParserBase<Value_t>::Optimize()
 {
     using namespace FPoptimizer_CodeTree;
 
+    //std::cerr << "INPUT:\n"; PrintByteCode(std::cerr); std::flush(std::cerr);
+
+#if 1
     CopyOnWrite();
 
     //PrintByteCode(std::cout);
@@ -34,11 +41,32 @@ void FunctionParserBase<Value_t>::Optimize()
     std::vector<Value_t> immed;
     size_t stacktop_max = 0;
     tree.SynthesizeByteCode(byteCode, immed, stacktop_max);
+#else
+    std::vector<unsigned> byteCode = mData->mByteCode;
+    std::vector<Value_t> immed = mData->mImmed;
+    std::size_t stacktop_max = 999;
+#endif
 
     /*std::cout << std::flush;
     std::cerr << std::flush;
     fprintf(stderr, "Estimated stacktop %u\n", (unsigned)stacktop_max);
     fflush(stderr);*/
+
+#if 1
+    //std::cerr << "GOT THIS:\n";
+    //mData->mByteCode = byteCode; mData->mImmed = immed; PrintByteCode(std::cerr); std::flush(std::cerr);
+    stacktop_max = PostProcess(byteCode, immed,
+        [&](std::size_t funcno)
+        {
+            assert(funcno < mData->mFuncPtrs.size());
+            return mData->mFuncPtrs[funcno].mNumParams;
+        },
+        [&](std::size_t funcno)
+        {
+            assert(funcno < mData->mFuncParsers.size());
+            return mData->mFuncParsers[funcno].mNumParams;
+        });
+#endif
 
     if(mData->mStackSize != stacktop_max)
     {
