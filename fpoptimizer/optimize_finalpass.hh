@@ -22,28 +22,17 @@ namespace FUNCTIONPARSERTYPES
 
         struct OpInfo
         {
-            int nparams;
-            int nresults;
-            unsigned flags;
-            unsigned reverse_op;
+            signed char nparams;
+            unsigned nresults : 2;
+            OpFlags  flags    : 3;
+            unsigned len      : 3;
+            unsigned reverse_op: 16;
         };
 
         constexpr unsigned InternalOpBase = 0x7FFF0000u;
         constexpr unsigned OpPhi          = InternalOpBase + 0;
         constexpr unsigned OpProj0        = InternalOpBase + 1;
         constexpr unsigned OpProj1        = InternalOpBase + 2;
-
-        static constexpr std::array<int, cImmed> FuncArity =
-        {{
-#define o(code, funcname, nparams, options) nparams,
-            FUNCTIONPARSER_LIST_FUNCTION_OPCODES(o)
-#undef o
-        }};
-
-        inline constexpr bool isInternalOp(unsigned op)
-        {
-            return op >= InternalOpBase;
-        }
 
         inline constexpr bool isVarOp(unsigned op)
         {
@@ -57,68 +46,39 @@ namespace FUNCTIONPARSERTYPES
 
         constexpr OpInfo getOpInfo(unsigned op)
         {
-            if(isLeafOp(op))
-            {
-                return { 0, 1, FlagNone, op };
-            }
-            if(op < cImmed)
-            {
-                unsigned flags = (op == cHypot || op == cMax || op == cMin)
-                                 ? FlagCommutative : FlagNone;
-                return { FuncArity[op], (op == cIf ? 0 : 1), flags, op };
-            }
             switch(op)
             {
-                case cJump: case cNop: case cAbsIf:
-                    return { (op == cAbsIf ? 1 : 0), 0, FlagNone, op };
-                case cNeg: case cNot: case cNotNot: case cDeg: case cRad:
-                case cAbsNot: case cAbsNotNot: case cInv: case cSqr: case cRSqrt:
-                    return { 1, 1, FlagNone, op };
-                case cSinCos: case cSinhCosh:
-                    return { 1, 2, FlagNone, op };
+                #define o(c, funcname, nparams, options) case c: return { (signed char)(op==cIf ? 1 : nparams), (op!=cIf), \
+                                                                          (op==cHypot||op==cMax||op==cMin) \
+                                                                             ? FlagCommutative \
+                                                                             : FlagNone, \
+                                                                          (op==cIf ? 3u : 1u), op };
+                FUNCTIONPARSER_LIST_FUNCTION_OPCODES(o)
+                #undef o
+                case cAbsIf: return getOpInfo(cIf);
+                case cJump:                                      return { 0, 0, FlagNone, 3, op };
+                case cNeg: case cNot: case cNotNot:
+                case cDeg: case cRad: case cSqr: case cRSqrt:
+                case cAbsNot: case cAbsNotNot: case cInv:        return { 1, 1, FlagNone, 1, op };
+                case cSinCos: case cSinhCosh:                    return { 1, 2, FlagNone, 1, op };
                 case cAdd: case cMul: case cEqual: case cNEqual:
-                case cAnd: case cOr: case cAbsAnd: case cAbsOr:
-                    return { 2, 1, FlagCommutative, op };
-                case cSub:
-                    return { 2, 1, FlagReversible, cRSub };
-                case cRSub:
-                    return { 2, 1, FlagReversible, cSub };
-                case cDiv:
-                    return { 2, 1, FlagReversible, cRDiv };
-                case cRDiv:
-                    return { 2, 1, FlagReversible, cDiv };
-                case cLess:
-                    return { 2, 1, FlagReversible, cGreater };
-                case cGreater:
-                    return { 2, 1, FlagReversible, cLess };
-                case cLessOrEq:
-                    return { 2, 1, FlagReversible, cGreaterOrEq };
-                case cGreaterOrEq:
-                    return { 2, 1, FlagReversible, cLessOrEq };
-                case cMod: case cLog2by:
-                    return { 2, 1, FlagNone, op };
-                case cFma: case cFms:
-                    return { 3, 1, FlagNone, op };
-                case cFmma: case cFmms:
-                    return { 4, 1, FlagNone, op };
-                case cFCall: case cPCall:
-                    return { -1, 1, FlagSideEffect, op };
-                default:
-                    return { 0, 0, FlagNone, op };
+                case cAnd: case cOr: case cAbsAnd: case cAbsOr:  return { 2, 1, FlagCommutative, 1, op };
+                case cSub:                                       return { 2, 1, FlagReversible, 1, cRSub };
+                case cRSub:                                      return { 2, 1, FlagReversible, 1, cSub };
+                case cDiv:                                       return { 2, 1, FlagReversible, 1, cRDiv };
+                case cRDiv:                                      return { 2, 1, FlagReversible, 1, cDiv };
+                case cLess:                                      return { 2, 1, FlagReversible, 1, cGreater };
+                case cGreater:                                   return { 2, 1, FlagReversible, 1, cLess };
+                case cLessOrEq:                                  return { 2, 1, FlagReversible, 1, cGreaterOrEq };
+                case cGreaterOrEq:                               return { 2, 1, FlagReversible, 1, cLessOrEq };
+                case cMod: case cLog2by:                         return { 2, 1, FlagNone, 1, op };
+                case cFma: case cFms:                            return { 3, 1, FlagNone, 1, op };
+                case cFmma: case cFmms:                          return { 4, 1, FlagNone, 1, op };
+                case cFCall: case cPCall:                        return { -1, 1, FlagSideEffect, 2, op };
+                case cFetch:                                     return { 0, 0, FlagNone, 2, op };
+                case cPopNMov:                                   return { 0, 0, FlagNone, 3, op };
+                default:                                         return { 0, 0, FlagNone, 1, op };
             }
-        }
-
-        constexpr unsigned opcodeByteLen(unsigned op)
-        {
-            if(op == cIf || op == cAbsIf || op == cJump || op == cPopNMov)
-            {
-                return 3;
-            }
-            if(op == cFetch || op == cFCall || op == cPCall)
-            {
-                return 2;
-            }
-            return 1;
         }
 
         struct Node
@@ -155,10 +115,7 @@ namespace FUNCTIONPARSERTYPES
             unsigned extra;
             std::vector<int> args;
 
-            bool operator==(const ExprKey& o) const
-            {
-                return op == o.op && extra == o.extra && args == o.args;
-            }
+            bool operator==(const ExprKey& o) const = default;
         };
 
         struct ExprKeyHash
@@ -202,7 +159,7 @@ static std::size_t PostProcess(std::vector<unsigned>& bytecode, std::vector<Valu
     for(std::size_t ip = 0; ip < bytecode.size(); )
     {
         unsigned op = bytecode[ip];
-        unsigned len = opcodeByteLen(op);
+        unsigned len = getOpInfo(op).len;
         if(op == cIf || op == cAbsIf || op == cJump)
         {
             std::size_t target = std::size_t(bytecode[ip + 1]) + 1;
@@ -248,7 +205,7 @@ static std::size_t PostProcess(std::vector<unsigned>& bytecode, std::vector<Valu
         while(ip < blocks[b].end_ip)
         {
             last_ip = ip;
-            ip += opcodeByteLen(bytecode[ip]);
+            ip += getOpInfo(bytecode[ip]).len;
         }
         unsigned last_op = bytecode[last_ip];
         if(last_op == cJump)
@@ -379,7 +336,7 @@ static std::size_t PostProcess(std::vector<unsigned>& bytecode, std::vector<Valu
         for(std::size_t ip = blocks[b].start_ip; ip < blocks[b].end_ip; )
         {
             unsigned op = bytecode[ip];
-            unsigned len = opcodeByteLen(op);
+            unsigned len = getOpInfo(op).len;
 
             if(op == cNop || op == cJump)
             {
@@ -623,30 +580,12 @@ static std::size_t PostProcess(std::vector<unsigned>& bytecode, std::vector<Valu
                 {
                     continue;
                 }
-                if(op == cSin || op == cSinh)
-                {
-                    nodes[id].replace_with = s_node;
-                }
-                else if(op == cCos || op == cCosh)
-                {
-                    nodes[id].replace_with = c_node;
-                }
-                else if(op == cCsc)
-                {
-                    nodes[id].replace_with = makeNode(cInv, 0, blk, { s_node });
-                }
-                else if(op == cSec)
-                {
-                    nodes[id].replace_with = makeNode(cInv, 0, blk, { c_node });
-                }
-                else if(op == cTan || op == cTanh)
-                {
-                    nodes[id].replace_with = makeNode(cDiv, 0, blk, { s_node, c_node });
-                }
-                else if(op == cCot)
-                {
-                    nodes[id].replace_with = makeNode(cDiv, 0, blk, { c_node, s_node });
-                }
+                if(op == cSin || op == cSinh)      nodes[id].replace_with = s_node;
+                else if(op == cCos || op == cCosh) nodes[id].replace_with = c_node;
+                else if(op == cCsc)                nodes[id].replace_with = makeNode(cInv, 0, blk, { s_node });
+                else if(op == cSec)                nodes[id].replace_with = makeNode(cInv, 0, blk, { c_node });
+                else if(op == cTan || op == cTanh) nodes[id].replace_with = makeNode(cDiv, 0, blk, { s_node, c_node });
+                else if(op == cCot)                nodes[id].replace_with = makeNode(cDiv, 0, blk, { c_node, s_node });
                 changed = true;
             }
         }
@@ -1130,7 +1069,7 @@ static std::size_t PostProcess(std::vector<unsigned>& bytecode, std::vector<Valu
         }
 
         unsigned op = bytecode[ip];
-        unsigned len = opcodeByteLen(op);
+        unsigned len = getOpInfo(op).len;
 
         if(op == cNop)
         {
