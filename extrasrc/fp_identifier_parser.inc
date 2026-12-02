@@ -62,7 +62,8 @@ to be modified by hand.
     auto tp_msb  = [&](unsigned x) { return bsr(~x); };
     auto tp_len  = [&](unsigned x) { return 7-tp_msb(x); };
 #endif
-    while(nameLength < maximumNameLength) [[likely]]
+    bool first = true;
+    for(; nameLength < maximumNameLength; first=false) [[likely]]
     {
         unsigned byte = uptr[nameLength];
         unsigned len = tp_len(byte);
@@ -92,6 +93,7 @@ to be modified by hand.
             }
             else [[likely]] // 00-3F
             {
+                if(first) [[unlikely]] break;
                 if(sizeof(unsigned long) == 8)
                 {
                     // Valid bitmask for 00..1F: 00000000000000000000000000000000
@@ -164,7 +166,7 @@ to be modified by hand.
                 m = (l+r) >> 1;
             }
             if((be >= invalid_ranges[l][0] && be <= invalid_ranges[l][1])
-            || ((be & 0x00808080) & 0x00C0C0C0)) [[unlikely]]
+            || ((be ^ 0x00808080) & 0x00C0C0C0)) [[unlikely]]
                 break;
             nameLength += len;
         }
