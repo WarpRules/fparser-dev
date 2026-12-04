@@ -817,6 +817,8 @@ public:
         else if_const(fp_const_log2inv<Value_t>())
         else if_const(fp_const_log10<Value_t>())
         else if_const(fp_const_log10inv<Value_t>())
+        else if_const(fp_const_log10_2<Value_t>())
+        else if_const(fp_const_log10_2_inv<Value_t>())
         else if_const(fp_const_rad_to_deg<Value_t>())
         else if_const(fp_const_deg_to_rad<Value_t>())
         #undef if_const
@@ -1703,6 +1705,10 @@ static int yylex(YYSTYPE* lval)
             if(IdBuf == "CONSTANT_TWOPI") { lval->num.real = FUNCTIONPARSERTYPES::fp_const_twopi<double>(); return NUMERIC_CONSTANT; }
             if(IdBuf == "CONSTANT_L2I") { lval->num.real = FUNCTIONPARSERTYPES::fp_const_log2inv<double>(); return NUMERIC_CONSTANT; }
             if(IdBuf == "CONSTANT_L10I") { lval->num.real = FUNCTIONPARSERTYPES::fp_const_log10inv<double>(); return NUMERIC_CONSTANT; }
+            if(IdBuf == "CONSTANT_L10B"
+            || IdBuf == "CONSTANT_LB10I") { lval->num.real = FUNCTIONPARSERTYPES::fp_const_log10_2<double>(); return NUMERIC_CONSTANT; }
+            if(IdBuf == "CONSTANT_L10BI"
+            || IdBuf == "CONSTANT_LB10") { lval->num.real = FUNCTIONPARSERTYPES::fp_const_log10_2_inv<double>(); return NUMERIC_CONSTANT; }
             if(IdBuf == "CONSTANT_L2") { lval->num.real = FUNCTIONPARSERTYPES::fp_const_log2<double>(); return NUMERIC_CONSTANT; }
             if(IdBuf == "CONSTANT_L10") { lval->num.real = FUNCTIONPARSERTYPES::fp_const_log10<double>(); return NUMERIC_CONSTANT; }
 

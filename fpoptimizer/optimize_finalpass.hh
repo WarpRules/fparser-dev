@@ -254,7 +254,7 @@ static std::size_t PostProcess(std::vector<unsigned>& bytecode, std::vector<Valu
     // 2. Symbolic Execution into SSA DAG
     // -----------------------------------------------------------------
     std::vector<Node> nodes;
-    auto makeNode = [&](unsigned op, unsigned extra, int blk, std::vector<int> args, bool side_eff = false) -> int
+    auto makeNode = [&](unsigned op, unsigned extra, int blk, std::vector<int>&& args, bool side_eff = false) -> int
     {
         int id = int(nodes.size());
         nodes.push_back(Node{ op, extra, blk, std::move(args), side_eff, false, -1 });

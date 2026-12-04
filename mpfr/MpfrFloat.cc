@@ -46,8 +46,10 @@ class MpfrFloat::MpfrFloatDataContainer
     std::shared_ptr<MpfrFloatData> mConst_e;
     std::shared_ptr<MpfrFloatData> mConst_log2;
     std::shared_ptr<MpfrFloatData> mConst_log10;
+    std::shared_ptr<MpfrFloatData> mConst_log10_2;
     std::shared_ptr<MpfrFloatData> mConst_log2inv;
     std::shared_ptr<MpfrFloatData> mConst_log10inv;
+    std::shared_ptr<MpfrFloatData> mConst_log10_2_inv;
     std::shared_ptr<MpfrFloatData> mConst_epsilon;
 
 #ifdef THREAD_SAFETY
@@ -138,13 +140,15 @@ class MpfrFloat::MpfrFloatDataContainer
                     /* Release the constants so that they will be recalculated
                      * under locking contexts.
                      */
-                    if(mConst_pi)      { safely_deallocate(mConst_pi); }
-                    if(mConst_e)       { safely_deallocate(mConst_e); }
-                    if(mConst_log2)    { safely_deallocate(mConst_log2); }
-                    if(mConst_log10)   { safely_deallocate(mConst_log10); }
-                    if(mConst_log2inv) { safely_deallocate(mConst_log2inv); }
-                    if(mConst_log10inv){ safely_deallocate(mConst_log10inv); }
-                    if(mConst_epsilon) { safely_deallocate(mConst_epsilon); }
+                    if(mConst_pi)          { safely_deallocate(mConst_pi); }
+                    if(mConst_e)           { safely_deallocate(mConst_e); }
+                    if(mConst_log2)        { safely_deallocate(mConst_log2); }
+                    if(mConst_log10)       { safely_deallocate(mConst_log10); }
+                    if(mConst_log10_2)     { safely_deallocate(mConst_log10_2); }
+                    if(mConst_log2inv)     { safely_deallocate(mConst_log2inv); }
+                    if(mConst_log10inv)    { safely_deallocate(mConst_log10inv); }
+                    if(mConst_log10_2_inv) { safely_deallocate(mConst_log10_2_inv); }
+                    if(mConst_epsilon)     { safely_deallocate(mConst_epsilon); }
                 }
                 else
 #endif
@@ -170,6 +174,10 @@ class MpfrFloat::MpfrFloatDataContainer
                     {
                         recalculate_log10(*mConst_log10);
                     }
+                    if(mConst_log10_2)
+                    {
+                        recalculate_log10_2(*mConst_log10_2);
+                    }
                     if(mConst_log2inv)
                     {
                         recalculate_log2inv(*mConst_log2inv);
@@ -177,6 +185,10 @@ class MpfrFloat::MpfrFloatDataContainer
                     if(mConst_log10inv)
                     {
                         recalculate_log10inv(*mConst_log10inv);
+                    }
+                    if(mConst_log10_2_inv)
+                    {
+                        recalculate_log10_2_inv(*mConst_log10_2_inv);
                     }
                     if(mConst_epsilon)
                     {
@@ -225,6 +237,13 @@ class MpfrFloat::MpfrFloatDataContainer
         });
     }
 
+    std::shared_ptr<MpfrFloatData> const_log10_2()
+    {
+        return make_const(mConst_log10_2, [this](MpfrFloatData& data){
+            recalculate_log10_2(data);
+        });
+    }
+
     std::shared_ptr<MpfrFloatData> const_log2inv()
     {
         return make_const(mConst_log2inv, [this](MpfrFloatData& data){
@@ -236,6 +255,13 @@ class MpfrFloat::MpfrFloatDataContainer
     {
         return make_const(mConst_log10inv, [this](MpfrFloatData& data){
             recalculate_log10inv(data);
+        });
+    }
+
+    std::shared_ptr<MpfrFloatData> const_log10_2_inv()
+    {
+        return make_const(mConst_log10_2_inv, [this](MpfrFloatData& data){
+            recalculate_log10_2_inv(data);
         });
     }
 
@@ -270,6 +296,12 @@ private:
         mpfr_log(data.mFloat, data.mFloat, mpfr_rnd_t::MPFR_RNDN);
     }
 
+    void recalculate_log10_2(MpfrFloatData& data)
+    {
+        mpfr_set_ui(data.mFloat, 2ul, mpfr_rnd_t::MPFR_RNDN);
+        mpfr_log10(data.mFloat, data.mFloat, mpfr_rnd_t::MPFR_RNDN);
+    }
+
     void recalculate_log2inv(MpfrFloatData& data)
     {
         mpfr_set_ui(data.mFloat, 1ul, mpfr_rnd_t::MPFR_RNDN);
@@ -279,6 +311,11 @@ private:
     void recalculate_log10inv(MpfrFloatData& data)
     {
         mpfr_log10(data.mFloat, const_e()->mFloat, mpfr_rnd_t::MPFR_RNDN);
+    }
+
+    void recalculate_log10_2_inv(MpfrFloatData& data)
+    {
+        mpfr_div(data.mFloat, const_log10()->mFloat, const_log2()->mFloat, mpfr_rnd_t::MPFR_RNDN);
     }
 
     void recalculateEpsilon(MpfrFloatData& data)
@@ -1250,6 +1287,11 @@ MpfrFloat MpfrFloat::const_log10()
     return mpfrFloatDataContainer().const_log10();
 }
 
+MpfrFloat MpfrFloat::const_log10_2()
+{
+    return mpfrFloatDataContainer().const_log10_2();
+}
+
 MpfrFloat MpfrFloat::const_log2inv()
 {
     return mpfrFloatDataContainer().const_log2inv();
@@ -1258,6 +1300,11 @@ MpfrFloat MpfrFloat::const_log2inv()
 MpfrFloat MpfrFloat::const_log10inv()
 {
     return mpfrFloatDataContainer().const_log10inv();
+}
+
+MpfrFloat MpfrFloat::const_log10_2_inv()
+{
+    return mpfrFloatDataContainer().const_log10_2_inv();
 }
 
 MpfrFloat MpfrFloat::someEpsilon()

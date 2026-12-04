@@ -1158,7 +1158,9 @@ cIf [x y@L 1] -> cOr (cNot[x]) y
 #@F cLog   [x] -> cMul (cLog2[x]) CONSTANT_L2
 #@F cLog10 [x] -> cMul (cLog2[x]) CONSTANT_L10B
 #@F cExp   [x] -> cExp2 [(cMul CONSTANT_L2I x)]
+
 #@F cMul (cLog2by [x y]) <1>    ->  cLog2by [x (cMul y <1>)]
+
 @F cAsin  [x] -> cAtan2 x (cSqrt (cSub 1 (cSqr x)))
 @F cAcos  [x] -> cAtan2 (cSqrt (cSub 1 (cSqr x))) x
 @F cSinh  [x] -> cMul 0.5 (cSub (cExp[x]) (cInv (cExp[x])))

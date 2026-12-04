@@ -590,6 +590,28 @@ namespace FUNCTIONPARSERTYPES
     template<>
     inline MpfrFloat fp_const_log10<MpfrFloat>() { return MpfrFloat::const_log10(); }
   #endif
+#line 1 "extrasrc/functions/const_log10_2.hh"
+    template<typename Value_t>
+    inline Value_t fp_const_log10_2() // CONSTANT_L10B, CONSTANT_LB10I
+    {
+        return Value_t(0.301029995663981195213738894724493026768189881462108541310427L);
+    }
+
+  #ifdef FP_SUPPORT_MPFR_FLOAT_TYPE
+    template<>
+    inline MpfrFloat fp_const_log10_2<MpfrFloat>() { return MpfrFloat::const_log10_2(); }
+  #endif
+#line 1 "extrasrc/functions/const_log10_2_inv.hh"
+    template<typename Value_t>
+    inline Value_t fp_const_log10_2_inv() // CONSTANT_L10BI, CONSTANT_LB10
+    {
+        return Value_t(3.321928094887362347870319429489390175864831393024580612054755L);
+    }
+
+  #ifdef FP_SUPPORT_MPFR_FLOAT_TYPE
+    template<>
+    inline MpfrFloat fp_const_log10_2_inv<MpfrFloat>() { return MpfrFloat::const_log10_2_inv(); }
+  #endif
 #line 1 "extrasrc/functions/const_log10inv.hh"
     template<typename Value_t>
     inline Value_t fp_const_log10inv() // CONSTANT_L10I, CONSTANT_L10E
@@ -1859,7 +1881,7 @@ template<> inline int fp_value_precision_decimal_digits<MpfrFloat>()
     template<typename T>
     struct IsComplexType<std::complex<T> >: public std::true_type { };
   #endif
-#line 1863 "extrasrc/fpaux.hh"
+#line 1885 "extrasrc/fpaux.hh"
 //$PLACEMENT_END
 
 } // namespace FUNCTIONPARSERTYPES
