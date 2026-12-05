@@ -1603,73 +1603,105 @@ inline void FunctionParserBase<Value_t>::CompilePowi(long abs_int_exponent)
 template<typename Value_t>
 inline bool FunctionParserBase<Value_t>::TryCompilePowi(Value_t original_immed)
 {
-    Value_t changed_immed = original_immed;
-    for(int sqrt_count=0; /**/; ++sqrt_count)
+    struct {
+        bool     found;
+        OPCODE   op;
+        unsigned count;
+        long     int_exponent;
+    } info{};
+    auto tryExponent = [&](const Value_t& val, OPCODE opcode, unsigned count)
     {
-        long int_exponent = makeLongInteger(changed_immed);
-        if(isLongInteger(changed_immed) &&
-           IsEligibleIntPowiExponent(int_exponent))
+        if(long exp = makeLongInteger(val);
+           val == Value_t(exp) && IsEligibleIntPowiExponent(exp))
         {
-            long abs_int_exponent = int_exponent;
-            if(abs_int_exponent < 0)
-                abs_int_exponent = -abs_int_exponent;
-
-            FP_TRACE_BYTECODE_RETRACT();
-            mData->mImmed.pop_back(); mData->mByteCode.pop_back();
-            --mStackPtr;
-            // ^Though the above is accounted for by the procedure
-            // that generates cPow, we need it for correct cFetch
-            // indexes in CompilePowi().
-
-            while(sqrt_count > 0)
-            {
-                int opcode = cSqrt;
-                if(sqrt_count == 1 && int_exponent < 0)
-                {
-                    opcode = cRSqrt;
-                    int_exponent = -int_exponent;
-                }
-                FP_TRACE_BYTECODE_ADD(opcode);
-                mData->mByteCode.push_back(opcode);
-                --sqrt_count;
-            }
-            if((abs_int_exponent & 1) == 0)
-            {
-                // This special rule fixes the optimization
-                // shortcoming of (-x)^2 with minimal overhead.
-                AddFunctionOpcode(cSqr);
-                abs_int_exponent >>= 1;
-            }
-            CompilePowi(abs_int_exponent);
-            if(int_exponent < 0)
-            {
-                FP_TRACE_BYTECODE_ADD(cInv);
-                mData->mByteCode.push_back(cInv);
-            }
-            ++mStackPtr; // Needed because cPow adding will assume this.
-            return true;
+            info = {true, opcode, count, exp};
         }
-        if(sqrt_count >= 4) break;
-        changed_immed += changed_immed;
+    };
+
+    // 1. Plain integer: x^n
+    tryExponent(original_immed, cNop, 0);
+
+    // 2. Cube root: x^(n/3)
+    // 3. Repeated square roots: x^(n / 2^k) for 1 <= k <= 4
+    if(!info.found)
+    {
+        Value_t scaled = original_immed;
+        for(unsigned k = 1; k <= 4; ++k)
+        {
+            scaled += scaled;
+            if(k == 1)
+            {
+                tryExponent(scaled + original_immed, cCbrt, 1);
+                if(info.found) break;
+            }
+            tryExponent(scaled, cSqrt, k);
+            if(info.found) break;
+        }
     }
 
-    // When we don't know whether x >= 0, we still know that
-    // x^y can be safely converted into exp(y * log(x))
-    // when y is _not_ integer, because we know that x >= 0.
-    // Otherwise either expression will give a NaN.
-    if(/*!isInteger(original_immed) ||*/
-       IsNeverNegativeValueOpcode(mData->mByteCode[mData->mByteCode.size()-2]))
+    if(info.found)
+    {
+        FP_TRACE_BYTECODE_RETRACT();
+        mData->mImmed.pop_back();
+        mData->mByteCode.pop_back();
+        --mStackPtr;
+        // ^Though the above is accounted for by the procedure
+        // that generates cPow, we need it for correct cFetch
+        // indexes in CompilePowi().
+        long abs_int_exponent = std::abs(info.int_exponent);
+        for(; info.count > 0; --info.count)
+        {
+            OPCODE opcode = info.op;
+            if(info.op == cSqrt && info.count == 1 && info.int_exponent < 0)
+            {
+                opcode = cRSqrt;
+                info.int_exponent = -info.int_exponent;
+            }
+            FP_TRACE_BYTECODE_ADD(opcode);
+            mData->mByteCode.push_back(opcode);
+        }
+        if((abs_int_exponent & 1) == 0)
+        {
+            // This special rule fixes the optimization
+            // shortcoming of (-x)^2 with minimal overhead.
+            AddFunctionOpcode(cSqr); // does trace
+            abs_int_exponent >>= 1;
+        }
+        CompilePowi(abs_int_exponent);
+        if(info.int_exponent < 0)
+        {
+            FP_TRACE_BYTECODE_ADD(cInv);
+            mData->mByteCode.push_back(cInv);
+        }
+        ++mStackPtr; // Needed because cPow adding will assume this.
+        return true;
+    }
+
+    // 4. Fallback for guaranteed non-negative base: x^n = exp2(log2(x) * n)
+    //    When we don't know whether x >= 0, we still know that
+    //    x^y can be safely converted into exp(y * log(x))
+    //    when y is _not_ integer, because we know that x >= 0.
+    //    Otherwise either expression will give a NaN.
+    if(IsNeverNegativeValueOpcode(mData->mByteCode[mData->mByteCode.size()-2]))
     {
         FP_TRACE_BYTECODE_RETRACT();
         mData->mImmed.pop_back();
         mData->mByteCode.pop_back();
         //--mStackPtr; - accounted for by the procedure that generates cPow
-        AddFunctionOpcode(cLog);
-        AddImmedOpcode(original_immed);
-        //incStackPtr(); - this and the next are redundant because...
-        AddFunctionOpcode(cMul);
-        //--mStackPtr;    - ...because the cImmed was popped earlier.
-        AddFunctionOpcode(cExp);
+        if(true)
+        {
+            AddImmedOpcode(original_immed); // does trace
+            incStackPtr();
+            AddFunctionOpcode(cLog2by); // does trace
+            AddFunctionOpcode(cExp2); // does trace
+        }
+        else
+        {
+            AddFunctionOpcode(cLog); // does trace
+            AddImmedOpcode(original_immed); // does trace
+            AddFunctionOpcode(cMul); // does trace
+            AddFunctionOpcode(cExp); // does trace
+        }
         return true;
     }
     return false;
