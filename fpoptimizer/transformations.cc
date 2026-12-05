@@ -4,7 +4,9 @@
 
 #include "bytecodesynth.hh"
 #include "rangeestimation.hh"
+#include "constantfolding.hh"
 #include "optimize.hh" // For DEBUG_SUBSTITUTIONS
+#include "opcodename.hh"
 
 using namespace FUNCTIONPARSERTYPES;
 //using namespace FPoptimizer_Grammar;
@@ -849,50 +851,45 @@ namespace FPoptimizer_CodeTree
                         // Convert into cExp or Exp2.
                         //    x^y = exp(log(x) * y) =
                         //    Can only be done when x is positive, though.
-                        if(prefer_base2)
+                        Value_t log2mulvalue = fp_log2( p0.GetImmed() );
+                        Value_t logmulvalue  = fp_log( p0.GetImmed() );
+                        if(fp_equal(log2mulvalue, Value_t(1)))
                         {
-                            Value_t mulvalue = fp_log2( p0.GetImmed() );
-                            if(fp_equal(mulvalue, Value_t(1)))
-                            {
-                                // exp2(1)^x becomes exp2(x)
-                                DelParam(0);
-                            }
-                            else
-                            {
-                                // exp2(4)^x becomes exp2(4*x)
-                                CodeTree<Value_t> exponent;
-                                exponent.SetOpcode(cMul);
-                                exponent.AddParam( CodeTreeImmed<Value_t>( mulvalue ) );
-                                exponent.AddParam(p1);
-                                exponent.Rehash();
-                                SetParamMove(0, exponent);
-                                DelParam(1);
-                            }
+                            // exp2(1)^x becomes exp2(x)
+                            DelParam(0);
                             SetOpcode(cExp2);
-                            changed = true;
+                        }
+                        else if(fp_equal(logmulvalue, Value_t(1)))
+                        {
+                            // exp(1)^x becomes exp(x)
+                            DelParam(0);
+                            SetOpcode(cExp);
+                        }
+                        else if(prefer_base2)
+                        {
+                            // exp2(4)^x becomes exp2(4*x)
+                            CodeTree<Value_t> exponent;
+                            exponent.SetOpcode(cMul);
+                            exponent.AddParam( CodeTreeImmed<Value_t>( log2mulvalue ) );
+                            exponent.AddParam(p1);
+                            exponent.Rehash(); // Also invokes constantfolding
+                            SetParamMove(0, exponent);
+                            DelParam(1);
+                            SetOpcode(cExp2);
                         }
                         else
                         {
-                            Value_t mulvalue = fp_log( p0.GetImmed() );
-                            if(fp_equal(mulvalue, Value_t(1)))
-                            {
-                                // exp(1)^x becomes exp(x)
-                                DelParam(0);
-                            }
-                            else
-                            {
-                                // exp(4)^x becomes exp(4*x)
-                                CodeTree<Value_t> exponent;
-                                exponent.SetOpcode(cMul);
-                                exponent.AddParam( CodeTreeImmed<Value_t>( mulvalue ) );
-                                exponent.AddParam(p1);
-                                exponent.Rehash();
-                                SetParamMove(0, exponent);
-                                DelParam(1);
-                            }
+                            // exp(4)^x becomes exp(4*x)
+                            CodeTree<Value_t> exponent;
+                            exponent.SetOpcode(cMul);
+                            exponent.AddParam( CodeTreeImmed<Value_t>( logmulvalue ) );
+                            exponent.AddParam(p1);
+                            exponent.Rehash(); // Also invokes constantfolding
+                            SetParamMove(0, exponent);
+                            DelParam(1);
                             SetOpcode(cExp);
-                            changed = true;
                         }
+                        changed = true;
                     }
                     else if(GetPositivityInfo(p0) == IsAlways)
                     {
@@ -944,7 +941,57 @@ namespace FPoptimizer_CodeTree
                 }
                 break;
             }
-
+            // change exp(x) -> exp2(x / log(2))
+            //    IF prefer_base2  OR x is a mul-group with log(2) in it
+            //    UNLESS x is a simple expression
+            // change exp2(x) -> exp(x * log(2))
+            //    IF !prefer_base2  OR x is a mul-group with 1/log(2) in it
+            //    UNLESS x is a simple expression
+            case cExp:
+            case cExp2:
+            {
+                CodeTree<Value_t>& p0 = GetParam(0);
+                OPCODE other_token = cExp;
+                Value_t mul = fp_const_log2<Value_t>(), div = fp_const_log2inv<Value_t>();
+                bool want_swap = !prefer_base2;
+                if(GetOpcode()==cExp) { other_token = cExp2; std::swap(mul, div); want_swap = !want_swap; }
+                if(p0.GetOpcode() == cMul)
+                {
+                    unsigned immed = 0;
+                    for(auto& p: p0.GetParams())
+                    {
+                        /*fprintf(stderr, "I am %s, mul param has opcode %u(%s)\n",
+                            FP_GetOpcodeName(GetOpcode()).c_str(),
+                            p.GetOpcode(),
+                            FP_GetOpcodeName(p.GetOpcode()).c_str());*/
+                        if(p.IsImmed())
+                        {
+                            immed |= 1;
+                            if(fp_equal(p.GetImmed(), div))
+                                immed |= 2;
+                        }
+                    }
+                    //fprintf(stderr, "exp/exp2: immed=%u\n", immed);
+                    if(immed == 3)
+                        want_swap = true;
+                    else if(immed == 0) // No immeds
+                        want_swap = false;
+                }
+                else
+                    want_swap = false;
+                if(want_swap)
+                {
+                    CodeTree<Value_t> mulgroup;
+                    mulgroup.SetOpcode(cMul);
+                    mulgroup.AddParamMove(p0);
+                    mulgroup.AddParam( CodeTreeImmed<Value_t>( mul ) );
+                    mulgroup.Rehash();
+                    SetParamMove(0, mulgroup);
+                    SetOpcode(other_token);
+                    changed = true;
+                }
+                break;
+            }
             default: break;
         }
 

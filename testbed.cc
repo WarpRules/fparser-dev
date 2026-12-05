@@ -2262,6 +2262,7 @@ bool runRegressionTests(unsigned n_threads,
         {
             out <<
                 "With FunctionParserBase<" << getNameForValue_t<Value_t>() << ">"
+                "\nin test " << i << ": \"" << testData.testName << "\""
                 "\nin \"" << testData.funcString <<
                 "\" (\"" << testData.paramString <<
                 "\"), col " << retval <<

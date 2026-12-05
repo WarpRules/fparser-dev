@@ -406,7 +406,7 @@ IF(FP_FLOAT_VERSION) A [IsNeverNegativeValueOpcode(A)] cLog  cExp  -> A # TEST 1
 IF(FP_FLOAT_VERSION) A [IsNeverNegativeValueOpcode(A)] cLog2 cExp2 -> A # TEST 10/log2exp1, 10/log2exp2
 # ^ Doable only if lhs > 0.
 IF(FP_FLOAT_VERSION) cExp  cLog  -> # TEST 10/explog
-IF(FP_FLOAT_VERSION) cExp2 cLog2 -> # TEST 12/exp2log2
+IF(FP_FLOAT_VERSION) cExp2 cLog2 -> # TEST 10/exp2log2
 IF(FP_COMPLEX_VERSION && FP_FLOAT_VERSION) cAsin cSin ->
 IF(FP_COMPLEX_VERSION && FP_FLOAT_VERSION) cAcos cCos ->
 # ^ For real values, doable only if abs(x) <= 1
@@ -550,9 +550,25 @@ B [B==A] A [IsVarOpcode(A) && mData->mByteCode.size() > 0] -> B cDup            
 D [D==B] C [C==A]      B [IsVarOpcode(B) && mData->mByteCode.size() > 1] A [IsUnaryOpcode(A)]      -> D C cDup        # TEST 10/xxfdup
 D [D==B] C [C==A] cMul B [IsVarOpcode(B) && mData->mByteCode.size() > 1] A [IsUnaryOpcode(A)] cMul -> D C cSqr cMul   # TEST 10/xxsqrdup
 
-IF(FP_FLOAT_VERSION) cExp2	 -> [DO_STACKPLUS1] [fp_log(Value_t(2))] cMul cExp         # TEST 02/exp2
-IF(FP_FLOAT_VERSION) cExp cLog2	 -> [DO_STACKPLUS1] [fp_log2(fp_const_e<Value_t>())] cMul  # TEST 10/explog2
-IF(FP_FLOAT_VERSION) cExp cLog10 -> [DO_STACKPLUS1] [fp_log10(fp_const_e<Value_t>())] cMul # TEST 10/explog10
+#IF(FP_FLOAT_VERSION) A [!IsVarOpcode(A)] cExp2	 -> [DO_STACKPLUS1] A [fp_const_log2<Value_t>()] cMul cExp         # TEST 02/exp2
+#IF(FP_FLOAT_VERSION) A [!IsVarOpcode(A)] cExp    -> [DO_STACKPLUS1] A [fp_const_log2inv<Value_t>()] cMul cExp2     # TEST 02/exp
+
+IF(FP_FLOAT_VERSION) cExp cLog2	 -> [DO_STACKPLUS1] [fp_const_log2inv<Value_t>()] cMul  # TEST 10/explog2
+IF(FP_FLOAT_VERSION) cExp cLog10 -> [DO_STACKPLUS1] [fp_const_log10inv<Value_t>()] cMul # TEST 10/explog10
+IF(FP_FLOAT_VERSION) cExp2 cLog   -> [DO_STACKPLUS1] [fp_const_log2<Value_t>()] cMul    # TEST 10/exp2log
+IF(FP_FLOAT_VERSION) cExp2 cLog10 -> [DO_STACKPLUS1] [fp_const_log10_2<Value_t>()] cMul # TEST 10/exp2log10
+
+
+IF(FP_FLOAT_VERSION)   cLog2   x [x!=Value_t(0)] cMul  -> [x] cLog2by
+IF(FP_FLOAT_VERSION) x cLog2by y                 cMul  -> [x*y] cLog2by
+IF(FP_FLOAT_VERSION) x [x==Value_t(0)]                  cLog2by -> cLog2 [Value_t()] cMul
+IF(FP_FLOAT_VERSION) x [x==fp_const_log2<Value_t>()]     cLog2by -> cLog
+IF(FP_FLOAT_VERSION) x [x==fp_const_log10_2<Value_t>()]  cLog2by -> cLog10
+IF(FP_FLOAT_VERSION)   cLog   x [x!=Value_t(0)] cMul  -> [x*fp_const_log2<Value_t>()]    cLog2by
+IF(FP_FLOAT_VERSION)   cLog10 x [x!=Value_t(0)] cMul  -> [x*fp_const_log10_2<Value_t>()] cLog2by
+IF(FP_FLOAT_VERSION) x cLog2by y                  cAdd -> cLog2 [x] [y] cFma
+IF(FP_FLOAT_VERSION) x cLog2by A [IsVarOpcode(A)] cAdd -> cLog2 [x]  A  cFma
+IF(FP_FLOAT_VERSION) x cLog2by A [IsVarOpcode(A)] cSub -> cLog2 [x]  A  cFms
 
 #    expr0 expr1 cExp cMul cLog
 # -> expr0 cLog expr1 cAdd

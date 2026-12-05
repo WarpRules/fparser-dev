@@ -2282,7 +2282,7 @@ is available in the development package.
 			A = ByteCodePtr[0];
 			if(IsComparisonOpcode(A))
 			{
-				FP_TRACE_BYTECODE_OPTIMIZATION(599,
+				FP_TRACE_BYTECODE_OPTIMIZATION(615,
 					"A[IsComparisonOpcode(A)] cSqr",
 					"A",
 					"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
@@ -5184,7 +5184,7 @@ goto TailCall_cRDiv;
 			A = ByteCodePtr[0];
 			if(IsComparisonOpcode(A))
 			{
-				FP_TRACE_BYTECODE_OPTIMIZATION(599,
+				FP_TRACE_BYTECODE_OPTIMIZATION(615,
 					"A[IsComparisonOpcode(A)] cSqr",
 					"A",
 					"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
@@ -6300,13 +6300,28 @@ goto TailCall_cReal;
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
 				goto Lbd;
 			}
+			y = ImmedPtr[0];
+			if(ByteCodePtr[-1] == cLog2by)
+			{
+				if(ByteCodePtr[-2] == cImmed)
+				{
+					x = ImmedPtr[-1];
+					FP_TRACE_BYTECODE_OPTIMIZATION(569,
+						"x cLog2by y cAdd",
+						"cLog2 [x] [y] cFma",
+						"    with y = " << y
+						    << ", x = " << x
+						    << "\n");
+					goto Lbe;
+				}
+			}
 			if(x==Value_t())
 			{
 				FP_TRACE_BYTECODE_OPTIMIZATION(60,
 					"x[x==Value_t()] cAdd",
 					"",
 					"    with x = " << x << "\n");
-				goto Lbe;
+				goto Lbf;
 			}
 			break;
 		default: Default2:;
@@ -6315,6 +6330,19 @@ goto TailCall_cReal;
 			{
 				switch(ByteCodePtr[-1])
 				{
+				case cLog2by:
+					if(ByteCodePtr[-2] == cImmed)
+					{
+						x = ImmedPtr[0];
+						FP_TRACE_BYTECODE_OPTIMIZATION(570,
+							"x cLog2by A[IsVarOpcode(A)] cAdd",
+							"cLog2 [x] A cFma",
+							"    with A = " << FP_TRACE_OPCODENAME(A)
+							    << ", x = " << x
+							    << "\n");
+						goto Lbg;
+					}
+					break;
 				case cMul:
 					FP_TRACE_BYTECODE_OPTIMIZATION(268,
 						"cMul A[IsVarOpcode(A)] cAdd",
@@ -6322,7 +6350,7 @@ goto TailCall_cReal;
 						"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 					incStackPtr(1);
 					mStackPtr -= 1;
-					goto Lbf;
+					goto Lbh;
 				case cRSub:
 					if(ByteCodePtr[-2] == cImmed)
 					{
@@ -6335,7 +6363,7 @@ goto TailCall_cReal;
 							    << "\n");
 						incStackPtr(1);
 						mStackPtr -= 1;
-						goto Lbg;
+						goto Lbi;
 					}
 					FP_TRACE_BYTECODE_OPTIMIZATION(360,
 						"cRSub A[IsVarOpcode(A)] cAdd",
@@ -6343,7 +6371,7 @@ goto TailCall_cReal;
 						"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 					incStackPtr(1);
 					mStackPtr -= 1;
-					goto Lbh;
+					goto Lbj;
 				}
 			}
 			B = ByteCodePtr[0];
@@ -6362,7 +6390,7 @@ goto TailCall_cReal;
 							    << "\n");
 						incStackPtr(1);
 						mStackPtr -= 1;
-						goto Lbi;
+						goto Lbk;
 					}
 				}
 			}
@@ -6379,7 +6407,7 @@ goto TailCall_cReal;
 		{
 		case cDup:
 			FP_TRACE_BYTECODE_OPTIMIZATION(289,"cDup cAnd", "cNotNot", "");
-			goto Lbj;
+			goto Lbl;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(ByteCodePtr[-1] == cImmed)
@@ -6392,7 +6420,7 @@ goto TailCall_cReal;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lbk;
+				goto Lbm;
 			}
 			break;
 		}
@@ -6414,7 +6442,7 @@ goto TailCall_cReal;
 					"[fp_asin(x)]",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-				goto Lbl;
+				goto Lbn;
 			}
 		}
 		goto Default1;
@@ -6433,7 +6461,7 @@ goto TailCall_cReal;
 				"[fp_asinh(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lbm;
+			goto Lbo;
 		}
 		goto Default1;
 	TailCall_cAtan:
@@ -6451,7 +6479,7 @@ goto TailCall_cReal;
 				"[fp_atan(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lbn;
+			goto Lbp;
 		}
 		goto Default1;
 	TailCall_cAtan2:
@@ -6474,7 +6502,7 @@ goto TailCall_cReal;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lbo;
+				goto Lbq;
 			}
 		}
 		goto Default1;
@@ -6495,7 +6523,7 @@ goto TailCall_cReal;
 					"[fp_atanh(x)]",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-				goto Lbp;
+				goto Lbr;
 			}
 		}
 		goto Default1;
@@ -6514,7 +6542,7 @@ goto TailCall_cReal;
 				"[fp_cbrt(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lbq;
+			goto Lbs;
 		}
 		goto Default1;
 	TailCall_cCeil:
@@ -6539,13 +6567,13 @@ goto TailCall_cReal;
 						"    with B = " << FP_TRACE_OPCODENAME(B)
 						    << ", A = " << FP_TRACE_OPCODENAME(A)
 						    << "\n");
-					goto Lbr;
+					goto Lbt;
 				}
 			}
 			goto Default3;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(474,"cNeg cCeil", "cFloor cNeg", "");
-			goto Lbs;
+			goto Lca;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(171,
@@ -6553,7 +6581,7 @@ goto TailCall_cReal;
 				"[fp_ceil(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lbt;
+			goto Lcb;
 		default: Default3:;
 			A = ByteCodePtr[0];
 			if(IsAlwaysIntegerOpcode(A))
@@ -6579,16 +6607,16 @@ goto TailCall_cReal;
 		case cAbs:
 			FP_TRACE_BYTECODE_OPTIMIZATION(300,"cAbs cCos", "cCos", "");
 			/* opcode = cCos; */ // redundant, matches cCos @ 0
-			goto Lca;
+			goto Lcc;
 		case cAtan:
-			FP_TRACE_BYTECODE_OPTIMIZATION(590,"cAtan cCos", "cSqr [DO_STACKPLUS1] [Value_t(1)] cAdd cRSqrt", "");
+			FP_TRACE_BYTECODE_OPTIMIZATION(606,"cAtan cCos", "cSqr [DO_STACKPLUS1] [Value_t(1)] cAdd cRSqrt", "");
 			incStackPtr(1);
 			mStackPtr -= 1;
-			goto Lcb;
+			goto Lcd;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(303,"cNeg cCos", "cCos", "");
 			/* opcode = cCos; */ // redundant, matches cCos @ 0
-			goto Lca;
+			goto Lcc;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(188,
@@ -6596,7 +6624,7 @@ goto TailCall_cReal;
 				"[fp_cos(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lcc;
+			goto Lce;
 		default:
 			A = ByteCodePtr[0];
 			if(IsVarOpcode(A)&&mData->mByteCode.size()>2)
@@ -6607,7 +6635,7 @@ goto TailCall_cReal;
 					B = ByteCodePtr[-2];
 					if(B==A)
 					{
-						FP_TRACE_BYTECODE_OPTIMIZATION(574,
+						FP_TRACE_BYTECODE_OPTIMIZATION(590,
 							"B[B==A] cSec A[IsVarOpcode(A)&&mData->mByteCode.size()>2] cCos",
 							"B cSec cDup cInv",
 							"    with A = " << FP_TRACE_OPCODENAME(A)
@@ -6615,21 +6643,21 @@ goto TailCall_cReal;
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 						/* ByteCodePtr[-1] = cSec; */ // redundant, matches cSec @ 2
-						goto Lcd;
+						goto Lcf;
 					}
 					break;
 				case cSin:
 					B = ByteCodePtr[-2];
 					if(B==A)
 					{
-						FP_TRACE_BYTECODE_OPTIMIZATION(568,
+						FP_TRACE_BYTECODE_OPTIMIZATION(584,
 							"B[B==A] cSin A[IsVarOpcode(A)&&mData->mByteCode.size()>2] cCos",
 							"B cSinCos",
 							"    with A = " << FP_TRACE_OPCODENAME(A)
 							    << ", B = " << FP_TRACE_OPCODENAME(B)
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
-						goto Lce;
+						goto Lcg;
 					}
 					break;
 				}
@@ -6648,16 +6676,16 @@ goto TailCall_cReal;
 		case cAbs:
 			FP_TRACE_BYTECODE_OPTIMIZATION(301,"cAbs cCosh", "cCosh", "");
 			/* opcode = cCosh; */ // redundant, matches cCosh @ 0
-			goto Lcf;
+			goto Lch;
 		case cAsinh:
 			FP_TRACE_BYTECODE_OPTIMIZATION(524,"cAsinh cCosh", "[DO_STACKPLUS1] cSqr [Value_t(1)] cAdd cSqrt", "");
 			incStackPtr(1);
 			mStackPtr -= 1;
-			goto Lcg;
+			goto Lci;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(304,"cNeg cCosh", "cCosh", "");
 			/* opcode = cCosh; */ // redundant, matches cCosh @ 0
-			goto Lcf;
+			goto Lch;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(189,
@@ -6665,7 +6693,7 @@ goto TailCall_cReal;
 				"[fp_cosh(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lch;
+			goto Lcj;
 		default:
 			A = ByteCodePtr[0];
 			if(IsVarOpcode(A)&&mData->mByteCode.size()>2)
@@ -6675,14 +6703,14 @@ goto TailCall_cReal;
 					B = ByteCodePtr[-2];
 					if(B==A)
 					{
-						FP_TRACE_BYTECODE_OPTIMIZATION(581,
+						FP_TRACE_BYTECODE_OPTIMIZATION(597,
 							"B[B==A] cSinh A[IsVarOpcode(A)&&mData->mByteCode.size()>2] cCosh",
 							"B cSinhCosh",
 							"    with A = " << FP_TRACE_OPCODENAME(A)
 							    << ", B = " << FP_TRACE_OPCODENAME(B)
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
-						goto Lci;
+						goto Lck;
 					}
 				}
 			}
@@ -6703,7 +6731,7 @@ goto TailCall_cReal;
 				B = ByteCodePtr[-2];
 				if(B==A)
 				{
-					FP_TRACE_BYTECODE_OPTIMIZATION(572,
+					FP_TRACE_BYTECODE_OPTIMIZATION(588,
 						"B[B==A] cTan A[IsVarOpcode(A)&&mData->mByteCode.size()>2] cCot",
 						"B cTan cDup cInv",
 						"    with A = " << FP_TRACE_OPCODENAME(A)
@@ -6711,7 +6739,7 @@ goto TailCall_cReal;
 						    << "\n");
 					/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 					/* ByteCodePtr[-1] = cTan; */ // redundant, matches cTan @ 2
-					goto Lcd;
+					goto Lcf;
 				}
 			}
 		}
@@ -6729,14 +6757,14 @@ goto TailCall_cReal;
 			A = ByteCodePtr[-1];
 			if(IsNeverNegativeValueOpcode(A))
 			{
-				FP_TRACE_BYTECODE_OPTIMIZATION(595,
+				FP_TRACE_BYTECODE_OPTIMIZATION(611,
 					"A[IsNeverNegativeValueOpcode(A)] cAtan cCsc",
 					"A cSqr cInv [DO_STACKPLUS1] [Value_t(1)] cAdd cSqrt",
 					"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 				incStackPtr(1);
 				mStackPtr -= 1;
 				/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
-				goto Lcj;
+				goto Lcl;
 			}
 			goto Default4;
 		default: Default4:;
@@ -6748,7 +6776,7 @@ goto TailCall_cReal;
 					B = ByteCodePtr[-2];
 					if(B==A)
 					{
-						FP_TRACE_BYTECODE_OPTIMIZATION(570,
+						FP_TRACE_BYTECODE_OPTIMIZATION(586,
 							"B[B==A] cSin A[IsVarOpcode(A)&&mData->mByteCode.size()>2] cCsc",
 							"B cSin cDup cInv",
 							"    with A = " << FP_TRACE_OPCODENAME(A)
@@ -6756,7 +6784,7 @@ goto TailCall_cReal;
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 						/* ByteCodePtr[-1] = cSin; */ // redundant, matches cSin @ 2
-						goto Lcd;
+						goto Lcf;
 					}
 				}
 			}
@@ -6777,7 +6805,7 @@ goto TailCall_cReal;
 				"[RadiansToDegrees(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lck;
+			goto Lcm;
 		}
 		goto Default1;
 	TailCall_cDiv:
@@ -6791,43 +6819,43 @@ goto TailCall_cReal;
 		{
 		case cCos:
 			FP_TRACE_BYTECODE_OPTIMIZATION(315,"cCos cDiv", "cSec cMul", "");
-			goto Lcl;
+			goto Lcn;
 		case cCot:
 			FP_TRACE_BYTECODE_OPTIMIZATION(319,"cCot cDiv", "cTan cMul", "");
-			goto Lcm;
+			goto Lco;
 		case cCsc:
 			FP_TRACE_BYTECODE_OPTIMIZATION(317,"cCsc cDiv", "cSin cMul", "");
-			goto Lcn;
+			goto Lcp;
 		case cDup:
 			FP_TRACE_BYTECODE_OPTIMIZATION(81,"cDup cDiv", "[Value_t()] cMul [Value_t(1)] cAdd", "");
-			goto Lco;
+			goto Lcq;
 		case cExp:
 			FP_TRACE_BYTECODE_OPTIMIZATION(480,"cExp cDiv", "cNeg cExp cMul", "");
-			goto Lcp;
+			goto Lcr;
 		case cExp2:
 			FP_TRACE_BYTECODE_OPTIMIZATION(481,"cExp2 cDiv", "cNeg cExp2 cMul", "");
-			goto Lcq;
+			goto Lcs;
 		case cInv:
 			FP_TRACE_BYTECODE_OPTIMIZATION(258,"cInv cDiv", "cMul", "");
-			goto Lcr;
+			goto Lct;
 		case cPow:
 			FP_TRACE_BYTECODE_OPTIMIZATION(479,"cPow cDiv", "cNeg cPow cMul", "");
-			goto Lcs;
+			goto Lda;
 		case cSec:
 			FP_TRACE_BYTECODE_OPTIMIZATION(318,"cSec cDiv", "cCos cMul", "");
-			goto Lct;
+			goto Ldb;
 		case cSin:
 			FP_TRACE_BYTECODE_OPTIMIZATION(314,"cSin cDiv", "cCsc cMul", "");
-			goto Lda;
-		case cSinCos:
-			FP_TRACE_BYTECODE_OPTIMIZATION(576,"cSinCos cDiv", "cTan", "");
-			goto Ldb;
-		case cSinhCosh:
-			FP_TRACE_BYTECODE_OPTIMIZATION(583,"cSinhCosh cDiv", "cTanh", "");
 			goto Ldc;
+		case cSinCos:
+			FP_TRACE_BYTECODE_OPTIMIZATION(592,"cSinCos cDiv", "cTan", "");
+			goto Ldd;
+		case cSinhCosh:
+			FP_TRACE_BYTECODE_OPTIMIZATION(599,"cSinhCosh cDiv", "cTanh", "");
+			goto Lde;
 		case cTan:
 			FP_TRACE_BYTECODE_OPTIMIZATION(316,"cTan cDiv", "cCot cMul", "");
-			goto Ldd;
+			goto Ldf;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(x!=Value_t())
@@ -6840,7 +6868,7 @@ goto TailCall_cReal;
 						"[-x] cDiv",
 						"    with x = " << x << "\n");
 					/* opcode = cDiv; */ // redundant, matches cDiv @ 0
-					goto Lde;
+					goto Ldg;
 				case cImmed:
 					y = ImmedPtr[-1];
 					FP_TRACE_BYTECODE_OPTIMIZATION(126,
@@ -6850,7 +6878,7 @@ goto TailCall_cReal;
 						    << ", y = " << y
 						    << "\n");
 					/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-					goto Ldf;
+					goto Ldh;
 				}
 			}
 			if(x==Value_t(1))
@@ -6859,7 +6887,7 @@ goto TailCall_cReal;
 					"x[x==Value_t(1)] cDiv",
 					"",
 					"    with x = " << x << "\n");
-				goto Lbe;
+				goto Lbf;
 			}
 			if(x!=Value_t(0))
 			{
@@ -6876,7 +6904,7 @@ goto TailCall_cReal;
 								"    with x = " << x
 								    << ", y = " << y
 								    << "\n");
-							goto Ldg;
+							goto Ldi;
 						}
 						if((y/x)==fp_const_deg_to_rad<Value_t>())
 						{
@@ -6886,7 +6914,7 @@ goto TailCall_cReal;
 								"    with x = " << x
 								    << ", y = " << y
 								    << "\n");
-							goto Ldh;
+							goto Ldj;
 						}
 						FP_TRACE_BYTECODE_OPTIMIZATION(388,
 							"y cMul x[x!=Value_t(0)] cDiv",
@@ -6895,7 +6923,7 @@ goto TailCall_cReal;
 							    << ", y = " << y
 							    << "\n");
 						/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
-						goto Ldi;
+						goto Ldk;
 					}
 				}
 				FP_TRACE_BYTECODE_OPTIMIZATION(390,
@@ -6903,7 +6931,7 @@ goto TailCall_cReal;
 					"[fp_inv(x)] cMul",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-				goto Ldj;
+				goto Ldl;
 			}
 			break;
 		default:
@@ -6926,7 +6954,7 @@ goto TailCall_cReal;
 						mStackPtr -= 1;
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 						/* opcode = cDiv; */ // redundant, matches cDiv @ 0
-						goto Ldk;
+						goto Ldm;
 					}
 					break;
 				case cRDiv:
@@ -6940,7 +6968,7 @@ goto TailCall_cReal;
 							"    with A = " << FP_TRACE_OPCODENAME(A)
 							    << ", x = " << x
 							    << "\n");
-						goto Ldl;
+						goto Ldn;
 					default:
 						B = ByteCodePtr[-2];
 						if(IsVarOpcode(B))
@@ -6951,7 +6979,7 @@ goto TailCall_cReal;
 								"    with A = " << FP_TRACE_OPCODENAME(A)
 								    << ", B = " << FP_TRACE_OPCODENAME(B)
 								    << "\n");
-							goto Ldm;
+							goto Ldo;
 						}
 					}
 					break;
@@ -6980,7 +7008,7 @@ goto TailCall_cReal;
 						"    with x = " << x << "\n");
 					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 					/* opcode = cEqual; */ // redundant, matches cEqual @ 0
-					goto Ldn;
+					goto Ldp;
 				case cSqr:
 					FP_TRACE_BYTECODE_OPTIMIZATION(429,
 						"cSqr x[x==Value_t(0)] cEqual",
@@ -6988,7 +7016,7 @@ goto TailCall_cReal;
 						"    with x = " << x << "\n");
 					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 					/* opcode = cEqual; */ // redundant, matches cEqual @ 0
-					goto Ldn;
+					goto Ldp;
 				default:
 					A = ByteCodePtr[-1];
 					if(IsLogicalOpcode(A))
@@ -7000,7 +7028,7 @@ goto TailCall_cReal;
 							    << ", A = " << FP_TRACE_OPCODENAME(A)
 							    << "\n");
 						/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
-						goto Ldo;
+						goto Ldq;
 					}
 				}
 			}
@@ -7016,7 +7044,7 @@ goto TailCall_cReal;
 						    << ", A = " << FP_TRACE_OPCODENAME(A)
 						    << "\n");
 					/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
-					goto Lbe;
+					goto Lbf;
 				}
 			}
 			if(ByteCodePtr[-1] == cImmed)
@@ -7029,7 +7057,7 @@ goto TailCall_cReal;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Ldp;
+				goto Ldr;
 			}
 		}
 		goto Default1;
@@ -7050,7 +7078,7 @@ goto TailCall_cReal;
 					"x cAdd cExp",
 					"cExp [fp_exp(x)] cMul",
 					"    with x = " << x << "\n");
-				goto Ldq;
+				goto Lds;
 			}
 			break;
 		case cLog:
@@ -7062,7 +7090,7 @@ goto TailCall_cReal;
 					"A",
 					"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 				/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
-				goto Ldr;
+				goto Ldt;
 			}
 			break;
 		case cImmed:
@@ -7072,7 +7100,7 @@ goto TailCall_cReal;
 				"[fp_exp(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lds;
+			goto Lea;
 		}
 		goto Default1;
 	TailCall_cExp2:
@@ -7092,7 +7120,7 @@ goto TailCall_cReal;
 					"x cAdd cExp2",
 					"cExp2 [fp_exp2(x)] cMul",
 					"    with x = " << x << "\n");
-				goto Ldt;
+				goto Leb;
 			}
 			break;
 		case cLog2:
@@ -7104,7 +7132,7 @@ goto TailCall_cReal;
 					"A",
 					"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 				/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
-				goto Ldr;
+				goto Ldt;
 			}
 			break;
 		case cImmed:
@@ -7114,12 +7142,9 @@ goto TailCall_cReal;
 				"[fp_exp2(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lea;
+			goto Lec;
 		}
-		FP_TRACE_BYTECODE_OPTIMIZATION(553,"cExp2", "[DO_STACKPLUS1] [fp_log(Value_t(2))] cMul cExp", "");
-		incStackPtr(1);
-		mStackPtr -= 1;
-		goto Leb;
+		goto Default1;
 	TailCall_cFloor:
 	if(!ByteCodePtr)
 	{
@@ -7142,13 +7167,13 @@ goto TailCall_cReal;
 						"    with B = " << FP_TRACE_OPCODENAME(B)
 						    << ", A = " << FP_TRACE_OPCODENAME(A)
 						    << "\n");
-					goto Lec;
+					goto Led;
 				}
 			}
 			goto Default5;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(473,"cNeg cFloor", "cCeil cNeg", "");
-			goto Led;
+			goto Lee;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(172,
@@ -7156,7 +7181,7 @@ goto TailCall_cReal;
 				"[fp_floor(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lee;
+			goto Lef;
 		default: Default5:;
 			A = ByteCodePtr[0];
 			if(IsAlwaysIntegerOpcode(A))
@@ -7181,7 +7206,7 @@ goto TailCall_cReal;
 		{
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(281,"cNeg cFma", "cFms", "");
-			goto Lef;
+			goto Leg;
 		case cImmed:
 			a = ImmedPtr[0];
 			if(ByteCodePtr[-1] == cImmed)
@@ -7198,7 +7223,7 @@ goto TailCall_cReal;
 						    << ", y = " << y
 						    << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
-					goto Leg;
+					goto Leh;
 				}
 			}
 			x = ImmedPtr[0];
@@ -7208,7 +7233,7 @@ goto TailCall_cReal;
 					"x[x==Value_t()] cFma",
 					"cMul",
 					"    with x = " << x << "\n");
-				goto Leh;
+				goto Lei;
 			}
 			break;
 		}
@@ -7224,7 +7249,7 @@ goto TailCall_cReal;
 		{
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(283,"cNeg cFmma", "cFmms", "");
-			goto Lei;
+			goto Lej;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(x==Value_t())
@@ -7243,7 +7268,7 @@ goto TailCall_cReal;
 							    << "\n");
 						/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 						/* opcode = cFmma; */ // redundant, matches cFmma @ 0
-						goto Lej;
+						goto Lek;
 					}
 					goto Default6;
 				default: Default6:;
@@ -7263,7 +7288,7 @@ goto TailCall_cReal;
 								    << "\n");
 							/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
 							/* opcode = cFmma; */ // redundant, matches cFmma @ 0
-							goto Lek;
+							goto Lel;
 						default:
 							B = ByteCodePtr[-2];
 							if(IsBinaryOpcode(B)&&!HasInvalidRangesOpcode(B))
@@ -7281,7 +7306,7 @@ goto TailCall_cReal;
 										    << ", y = " << y
 										    << "\n");
 									/* opcode = cFmma; */ // redundant, matches cFmma @ 0
-									goto Lel;
+									goto Lem;
 								default:
 									C = ByteCodePtr[-3];
 									if(IsVarOpcode(C))
@@ -7295,7 +7320,7 @@ goto TailCall_cReal;
 											    << ", C = " << FP_TRACE_OPCODENAME(C)
 											    << "\n");
 										/* opcode = cFmma; */ // redundant, matches cFmma @ 0
-										goto Lem;
+										goto Len;
 									}
 									if(IsUnaryOpcode(C)&&!HasInvalidRangesOpcode(C))
 									{
@@ -7308,7 +7333,7 @@ goto TailCall_cReal;
 											    << ", C = " << FP_TRACE_OPCODENAME(C)
 											    << "\n");
 										/* opcode = cFmma; */ // redundant, matches cFmma @ 0
-										goto Len;
+										goto Leo;
 									}
 								}
 							}
@@ -7323,7 +7348,7 @@ goto TailCall_cReal;
 									    << "\n");
 								/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 								/* opcode = cFmma; */ // redundant, matches cFmma @ 0
-								goto Lej;
+								goto Lek;
 							}
 							if(IsUnaryOpcode(B)&&!HasInvalidRangesOpcode(B))
 							{
@@ -7335,7 +7360,7 @@ goto TailCall_cReal;
 									    << ", B = " << FP_TRACE_OPCODENAME(B)
 									    << "\n");
 								/* opcode = cFmma; */ // redundant, matches cFmma @ 0
-								goto Leo;
+								goto Lep;
 							}
 						}
 					}
@@ -7347,7 +7372,7 @@ goto TailCall_cReal;
 							"    with x = " << x
 							    << ", A = " << FP_TRACE_OPCODENAME(A)
 							    << "\n");
-						goto Lep;
+						goto Leq;
 					}
 					if(IsUnaryOpcode(A)&&!HasInvalidRangesOpcode(A))
 					{
@@ -7359,7 +7384,7 @@ goto TailCall_cReal;
 							    << "\n");
 						/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 						/* opcode = cFmma; */ // redundant, matches cFmma @ 0
-						goto Leq;
+						goto Ler;
 					}
 				}
 			}
@@ -7382,7 +7407,7 @@ goto TailCall_cReal;
 							    << ", y = " << y
 							    << "\n");
 						/* ByteCodePtr[-3] = cImmed; */ // redundant, matches y @ 4
-						goto Ler;
+						goto Les;
 					}
 				}
 			}
@@ -7392,7 +7417,7 @@ goto TailCall_cReal;
 					"x[x==Value_t(1)] cFmma",
 					"cFma",
 					"    with x = " << x << "\n");
-				goto Les;
+				goto Let;
 			}
 			if(x==Value_t(-1))
 			{
@@ -7400,7 +7425,7 @@ goto TailCall_cReal;
 					"x[x==Value_t(-1)] cFmma",
 					"cFms",
 					"    with x = " << x << "\n");
-				goto Let;
+				goto Lfa;
 			}
 			break;
 		}
@@ -7416,7 +7441,7 @@ goto TailCall_cReal;
 		{
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(284,"cNeg cFmms", "cFmma", "");
-			goto Lfa;
+			goto Lfb;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(x==Value_t())
@@ -7435,7 +7460,7 @@ goto TailCall_cReal;
 							    << "\n");
 						/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 						/* opcode = cFmms; */ // redundant, matches cFmms @ 0
-						goto Lfb;
+						goto Lfc;
 					}
 					goto Default7;
 				default: Default7:;
@@ -7455,7 +7480,7 @@ goto TailCall_cReal;
 								    << "\n");
 							/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
 							/* opcode = cFmms; */ // redundant, matches cFmms @ 0
-							goto Lfc;
+							goto Lfd;
 						default:
 							B = ByteCodePtr[-2];
 							if(IsBinaryOpcode(B)&&!HasInvalidRangesOpcode(B))
@@ -7473,7 +7498,7 @@ goto TailCall_cReal;
 										    << ", y = " << y
 										    << "\n");
 									/* opcode = cFmms; */ // redundant, matches cFmms @ 0
-									goto Lfd;
+									goto Lfe;
 								default:
 									C = ByteCodePtr[-3];
 									if(IsVarOpcode(C))
@@ -7487,7 +7512,7 @@ goto TailCall_cReal;
 											    << ", C = " << FP_TRACE_OPCODENAME(C)
 											    << "\n");
 										/* opcode = cFmms; */ // redundant, matches cFmms @ 0
-										goto Lfe;
+										goto Lff;
 									}
 									if(IsUnaryOpcode(C)&&!HasInvalidRangesOpcode(C))
 									{
@@ -7500,7 +7525,7 @@ goto TailCall_cReal;
 											    << ", C = " << FP_TRACE_OPCODENAME(C)
 											    << "\n");
 										/* opcode = cFmms; */ // redundant, matches cFmms @ 0
-										goto Lff;
+										goto Lfg;
 									}
 								}
 							}
@@ -7515,7 +7540,7 @@ goto TailCall_cReal;
 									    << "\n");
 								/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 								/* opcode = cFmms; */ // redundant, matches cFmms @ 0
-								goto Lfb;
+								goto Lfc;
 							}
 							if(IsUnaryOpcode(B)&&!HasInvalidRangesOpcode(B))
 							{
@@ -7527,7 +7552,7 @@ goto TailCall_cReal;
 									    << ", B = " << FP_TRACE_OPCODENAME(B)
 									    << "\n");
 								/* opcode = cFmms; */ // redundant, matches cFmms @ 0
-								goto Lfg;
+								goto Lfh;
 							}
 						}
 					}
@@ -7539,7 +7564,7 @@ goto TailCall_cReal;
 							"    with x = " << x
 							    << ", A = " << FP_TRACE_OPCODENAME(A)
 							    << "\n");
-						goto Lep;
+						goto Leq;
 					}
 					if(IsUnaryOpcode(A)&&!HasInvalidRangesOpcode(A))
 					{
@@ -7551,7 +7576,7 @@ goto TailCall_cReal;
 							    << "\n");
 						/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 						/* opcode = cFmms; */ // redundant, matches cFmms @ 0
-						goto Lfh;
+						goto Lfi;
 					}
 				}
 			}
@@ -7574,7 +7599,7 @@ goto TailCall_cReal;
 							    << ", y = " << y
 							    << "\n");
 						/* ByteCodePtr[-3] = cImmed; */ // redundant, matches y @ 4
-						goto Lfi;
+						goto Lfj;
 					}
 				}
 			}
@@ -7584,7 +7609,7 @@ goto TailCall_cReal;
 					"x[x==Value_t(1)] cFmms",
 					"cFms",
 					"    with x = " << x << "\n");
-				goto Let;
+				goto Lfa;
 			}
 			if(x==Value_t(-1))
 			{
@@ -7592,14 +7617,14 @@ goto TailCall_cReal;
 					"x[x==Value_t(-1)] cFmms",
 					"cFma",
 					"    with x = " << x << "\n");
-				goto Les;
+				goto Let;
 			}
 			FP_TRACE_BYTECODE_OPTIMIZATION(52,
 				"x cFmms",
 				"[-x] cFmma",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lfj;
+			goto Lfk;
 		default:
 			A = ByteCodePtr[0];
 			if(IsVarOpcode(A))
@@ -7615,7 +7640,7 @@ goto TailCall_cReal;
 						    << "\n");
 					/* ByteCodePtr[-1] = cImmed; */ // redundant, matches x @ 2
 					/* opcode = cFmms; */ // redundant, matches cFmms @ 0
-					goto Lfk;
+					goto Lfl;
 				}
 			}
 		}
@@ -7631,7 +7656,7 @@ goto TailCall_cReal;
 		{
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(282,"cNeg cFms", "cFma", "");
-			goto Lfl;
+			goto Lfm;
 		case cImmed:
 			a = ImmedPtr[0];
 			if(ByteCodePtr[-1] == cImmed)
@@ -7648,7 +7673,7 @@ goto TailCall_cReal;
 						    << ", y = " << y
 						    << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
-					goto Lfm;
+					goto Lfn;
 				}
 			}
 			x = ImmedPtr[0];
@@ -7657,7 +7682,7 @@ goto TailCall_cReal;
 				"[-x] cFma",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lfn;
+			goto Lfo;
 		}
 		goto Default1;
 	TailCall_cGreater:
@@ -7680,7 +7705,7 @@ goto TailCall_cReal;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lfo;
+				goto Lfp;
 			}
 			if(x==fp_const_preciseDouble<Value_t>(-0.5))
 			{
@@ -7688,7 +7713,7 @@ goto TailCall_cReal;
 					"x[x==fp_const_preciseDouble<Value_t>(-0.5)] cGreater",
 					"cNeg cAbsNot",
 					"    with x = " << x << "\n");
-				goto Lfp;
+				goto Lfq;
 			}
 		}
 		goto Default1;
@@ -7710,7 +7735,7 @@ goto TailCall_cReal;
 						"cAbs x[x!=Value_t(0)] cGreaterOrEq",
 						"[fp_const_preciseDouble<Value_t>(0.5)/x] cMul cNotNot",
 						"    with x = " << x << "\n");
-					goto Lfq;
+					goto Lfr;
 				}
 			}
 			if(ByteCodePtr[-1] == cImmed)
@@ -7723,7 +7748,7 @@ goto TailCall_cReal;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lfr;
+				goto Lfs;
 			}
 			if(x==fp_const_preciseDouble<Value_t>(0.5))
 			{
@@ -7731,7 +7756,7 @@ goto TailCall_cReal;
 					"x[x==fp_const_preciseDouble<Value_t>(0.5)] cGreaterOrEq",
 					"cAbsNotNot",
 					"    with x = " << x << "\n");
-				goto Lfs;
+				goto Lft;
 			}
 		}
 		goto Default1;
@@ -7748,14 +7773,14 @@ goto TailCall_cReal;
 			FP_TRACE_BYTECODE_OPTIMIZATION(87,"cSinCos cHypot", "[DO_STACKPLUS1] [Value_t()] cMul [Value_t(1)] cAdd", "");
 			incStackPtr(1);
 			mStackPtr -= 1;
-			goto Lco;
+			goto Lcq;
 		case cImmed:
 			x = ImmedPtr[0];
-			FP_TRACE_BYTECODE_OPTIMIZATION(591,
+			FP_TRACE_BYTECODE_OPTIMIZATION(607,
 				"x cHypot",
 				"cSqr [x*x] cAdd cSqrt",
 				"    with x = " << x << "\n");
-			goto Lft;
+			goto Lga;
 		}
 		goto Default1;
 	TailCall_cInt:
@@ -7774,7 +7799,7 @@ goto TailCall_cReal;
 				"[fp_int(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lga;
+			goto Lgb;
 		default:
 			A = ByteCodePtr[0];
 			if(IsAlwaysIntegerOpcode(A))
@@ -7799,45 +7824,45 @@ goto TailCall_cReal;
 		{
 		case cCos:
 			FP_TRACE_BYTECODE_OPTIMIZATION(321,"cCos cInv", "cSec", "");
-			goto Lgb;
+			goto Lgc;
 		case cCot:
 			FP_TRACE_BYTECODE_OPTIMIZATION(325,"cCot cInv", "cTan", "");
-			goto Ldb;
+			goto Ldd;
 		case cCsc:
 			FP_TRACE_BYTECODE_OPTIMIZATION(323,"cCsc cInv", "cSin", "");
-			goto Lgc;
+			goto Lgd;
 		case cHypot:
 			if(ByteCodePtr[-1] == cImmed)
 			{
 				x = ImmedPtr[0];
-				FP_TRACE_BYTECODE_OPTIMIZATION(592,
+				FP_TRACE_BYTECODE_OPTIMIZATION(608,
 					"x cHypot cInv",
 					"cSqr [x*x] cAdd cRSqrt",
 					"    with x = " << x << "\n");
-				goto Lgd;
+				goto Lge;
 			}
 			break;
 		case cInv:
 			FP_TRACE_BYTECODE_OPTIMIZATION(65,"cInv cInv", "", "");
-			goto Ldr;
+			goto Ldt;
 		case cPow:
 			FP_TRACE_BYTECODE_OPTIMIZATION(423,"cPow cInv", "cNeg cPow", "");
-			goto Lge;
+			goto Lgf;
 		case cRSqrt:
 			FP_TRACE_BYTECODE_OPTIMIZATION(245,"cRSqrt cInv", "cSqrt", "");
-			goto Lgf;
+			goto Lgg;
 		case cSec:
 			FP_TRACE_BYTECODE_OPTIMIZATION(324,"cSec cInv", "cCos", "");
-			goto Lgg;
+			goto Lgh;
 		case cSin:
 			FP_TRACE_BYTECODE_OPTIMIZATION(320,"cSin cInv", "cCsc", "");
-			goto Lgh;
+			goto Lgi;
 		case cSqrt:
 			FP_TRACE_BYTECODE_OPTIMIZATION(243,"cSqrt cInv", "cRSqrt", "");
-			goto Lgi;
+			goto Lgj;
 		case cTan:
 			FP_TRACE_BYTECODE_OPTIMIZATION(322,"cTan cInv", "cCot", "");
-			goto Lgj;
+			goto Lgk;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(x!=Value_t())
@@ -7847,7 +7872,7 @@ goto TailCall_cReal;
 					"[fp_inv(x)]",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-				goto Lgk;
+				goto Lgl;
 			}
 			break;
 		}
@@ -7876,7 +7901,7 @@ goto TailCall_cReal;
 					/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
 					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 					/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-					goto Lgl;
+					goto Lgm;
 				}
 			}
 			if(x!=Value_t(0))
@@ -7887,7 +7912,7 @@ goto TailCall_cReal;
 						"cAbs x[x!=Value_t(0)] cLess",
 						"[fp_const_preciseDouble<Value_t>(0.5)/x] cMul cNot",
 						"    with x = " << x << "\n");
-					goto Lgm;
+					goto Lgn;
 				}
 			}
 			if(ByteCodePtr[-1] == cImmed)
@@ -7900,7 +7925,7 @@ goto TailCall_cReal;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lgn;
+				goto Lgo;
 			}
 			if(x==fp_const_preciseDouble<Value_t>(0.5))
 			{
@@ -7908,7 +7933,7 @@ goto TailCall_cReal;
 					"x[x==fp_const_preciseDouble<Value_t>(0.5)] cLess",
 					"cAbsNot",
 					"    with x = " << x << "\n");
-				goto Lgo;
+				goto Lgp;
 			}
 		}
 		goto Default1;
@@ -7932,7 +7957,7 @@ goto TailCall_cReal;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lgp;
+				goto Lgq;
 			}
 			if(x==fp_const_preciseDouble<Value_t>(-0.5))
 			{
@@ -7940,7 +7965,7 @@ goto TailCall_cReal;
 					"x[x==fp_const_preciseDouble<Value_t>(-0.5)] cLessOrEq",
 					"cNeg cAbsNotNot",
 					"    with x = " << x << "\n");
-				goto Lgq;
+				goto Lgr;
 			}
 		}
 		goto Default1;
@@ -7955,24 +7980,29 @@ goto TailCall_cReal;
 		{
 		case cExp:
 			FP_TRACE_BYTECODE_OPTIMIZATION(408,"cExp cLog", "", "");
-			goto Ldr;
+			goto Ldt;
+		case cExp2:
+			FP_TRACE_BYTECODE_OPTIMIZATION(558,"cExp2 cLog", "[DO_STACKPLUS1] [fp_const_log2<Value_t>()] cMul", "");
+			incStackPtr(1);
+			mStackPtr -= 1;
+			goto Lgs;
 		case cMul:
 			if(ByteCodePtr[-1] == cImmed)
 			{
 				x = ImmedPtr[0];
 				if(x>Value_t(0))
 				{
-					FP_TRACE_BYTECODE_OPTIMIZATION(565,
+					FP_TRACE_BYTECODE_OPTIMIZATION(581,
 						"x[x>Value_t(0)] cMul cLog",
 						"cLog [fp_log(x)] cAdd",
 						"    with x = " << x << "\n");
-					goto Lgr;
+					goto Lgt;
 				}
 			}
 			break;
 		case cSqr:
 			FP_TRACE_BYTECODE_OPTIMIZATION(368,"cSqr cLog", "cAbs cLog cDup cAdd", "");
-			goto Lgs;
+			goto Lha;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(x>Value_t(0))
@@ -7982,7 +8012,7 @@ goto TailCall_cReal;
 					"[fp_log(x)]",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-				goto Lgt;
+				goto Lhb;
 			}
 			break;
 		}
@@ -7997,27 +8027,32 @@ goto TailCall_cReal;
 		switch(ByteCodePtr[0])
 		{
 		case cExp:
-			FP_TRACE_BYTECODE_OPTIMIZATION(555,"cExp cLog10", "[DO_STACKPLUS1] [fp_log10(fp_const_e<Value_t>())] cMul", "");
+			FP_TRACE_BYTECODE_OPTIMIZATION(557,"cExp cLog10", "[DO_STACKPLUS1] [fp_const_log10inv<Value_t>()] cMul", "");
 			incStackPtr(1);
 			mStackPtr -= 1;
-			goto Lha;
+			goto Lhc;
+		case cExp2:
+			FP_TRACE_BYTECODE_OPTIMIZATION(559,"cExp2 cLog10", "[DO_STACKPLUS1] [fp_const_log10_2<Value_t>()] cMul", "");
+			incStackPtr(1);
+			mStackPtr -= 1;
+			goto Lhd;
 		case cMul:
 			if(ByteCodePtr[-1] == cImmed)
 			{
 				x = ImmedPtr[0];
 				if(x>Value_t(0))
 				{
-					FP_TRACE_BYTECODE_OPTIMIZATION(566,
+					FP_TRACE_BYTECODE_OPTIMIZATION(582,
 						"x[x>Value_t(0)] cMul cLog10",
 						"cLog10 [fp_log10(x)] cAdd",
 						"    with x = " << x << "\n");
-					goto Lhb;
+					goto Lhe;
 				}
 			}
 			break;
 		case cSqr:
 			FP_TRACE_BYTECODE_OPTIMIZATION(370,"cSqr cLog10", "cAbs cLog10 cDup cAdd", "");
-			goto Lhc;
+			goto Lhf;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(x>Value_t(0))
@@ -8027,7 +8062,7 @@ goto TailCall_cReal;
 					"[fp_log10(x)]",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-				goto Lhd;
+				goto Lhg;
 			}
 			break;
 		}
@@ -8042,30 +8077,30 @@ goto TailCall_cReal;
 		switch(ByteCodePtr[0])
 		{
 		case cExp:
-			FP_TRACE_BYTECODE_OPTIMIZATION(554,"cExp cLog2", "[DO_STACKPLUS1] [fp_log2(fp_const_e<Value_t>())] cMul", "");
+			FP_TRACE_BYTECODE_OPTIMIZATION(556,"cExp cLog2", "[DO_STACKPLUS1] [fp_const_log2inv<Value_t>()] cMul", "");
 			incStackPtr(1);
 			mStackPtr -= 1;
-			goto Lhe;
+			goto Lhh;
 		case cExp2:
 			FP_TRACE_BYTECODE_OPTIMIZATION(409,"cExp2 cLog2", "", "");
-			goto Ldr;
+			goto Ldt;
 		case cMul:
 			if(ByteCodePtr[-1] == cImmed)
 			{
 				x = ImmedPtr[0];
 				if(x>Value_t(0))
 				{
-					FP_TRACE_BYTECODE_OPTIMIZATION(564,
+					FP_TRACE_BYTECODE_OPTIMIZATION(580,
 						"x[x>Value_t(0)] cMul cLog2",
 						"cLog2 [fp_log2(x)] cAdd",
 						"    with x = " << x << "\n");
-					goto Lhf;
+					goto Lhi;
 				}
 			}
 			break;
 		case cSqr:
 			FP_TRACE_BYTECODE_OPTIMIZATION(369,"cSqr cLog2", "cAbs cLog2 cDup cAdd", "");
-			goto Lhg;
+			goto Lhj;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(x>Value_t(0))
@@ -8075,9 +8110,45 @@ goto TailCall_cReal;
 					"[fp_log2(x)]",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-				goto Lhh;
+				goto Lhk;
 			}
 			break;
+		}
+		goto Default1;
+	TailCall_cLog2by:
+	if(!ByteCodePtr)
+	{
+		goto Laa;
+	}
+	[[fallthrough]];
+	case cLog2by:
+		if(ByteCodePtr[0] == cImmed)
+		{
+			x = ImmedPtr[0];
+			if(x==Value_t(0))
+			{
+				FP_TRACE_BYTECODE_OPTIMIZATION(564,
+					"x[x==Value_t(0)] cLog2by",
+					"cLog2 [Value_t()] cMul",
+					"    with x = " << x << "\n");
+				goto Lhl;
+			}
+			if(x==fp_const_log2<Value_t>())
+			{
+				FP_TRACE_BYTECODE_OPTIMIZATION(565,
+					"x[x==fp_const_log2<Value_t>()] cLog2by",
+					"cLog",
+					"    with x = " << x << "\n");
+				goto Lhm;
+			}
+			if(x==fp_const_log10_2<Value_t>())
+			{
+				FP_TRACE_BYTECODE_OPTIMIZATION(566,
+					"x[x==fp_const_log10_2<Value_t>()] cLog2by",
+					"cLog10",
+					"    with x = " << x << "\n");
+				goto Lhn;
+			}
 		}
 		goto Default1;
 	TailCall_cMax:
@@ -8091,7 +8162,7 @@ goto TailCall_cReal;
 		{
 		case cDup:
 			FP_TRACE_BYTECODE_OPTIMIZATION(63,"cDup cMax", "", "");
-			goto Ldr;
+			goto Ldt;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(ByteCodePtr[-1] == cImmed)
@@ -8104,7 +8175,7 @@ goto TailCall_cReal;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lhi;
+				goto Lho;
 			}
 			break;
 		default:
@@ -8125,7 +8196,7 @@ goto TailCall_cReal;
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 						/* ByteCodePtr[-1] = cDup; */ // redundant, matches cDup @ 2
-						goto Ldr;
+						goto Ldt;
 					}
 					break;
 				case cMax:
@@ -8140,7 +8211,7 @@ goto TailCall_cReal;
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 						/* ByteCodePtr[-1] = cMax; */ // redundant, matches cMax @ 2
-						goto Ldr;
+						goto Ldt;
 					}
 					break;
 				}
@@ -8158,7 +8229,7 @@ goto TailCall_cReal;
 		{
 		case cDup:
 			FP_TRACE_BYTECODE_OPTIMIZATION(62,"cDup cMin", "", "");
-			goto Ldr;
+			goto Ldt;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(ByteCodePtr[-1] == cImmed)
@@ -8171,7 +8242,7 @@ goto TailCall_cReal;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lhj;
+				goto Lhp;
 			}
 			break;
 		default:
@@ -8192,7 +8263,7 @@ goto TailCall_cReal;
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 						/* ByteCodePtr[-1] = cDup; */ // redundant, matches cDup @ 2
-						goto Ldr;
+						goto Ldt;
 					}
 					break;
 				case cMin:
@@ -8207,7 +8278,7 @@ goto TailCall_cReal;
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 						/* ByteCodePtr[-1] = cMin; */ // redundant, matches cMin @ 2
-						goto Ldr;
+						goto Ldt;
 					}
 					break;
 				}
@@ -8236,7 +8307,7 @@ goto TailCall_cReal;
 						    << ", y = " << y
 						    << "\n");
 					/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-					goto Lhk;
+					goto Lhq;
 				}
 			}
 		}
@@ -8259,30 +8330,30 @@ goto TailCall_cReal;
 					B = ByteCodePtr[-3];
 					if(B==A)
 					{
-						FP_TRACE_BYTECODE_OPTIMIZATION(582,
+						FP_TRACE_BYTECODE_OPTIMIZATION(598,
 							"B[B==A] cCos A[IsVarOpcode(A)&&mData->mByteCode.size()>3] cCsc cMul",
 							"B cCot",
 							"    with A = " << FP_TRACE_OPCODENAME(A)
 							    << ", B = " << FP_TRACE_OPCODENAME(B)
 							    << "\n");
 						/* ByteCodePtr[-3] = B; */ // redundant, matches B @ 4
-						goto Lhl;
+						goto Lhr;
 					}
 				}
 			}
 			goto Default8;
 		case cDup:
 			FP_TRACE_BYTECODE_OPTIMIZATION(238,"cDup cMul", "cSqr", "");
-			goto Lhm;
+			goto Lhs;
 		case cInv:
 			FP_TRACE_BYTECODE_OPTIMIZATION(259,"cInv cMul", "cDiv", "");
-			goto Lhn;
+			goto Lht;
 		case cNeg:
 			switch(ByteCodePtr[-1])
 			{
 			case cDup:
 				FP_TRACE_BYTECODE_OPTIMIZATION(541,"cDup cNeg cMul", "cSqr cNeg", "");
-				goto Lho;
+				goto Lia;
 			default:
 				A = ByteCodePtr[-1];
 				if(IsVarOpcode(A))
@@ -8299,7 +8370,7 @@ goto TailCall_cReal;
 								    << ", B = " << FP_TRACE_OPCODENAME(B)
 								    << "\n");
 							/* ByteCodePtr[-3] = B; */ // redundant, matches B @ 4
-							goto Lhp;
+							goto Lib;
 						}
 					}
 				}
@@ -8315,7 +8386,7 @@ goto TailCall_cReal;
 						"cDup x cPow cMul",
 						"[x+Value_t(1)] cPow",
 						"    with x = " << x << "\n");
-					goto Lhq;
+					goto Lic;
 				}
 			}
 			goto Default8;
@@ -8337,7 +8408,7 @@ goto TailCall_cReal;
 							    << "\n");
 						/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 						/* opcode = cMul; */ // redundant, matches cMul @ 0
-						goto Lhr;
+						goto Lid;
 					}
 					goto Default9;
 				default: Default9:;
@@ -8357,7 +8428,7 @@ goto TailCall_cReal;
 								    << "\n");
 							/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
 							/* opcode = cMul; */ // redundant, matches cMul @ 0
-							goto Lhs;
+							goto Lie;
 						default:
 							B = ByteCodePtr[-2];
 							if(IsBinaryOpcode(B)&&!HasInvalidRangesOpcode(B))
@@ -8375,7 +8446,7 @@ goto TailCall_cReal;
 										    << ", y = " << y
 										    << "\n");
 									/* opcode = cMul; */ // redundant, matches cMul @ 0
-									goto Lht;
+									goto Lif;
 								default:
 									C = ByteCodePtr[-3];
 									if(IsVarOpcode(C))
@@ -8389,7 +8460,7 @@ goto TailCall_cReal;
 											    << ", C = " << FP_TRACE_OPCODENAME(C)
 											    << "\n");
 										/* opcode = cMul; */ // redundant, matches cMul @ 0
-										goto Lia;
+										goto Lig;
 									}
 									if(IsUnaryOpcode(C)&&!HasInvalidRangesOpcode(C))
 									{
@@ -8402,7 +8473,7 @@ goto TailCall_cReal;
 											    << ", C = " << FP_TRACE_OPCODENAME(C)
 											    << "\n");
 										/* opcode = cMul; */ // redundant, matches cMul @ 0
-										goto Lib;
+										goto Lih;
 									}
 								}
 							}
@@ -8417,7 +8488,7 @@ goto TailCall_cReal;
 									    << "\n");
 								/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 								/* opcode = cMul; */ // redundant, matches cMul @ 0
-								goto Lhr;
+								goto Lid;
 							}
 							if(IsUnaryOpcode(B)&&!HasInvalidRangesOpcode(B))
 							{
@@ -8429,7 +8500,7 @@ goto TailCall_cReal;
 									    << ", B = " << FP_TRACE_OPCODENAME(B)
 									    << "\n");
 								/* opcode = cMul; */ // redundant, matches cMul @ 0
-								goto Lic;
+								goto Lii;
 							}
 						}
 					}
@@ -8442,7 +8513,7 @@ goto TailCall_cReal;
 							    << ", A = " << FP_TRACE_OPCODENAME(A)
 							    << "\n");
 						/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
-						goto Lid;
+						goto Lij;
 					}
 					if(IsUnaryOpcode(A)&&!HasInvalidRangesOpcode(A))
 					{
@@ -8454,8 +8525,33 @@ goto TailCall_cReal;
 							    << "\n");
 						/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 						/* opcode = cMul; */ // redundant, matches cMul @ 0
-						goto Lie;
+						goto Lik;
 					}
+				}
+			}
+			if(x!=Value_t(0))
+			{
+				switch(ByteCodePtr[-1])
+				{
+				case cLog:
+					FP_TRACE_BYTECODE_OPTIMIZATION(567,
+						"cLog x[x!=Value_t(0)] cMul",
+						"[x*fp_const_log2<Value_t>()] cLog2by",
+						"    with x = " << x << "\n");
+					goto Lil;
+				case cLog10:
+					FP_TRACE_BYTECODE_OPTIMIZATION(568,
+						"cLog10 x[x!=Value_t(0)] cMul",
+						"[x*fp_const_log10_2<Value_t>()] cLog2by",
+						"    with x = " << x << "\n");
+					goto Lim;
+				case cLog2:
+					FP_TRACE_BYTECODE_OPTIMIZATION(562,
+						"cLog2 x[x!=Value_t(0)] cMul",
+						"[x] cLog2by",
+						"    with x = " << x << "\n");
+					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
+					goto Lin;
 				}
 			}
 			switch(ByteCodePtr[-1])
@@ -8470,14 +8566,14 @@ goto TailCall_cReal;
 							"cDup[x+x==Value_t(1)] cAdd x cMul",
 							"",
 							"    with x = " << x << "\n");
-						goto Lif;
+						goto Lio;
 					}
 					FP_TRACE_BYTECODE_OPTIMIZATION(382,
 						"cDup cAdd x cMul",
 						"[x+x] cMul",
 						"    with x = " << x << "\n");
 					/* opcode = cMul; */ // redundant, matches cMul @ 0
-					goto Lig;
+					goto Lip;
 				case cMul:
 					if(ByteCodePtr[-3] == cImmed)
 					{
@@ -8492,7 +8588,7 @@ goto TailCall_cReal;
 								    << ", y = " << y
 								    << ", A = " << FP_TRACE_OPCODENAME(A)
 								    << "\n");
-							goto Lih;
+							goto Liq;
 						}
 					}
 					break;
@@ -8505,7 +8601,7 @@ goto TailCall_cReal;
 						    << ", y = " << y
 						    << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
-					goto Lii;
+					goto Lir;
 				}
 				break;
 			case cDeg:
@@ -8516,7 +8612,7 @@ goto TailCall_cReal;
 				incStackPtr(1);
 				mStackPtr -= 1;
 				/* opcode = cMul; */ // redundant, matches cMul @ 0
-				goto Lij;
+				goto Lis;
 			case cDiv:
 				B = ByteCodePtr[-2];
 				if(IsVarOpcode(B))
@@ -8535,7 +8631,7 @@ goto TailCall_cReal;
 								    << ", y = " << y
 								    << "\n");
 							/* ByteCodePtr[-4] = cImmed; */ // redundant, matches y @ 5
-							goto Lik;
+							goto Lit;
 						}
 						break;
 					case cNeg:
@@ -8545,7 +8641,7 @@ goto TailCall_cReal;
 							"    with x = " << x
 							    << ", B = " << FP_TRACE_OPCODENAME(B)
 							    << "\n");
-						goto Lil;
+						goto Lja;
 					case cImmed:
 						y = ImmedPtr[-1];
 						FP_TRACE_BYTECODE_OPTIMIZATION(342,
@@ -8556,7 +8652,7 @@ goto TailCall_cReal;
 							    << ", y = " << y
 							    << "\n");
 						/* ByteCodePtr[-3] = cImmed; */ // redundant, matches y @ 4
-						goto Lim;
+						goto Ljb;
 					}
 				}
 				break;
@@ -8573,14 +8669,14 @@ goto TailCall_cReal;
 								"cMul",
 								"    with x = " << x << "\n");
 							/* opcode = cMul; */ // redundant, matches cMul @ 0
-							goto Lin;
+							goto Ljc;
 						}
 						FP_TRACE_BYTECODE_OPTIMIZATION(384,
 							"cDup cAdd cMul x cMul",
 							"cMul [x+x] cMul",
 							"    with x = " << x << "\n");
 						/* opcode = cMul; */ // redundant, matches cMul @ 0
-						goto Lio;
+						goto Ljd;
 					}
 					break;
 				case cImmed:
@@ -8593,7 +8689,7 @@ goto TailCall_cReal;
 							"    with x = " << x
 							    << ", y = " << y
 							    << "\n");
-						goto Lip;
+						goto Lje;
 					}
 					if((y*x)==fp_const_rad_to_deg<Value_t>())
 					{
@@ -8603,7 +8699,7 @@ goto TailCall_cReal;
 							"    with x = " << x
 							    << ", y = " << y
 							    << "\n");
-						goto Ldg;
+						goto Ldi;
 					}
 					if((y*x)==fp_const_deg_to_rad<Value_t>())
 					{
@@ -8613,7 +8709,7 @@ goto TailCall_cReal;
 							"    with x = " << x
 							    << ", y = " << y
 							    << "\n");
-						goto Ldh;
+						goto Ldj;
 					}
 					FP_TRACE_BYTECODE_OPTIMIZATION(156,
 						"y cMul x cMul",
@@ -8623,7 +8719,7 @@ goto TailCall_cReal;
 						    << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
 					/* opcode = cMul; */ // redundant, matches cMul @ 0
-					goto Liq;
+					goto Ljf;
 				}
 				break;
 			case cNeg:
@@ -8632,7 +8728,7 @@ goto TailCall_cReal;
 					"[-x] cMul",
 					"    with x = " << x << "\n");
 				/* opcode = cMul; */ // redundant, matches cMul @ 0
-				goto Lir;
+				goto Ljg;
 			case cRDiv:
 				switch(ByteCodePtr[-2])
 				{
@@ -8647,7 +8743,7 @@ goto TailCall_cReal;
 							    << ", y = " << y
 							    << "\n");
 						/* ByteCodePtr[-3] = cImmed; */ // redundant, matches y @ 4
-						goto Lis;
+						goto Ljh;
 					}
 					break;
 				case cNeg:
@@ -8655,7 +8751,7 @@ goto TailCall_cReal;
 						"cNeg cRDiv x cMul",
 						"[-x] cMul cRDiv",
 						"    with x = " << x << "\n");
-					goto Lit;
+					goto Lji;
 				case cImmed:
 					y = ImmedPtr[-1];
 					FP_TRACE_BYTECODE_OPTIMIZATION(349,
@@ -8665,7 +8761,7 @@ goto TailCall_cReal;
 						    << ", y = " << y
 						    << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
-					goto Lja;
+					goto Ljj;
 				}
 				break;
 			case cRad:
@@ -8676,7 +8772,7 @@ goto TailCall_cReal;
 				incStackPtr(1);
 				mStackPtr -= 1;
 				/* opcode = cMul; */ // redundant, matches cMul @ 0
-				goto Ljb;
+				goto Ljk;
 			case cSub:
 				if(ByteCodePtr[-2] == cMul)
 				{
@@ -8693,7 +8789,7 @@ goto TailCall_cReal;
 								    << ", y = " << y
 								    << ", A = " << FP_TRACE_OPCODENAME(A)
 								    << "\n");
-							goto Ljc;
+							goto Ljl;
 						}
 					}
 				}
@@ -8707,7 +8803,23 @@ goto TailCall_cReal;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Ljd;
+				goto Ljm;
+			}
+			y = ImmedPtr[0];
+			if(ByteCodePtr[-1] == cLog2by)
+			{
+				if(ByteCodePtr[-2] == cImmed)
+				{
+					x = ImmedPtr[-1];
+					FP_TRACE_BYTECODE_OPTIMIZATION(563,
+						"x cLog2by y cMul",
+						"[x*y] cLog2by",
+						"    with y = " << y
+						    << ", x = " << x
+						    << "\n");
+					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches x @ 3
+					goto Ljn;
+				}
 			}
 			if(x==Value_t(1))
 			{
@@ -8715,7 +8827,7 @@ goto TailCall_cReal;
 					"x[x==Value_t(1)] cMul",
 					"",
 					"    with x = " << x << "\n");
-				goto Lbe;
+				goto Lbf;
 			}
 			if(x==Value_t(-1))
 			{
@@ -8723,7 +8835,7 @@ goto TailCall_cReal;
 					"x[x==Value_t(-1)] cMul",
 					"cNeg",
 					"    with x = " << x << "\n");
-				goto Lje;
+				goto Ljo;
 			}
 			if(x==Value_t(2))
 			{
@@ -8731,7 +8843,7 @@ goto TailCall_cReal;
 					"x[x==Value_t(2)] cMul",
 					"cDup cAdd",
 					"    with x = " << x << "\n");
-				goto Ljf;
+				goto Ljp;
 			}
 			if(x==fp_const_rad_to_deg<Value_t>())
 			{
@@ -8739,7 +8851,7 @@ goto TailCall_cReal;
 					"x[x==fp_const_rad_to_deg<Value_t>()] cMul",
 					"cDeg",
 					"    with x = " << x << "\n");
-				goto Ljg;
+				goto Ljq;
 			}
 			if(x==fp_const_deg_to_rad<Value_t>())
 			{
@@ -8747,7 +8859,7 @@ goto TailCall_cReal;
 					"x[x==fp_const_deg_to_rad<Value_t>()] cMul",
 					"cRad",
 					"    with x = " << x << "\n");
-				goto Ljh;
+				goto Ljr;
 			}
 			break;
 		default: Default8:;
@@ -8768,7 +8880,7 @@ goto TailCall_cReal;
 							    << "\n");
 						incStackPtr(1);
 						mStackPtr -= 1;
-						goto Lji;
+						goto Ljs;
 					}
 					goto Default10;
 				case cMul:
@@ -8785,7 +8897,7 @@ goto TailCall_cReal;
 								    << ", B = " << FP_TRACE_OPCODENAME(B)
 								    << "\n");
 							/* ByteCodePtr[-3] = B; */ // redundant, matches B @ 4
-							goto Lhp;
+							goto Lib;
 						}
 						goto Default11;
 					default: Default11:;
@@ -8800,7 +8912,7 @@ goto TailCall_cReal;
 								    << "\n");
 							/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 							/* opcode = cMul; */ // redundant, matches cMul @ 0
-							goto Ljj;
+							goto Ljt;
 						}
 					}
 					goto Default10;
@@ -8815,7 +8927,7 @@ goto TailCall_cReal;
 							    << ", B = " << FP_TRACE_OPCODENAME(B)
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
-						goto Lho;
+						goto Lia;
 					}
 					goto Default10;
 				case cRDiv:
@@ -8830,7 +8942,7 @@ goto TailCall_cReal;
 							    << "\n");
 						incStackPtr(1);
 						mStackPtr -= 1;
-						goto Ljk;
+						goto Lka;
 					}
 					FP_TRACE_BYTECODE_OPTIMIZATION(346,
 						"cRDiv A[IsVarOpcode(A)] cMul",
@@ -8838,7 +8950,7 @@ goto TailCall_cReal;
 						"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 					incStackPtr(1);
 					mStackPtr -= 1;
-					goto Ljl;
+					goto Lkb;
 				default: Default10:;
 					B = ByteCodePtr[-1];
 					if(B==A)
@@ -8850,7 +8962,7 @@ goto TailCall_cReal;
 							    << ", B = " << FP_TRACE_OPCODENAME(B)
 							    << "\n");
 						/* ByteCodePtr[-1] = B; */ // redundant, matches B @ 2
-						goto Lhm;
+						goto Lhs;
 					}
 				}
 			}
@@ -8878,7 +8990,7 @@ goto TailCall_cReal;
 								/* ByteCodePtr[-4] = D; */ // redundant, matches D @ 5
 								/* ByteCodePtr[-3] = C; */ // redundant, matches C @ 4
 								/* opcode = cMul; */ // redundant, matches cMul @ 0
-								goto Ljm;
+								goto Lkc;
 							}
 						}
 					}
@@ -8907,7 +9019,7 @@ goto TailCall_cReal;
 						"    with x = " << x << "\n");
 					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 					/* opcode = cNEqual; */ // redundant, matches cNEqual @ 0
-					goto Ljn;
+					goto Lkd;
 				case cSqr:
 					FP_TRACE_BYTECODE_OPTIMIZATION(430,
 						"cSqr x[x==Value_t(0)] cNEqual",
@@ -8915,7 +9027,7 @@ goto TailCall_cReal;
 						"    with x = " << x << "\n");
 					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 					/* opcode = cNEqual; */ // redundant, matches cNEqual @ 0
-					goto Ljn;
+					goto Lkd;
 				default:
 					A = ByteCodePtr[-1];
 					if(IsLogicalOpcode(A))
@@ -8927,7 +9039,7 @@ goto TailCall_cReal;
 							    << ", A = " << FP_TRACE_OPCODENAME(A)
 							    << "\n");
 						/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
-						goto Lbe;
+						goto Lbf;
 					}
 				}
 			}
@@ -8943,7 +9055,7 @@ goto TailCall_cReal;
 						    << ", A = " << FP_TRACE_OPCODENAME(A)
 						    << "\n");
 					/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
-					goto Ldo;
+					goto Ldq;
 				}
 			}
 			if(ByteCodePtr[-1] == cImmed)
@@ -8956,7 +9068,7 @@ goto TailCall_cReal;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Ljo;
+				goto Lke;
 			}
 		}
 		goto Default1;
@@ -8978,12 +9090,12 @@ goto TailCall_cReal;
 					"[-x] cMul",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches x @ 2
-				goto Ljp;
+				goto Lkf;
 			}
 			break;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(64,"cNeg cNeg", "", "");
-			goto Ldr;
+			goto Ldt;
 		case cSin:
 			if(ByteCodePtr[-1] == cMul)
 			{
@@ -8995,7 +9107,7 @@ goto TailCall_cReal;
 						"[-x] cMul cSin",
 						"    with x = " << x << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches x @ 3
-					goto Ljq;
+					goto Lkg;
 				}
 			}
 			break;
@@ -9010,7 +9122,7 @@ goto TailCall_cReal;
 						"[-x] cMul cSinh",
 						"    with x = " << x << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches x @ 3
-					goto Ljr;
+					goto Lkh;
 				}
 			}
 			break;
@@ -9025,7 +9137,7 @@ goto TailCall_cReal;
 						"[-x] cMul cTan",
 						"    with x = " << x << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches x @ 3
-					goto Ljs;
+					goto Lki;
 				}
 			}
 			break;
@@ -9040,7 +9152,7 @@ goto TailCall_cReal;
 						"[-x] cMul cTanh",
 						"    with x = " << x << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches x @ 3
-					goto Ljt;
+					goto Lkj;
 				}
 			}
 			break;
@@ -9051,7 +9163,7 @@ goto TailCall_cReal;
 				"[-x]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lka;
+			goto Lkk;
 		}
 		goto Default1;
 	TailCall_cNot:
@@ -9066,7 +9178,7 @@ goto TailCall_cReal;
 		case cAbs:
 			FP_TRACE_BYTECODE_OPTIMIZATION(292,"cAbs cNot", "cNot", "");
 			/* opcode = cNot; */ // redundant, matches cNot @ 0
-			goto Lkb;
+			goto Lkl;
 		case cAbsNot:
 			A = ByteCodePtr[-1];
 			if(IsLogicalOpcode(A))
@@ -9076,7 +9188,7 @@ goto TailCall_cReal;
 					"A",
 					"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 				/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
-				goto Ldr;
+				goto Ldt;
 			}
 			if(A!=cImmed)
 			{
@@ -9085,41 +9197,41 @@ goto TailCall_cReal;
 					"A cAbsNotNot",
 					"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 				/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
-				goto Lkc;
+				goto Lkm;
 			}
 			goto Default12;
 		case cAbsNotNot:
 			FP_TRACE_BYTECODE_OPTIMIZATION(296,"cAbsNotNot cNot", "cAbsNot", "");
-			goto Lkd;
+			goto Lkn;
 		case cEqual:
 			FP_TRACE_BYTECODE_OPTIMIZATION(265,"cEqual cNot", "cNEqual", "");
-			goto Lke;
+			goto Lko;
 		case cGreater:
 			FP_TRACE_BYTECODE_OPTIMIZATION(263,"cGreater cNot", "cLessOrEq", "");
-			goto Lkf;
+			goto Lkp;
 		case cGreaterOrEq:
 			FP_TRACE_BYTECODE_OPTIMIZATION(264,"cGreaterOrEq cNot", "cLess", "");
-			goto Lkg;
+			goto Lkq;
 		case cLess:
 			FP_TRACE_BYTECODE_OPTIMIZATION(261,"cLess cNot", "cGreaterOrEq", "");
-			goto Lkh;
+			goto Lkr;
 		case cLessOrEq:
 			FP_TRACE_BYTECODE_OPTIMIZATION(262,"cLessOrEq cNot", "cGreater", "");
-			goto Lki;
+			goto Lks;
 		case cNEqual:
 			FP_TRACE_BYTECODE_OPTIMIZATION(266,"cNEqual cNot", "cEqual", "");
-			goto Lkj;
+			goto Lkt;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(291,"cNeg cNot", "cNot", "");
 			/* opcode = cNot; */ // redundant, matches cNot @ 0
-			goto Lkb;
+			goto Lkl;
 		case cNot:
 			FP_TRACE_BYTECODE_OPTIMIZATION(294,"cNot cNot", "cNotNot", "");
-			goto Lbj;
+			goto Lbl;
 		case cNotNot:
 			FP_TRACE_BYTECODE_OPTIMIZATION(295,"cNotNot cNot", "cNot", "");
 			/* opcode = cNot; */ // redundant, matches cNot @ 0
-			goto Lkb;
+			goto Lkl;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(130,
@@ -9127,7 +9239,7 @@ goto TailCall_cReal;
 				"[fp_not(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lkk;
+			goto Lla;
 		default: Default12:;
 			A = ByteCodePtr[0];
 			if(IsNeverNegativeValueOpcode(A))
@@ -9137,7 +9249,7 @@ goto TailCall_cReal;
 					"A cAbsNot",
 					"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 				/* ByteCodePtr[0] = A; */ // redundant, matches A @ 1
-				goto Lkl;
+				goto Llb;
 			}
 		}
 		goto Default1;
@@ -9166,7 +9278,7 @@ goto TailCall_cReal;
 		{
 		case cDup:
 			FP_TRACE_BYTECODE_OPTIMIZATION(288,"cDup cOr", "cNotNot", "");
-			goto Lbj;
+			goto Lbl;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(ByteCodePtr[-1] == cImmed)
@@ -9179,7 +9291,7 @@ goto TailCall_cReal;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lkm;
+				goto Llc;
 			}
 			break;
 		}
@@ -9203,7 +9315,7 @@ goto TailCall_cReal;
 						"cAbs [x+x] cPow",
 						"    with x = " << x << "\n");
 					/* opcode = cPow; */ // redundant, matches cPow @ 0
-					goto Lkn;
+					goto Lld;
 				}
 			}
 			if(isInteger(x))
@@ -9216,14 +9328,14 @@ goto TailCall_cReal;
 						"[x] cMul cExp",
 						"    with x = " << x << "\n");
 					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
-					goto Lko;
+					goto Lle;
 				case cExp2:
 					FP_TRACE_BYTECODE_OPTIMIZATION(42,
 						"cExp2 x[isInteger(x)] cPow",
 						"[x] cMul cExp2",
 						"    with x = " << x << "\n");
 					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
-					goto Lkp;
+					goto Llf;
 				case cPow:
 					if(ByteCodePtr[-2] == cImmed)
 					{
@@ -9238,7 +9350,7 @@ goto TailCall_cReal;
 								    << "\n");
 							/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
 							/* opcode = cPow; */ // redundant, matches cPow @ 0
-							goto Lkq;
+							goto Llg;
 						}
 					}
 					FP_TRACE_BYTECODE_OPTIMIZATION(43,
@@ -9247,7 +9359,7 @@ goto TailCall_cReal;
 						"    with x = " << x << "\n");
 					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 					/* opcode = cPow; */ // redundant, matches cPow @ 0
-					goto Lkr;
+					goto Llh;
 				}
 			}
 			if(isEvenInteger(x))
@@ -9261,7 +9373,7 @@ goto TailCall_cReal;
 						"    with x = " << x << "\n");
 					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 					/* opcode = cPow; */ // redundant, matches cPow @ 0
-					goto Lks;
+					goto Lli;
 				case cMul:
 					if(ByteCodePtr[-2] == cAbs)
 					{
@@ -9270,7 +9382,7 @@ goto TailCall_cReal;
 							"cMul [x] cPow",
 							"    with x = " << x << "\n");
 						/* opcode = cPow; */ // redundant, matches cPow @ 0
-						goto Lkt;
+						goto Llj;
 					}
 					break;
 				}
@@ -9284,7 +9396,7 @@ goto TailCall_cReal;
 				incStackPtr(1);
 				mStackPtr -= 1;
 				/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-				goto Lla;
+				goto Llk;
 			}
 			if(x==fp_const_preciseDouble<Value_t>(0.5))
 			{
@@ -9292,7 +9404,7 @@ goto TailCall_cReal;
 					"x[x==fp_const_preciseDouble<Value_t>(0.5)] cPow",
 					"cSqrt",
 					"    with x = " << x << "\n");
-				goto Llb;
+				goto Lll;
 			}
 			if(x==fp_inv(Value_t(3)))
 			{
@@ -9300,7 +9412,7 @@ goto TailCall_cReal;
 					"x[x==fp_inv(Value_t(3))] cPow",
 					"cCbrt",
 					"    with x = " << x << "\n");
-				goto Llc;
+				goto Llm;
 			}
 			if(x==fp_inv(Value_t(-3)))
 			{
@@ -9308,7 +9420,7 @@ goto TailCall_cReal;
 					"x[x==fp_inv(Value_t(-3))] cPow",
 					"cCbrt cInv",
 					"    with x = " << x << "\n");
-				goto Lld;
+				goto Lln;
 			}
 			if(x==fp_const_preciseDouble<Value_t>(-0.5))
 			{
@@ -9316,7 +9428,7 @@ goto TailCall_cReal;
 					"x[x==fp_const_preciseDouble<Value_t>(-0.5)] cPow",
 					"cRSqrt",
 					"    with x = " << x << "\n");
-				goto Lle;
+				goto Llo;
 			}
 			if(x==Value_t(-1))
 			{
@@ -9324,7 +9436,7 @@ goto TailCall_cReal;
 					"x[x==Value_t(-1)] cPow",
 					"cInv",
 					"    with x = " << x << "\n");
-				goto Llf;
+				goto Llp;
 			}
 			switch(ByteCodePtr[-1])
 			{
@@ -9341,7 +9453,7 @@ goto TailCall_cReal;
 							    << ", y = " << y
 							    << "\n");
 						/* opcode = cPow; */ // redundant, matches cPow @ 0
-						goto Llg;
+						goto Llq;
 					}
 					FP_TRACE_BYTECODE_OPTIMIZATION(395,
 						"y cPow x cPow",
@@ -9351,7 +9463,7 @@ goto TailCall_cReal;
 						    << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
 					/* opcode = cPow; */ // redundant, matches cPow @ 0
-					goto Lkq;
+					goto Llg;
 				}
 				break;
 			case cSqr:
@@ -9360,7 +9472,7 @@ goto TailCall_cReal;
 					"[x+x] cPow",
 					"    with x = " << x << "\n");
 				/* opcode = cPow; */ // redundant, matches cPow @ 0
-				goto Llh;
+				goto Llr;
 			case cImmed:
 				y = ImmedPtr[-1];
 				if(y!=Value_t(0)||x>=Value_t(0))
@@ -9372,7 +9484,7 @@ goto TailCall_cReal;
 						    << ", y = " << y
 						    << "\n");
 					/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-					goto Lli;
+					goto Lls;
 				}
 				break;
 			}
@@ -9394,11 +9506,11 @@ goto TailCall_cReal;
 		switch(ByteCodePtr[0])
 		{
 		case cSinCos:
-			FP_TRACE_BYTECODE_OPTIMIZATION(577,"cSinCos cRDiv", "cCot", "");
-			goto Lgj;
+			FP_TRACE_BYTECODE_OPTIMIZATION(593,"cSinCos cRDiv", "cCot", "");
+			goto Lgk;
 		case cSinhCosh:
-			FP_TRACE_BYTECODE_OPTIMIZATION(584,"cSinhCosh cRDiv", "cTanh cInv", "");
-			goto Llj;
+			FP_TRACE_BYTECODE_OPTIMIZATION(600,"cSinhCosh cRDiv", "cTanh cInv", "");
+			goto Llt;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(x==Value_t(1))
@@ -9407,7 +9519,7 @@ goto TailCall_cReal;
 					"x[x==Value_t(1)] cRDiv",
 					"cInv",
 					"    with x = " << x << "\n");
-				goto Llf;
+				goto Llp;
 			}
 			break;
 		}
@@ -9423,10 +9535,10 @@ goto TailCall_cReal;
 		{
 		case cInv:
 			FP_TRACE_BYTECODE_OPTIMIZATION(246,"cInv cRSqrt", "cSqrt", "");
-			goto Lgf;
+			goto Lgg;
 		case cSqr:
 			FP_TRACE_BYTECODE_OPTIMIZATION(248,"cSqr cRSqrt", "cInv cAbs", "");
-			goto Llk;
+			goto Lma;
 		}
 		goto Default1;
 	TailCall_cRSub:
@@ -9439,7 +9551,7 @@ goto TailCall_cReal;
 		if(ByteCodePtr[0] == cDup)
 		{
 			FP_TRACE_BYTECODE_OPTIMIZATION(80,"cDup cRSub", "[Value_t()] cMul", "");
-			goto Lll;
+			goto Lmb;
 		}
 		goto Default1;
 	TailCall_cRad:
@@ -9462,7 +9574,7 @@ goto TailCall_cReal;
 				incStackPtr(1);
 				mStackPtr -= 1;
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches x @ 2
-				goto Llm;
+				goto Lmc;
 			}
 			break;
 		case cImmed:
@@ -9472,7 +9584,7 @@ goto TailCall_cReal;
 				"[DegreesToRadians(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lln;
+			goto Lmd;
 		}
 		goto Default1;
 	TailCall_cSec:
@@ -9485,10 +9597,10 @@ goto TailCall_cReal;
 		switch(ByteCodePtr[0])
 		{
 		case cAtan:
-			FP_TRACE_BYTECODE_OPTIMIZATION(589,"cAtan cSec", "cSqr [DO_STACKPLUS1] [Value_t(1)] cAdd cSqrt", "");
+			FP_TRACE_BYTECODE_OPTIMIZATION(605,"cAtan cSec", "cSqr [DO_STACKPLUS1] [Value_t(1)] cAdd cSqrt", "");
 			incStackPtr(1);
 			mStackPtr -= 1;
-			goto Lcg;
+			goto Lci;
 		default:
 			A = ByteCodePtr[0];
 			if(IsVarOpcode(A)&&mData->mByteCode.size()>2)
@@ -9499,7 +9611,7 @@ goto TailCall_cReal;
 					B = ByteCodePtr[-2];
 					if(B==A)
 					{
-						FP_TRACE_BYTECODE_OPTIMIZATION(571,
+						FP_TRACE_BYTECODE_OPTIMIZATION(587,
 							"B[B==A] cCos A[IsVarOpcode(A)&&mData->mByteCode.size()>2] cSec",
 							"B cCos cDup cInv",
 							"    with A = " << FP_TRACE_OPCODENAME(A)
@@ -9507,21 +9619,21 @@ goto TailCall_cReal;
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 						/* ByteCodePtr[-1] = cCos; */ // redundant, matches cCos @ 2
-						goto Lcd;
+						goto Lcf;
 					}
 					break;
 				case cSin:
 					B = ByteCodePtr[-2];
 					if(B==A)
 					{
-						FP_TRACE_BYTECODE_OPTIMIZATION(569,
+						FP_TRACE_BYTECODE_OPTIMIZATION(585,
 							"B[B==A] cSin A[IsVarOpcode(A)&&mData->mByteCode.size()>2] cSec",
 							"B cSinCos cInv",
 							"    with A = " << FP_TRACE_OPCODENAME(A)
 							    << ", B = " << FP_TRACE_OPCODENAME(B)
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
-						goto Llo;
+						goto Lme;
 					}
 					break;
 				}
@@ -9539,7 +9651,7 @@ goto TailCall_cReal;
 		{
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(305,"cNeg cSin", "cSin cNeg", "");
-			goto Llp;
+			goto Lmf;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(195,
@@ -9547,7 +9659,7 @@ goto TailCall_cReal;
 				"[fp_sin(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Llq;
+			goto Lmg;
 		default:
 			A = ByteCodePtr[0];
 			if(IsVarOpcode(A)&&mData->mByteCode.size()>2)
@@ -9557,7 +9669,7 @@ goto TailCall_cReal;
 					B = ByteCodePtr[-2];
 					if(B==A)
 					{
-						FP_TRACE_BYTECODE_OPTIMIZATION(573,
+						FP_TRACE_BYTECODE_OPTIMIZATION(589,
 							"B[B==A] cCsc A[IsVarOpcode(A)&&mData->mByteCode.size()>2] cSin",
 							"B cCsc cDup cInv",
 							"    with A = " << FP_TRACE_OPCODENAME(A)
@@ -9565,7 +9677,7 @@ goto TailCall_cReal;
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 						/* ByteCodePtr[-1] = cCsc; */ // redundant, matches cCsc @ 2
-						goto Lcd;
+						goto Lcf;
 					}
 				}
 			}
@@ -9584,13 +9696,13 @@ goto TailCall_cReal;
 			FP_TRACE_BYTECODE_OPTIMIZATION(511,"cAcosh cSinh", "[DO_STACKPLUS1] cSqr [Value_t(-1)] cAdd cSqrt", "");
 			incStackPtr(1);
 			mStackPtr -= 1;
-			goto Llr;
+			goto Lmh;
 		case cAsinh:
 			FP_TRACE_BYTECODE_OPTIMIZATION(414,"cAsinh cSinh", "", "");
-			goto Ldr;
+			goto Ldt;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(306,"cNeg cSinh", "cSinh cNeg", "");
-			goto Lls;
+			goto Lmi;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(196,
@@ -9598,7 +9710,7 @@ goto TailCall_cReal;
 				"[fp_sinh(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Llt;
+			goto Lmj;
 		}
 		goto Default1;
 	TailCall_cSqr:
@@ -9613,14 +9725,14 @@ goto TailCall_cReal;
 		case cAbs:
 			FP_TRACE_BYTECODE_OPTIMIZATION(240,"cAbs cSqr", "cSqr", "");
 			/* opcode = cSqr; */ // redundant, matches cSqr @ 0
-			goto Lma;
+			goto Lmk;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(239,"cNeg cSqr", "cSqr", "");
 			/* opcode = cSqr; */ // redundant, matches cSqr @ 0
-			goto Lma;
+			goto Lmk;
 		case cRSqrt:
 			FP_TRACE_BYTECODE_OPTIMIZATION(247,"cRSqrt cSqr", "cInv", "");
-			goto Lmb;
+			goto Lml;
 		case cSqrt:
 			A = ByteCodePtr[-1];
 			if(IsNeverNegativeValueOpcode(A))
@@ -9630,14 +9742,14 @@ goto TailCall_cReal;
 					"A",
 					"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 				/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
-				goto Ldr;
+				goto Ldt;
 			}
 			goto Default13;
 		default: Default13:;
 			A = ByteCodePtr[0];
 			if(IsComparisonOpcode(A))
 			{
-				FP_TRACE_BYTECODE_OPTIMIZATION(599,
+				FP_TRACE_BYTECODE_OPTIMIZATION(615,
 					"A[IsComparisonOpcode(A)] cSqr",
 					"A",
 					"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
@@ -9663,11 +9775,11 @@ goto TailCall_cReal;
 				{
 					if(ByteCodePtr[-3] == cSqr)
 					{
-						FP_TRACE_BYTECODE_OPTIMIZATION(586,
+						FP_TRACE_BYTECODE_OPTIMIZATION(602,
 							"cSqr A[IsVarOpcode(A)] cSqr cAdd cSqrt",
 							"A cHypot",
 							"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
-						goto Lmc;
+						goto Lmm;
 					}
 				}
 				B = ByteCodePtr[-2];
@@ -9678,13 +9790,13 @@ goto TailCall_cReal;
 					{
 						if(ByteCodePtr[-4] == cSqr)
 						{
-							FP_TRACE_BYTECODE_OPTIMIZATION(587,
+							FP_TRACE_BYTECODE_OPTIMIZATION(603,
 								"cSqr A[IsVarOpcode(A)] B[IsUnaryOpcode(B)] cSqr cAdd cSqrt",
 								"A B cHypot",
 								"    with B = " << FP_TRACE_OPCODENAME(B)
 								    << ", A = " << FP_TRACE_OPCODENAME(A)
 								    << "\n");
-							goto Lmd;
+							goto Lmn;
 						}
 					}
 				}
@@ -9692,10 +9804,10 @@ goto TailCall_cReal;
 			break;
 		case cInv:
 			FP_TRACE_BYTECODE_OPTIMIZATION(244,"cInv cSqrt", "cRSqrt", "");
-			goto Lgi;
+			goto Lgj;
 		case cSqr:
 			FP_TRACE_BYTECODE_OPTIMIZATION(242,"cSqr cSqrt", "cAbs", "");
-			goto Lme;
+			goto Lmo;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(x>=Value_t(0))
@@ -9705,7 +9817,7 @@ goto TailCall_cReal;
 					"[fp_sqrt(x)]",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-				goto Lmf;
+				goto Lmp;
 			}
 			break;
 		}
@@ -9736,7 +9848,7 @@ goto TailCall_cReal;
 								"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 							incStackPtr(2);
 							mStackPtr -= 2;
-							goto Lmg;
+							goto Lmq;
 						}
 						break;
 					case cMul:
@@ -9746,14 +9858,14 @@ goto TailCall_cReal;
 							"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 						incStackPtr(2);
 						mStackPtr -= 2;
-						goto Lmh;
+						goto Lmr;
 					}
 				}
 			}
 			goto Default14;
 		case cDup:
 			FP_TRACE_BYTECODE_OPTIMIZATION(79,"cDup cSub", "[Value_t()] cMul", "");
-			goto Lll;
+			goto Lmb;
 		case cMul:
 			switch(ByteCodePtr[-1])
 			{
@@ -9764,7 +9876,7 @@ goto TailCall_cReal;
 					"[-x] cMul cAdd",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches x @ 2
-				goto Lmi;
+				goto Lms;
 			default:
 				A = ByteCodePtr[-1];
 				if(IsVarOpcode(A))
@@ -9780,7 +9892,7 @@ goto TailCall_cReal;
 							    << "\n");
 						/* ByteCodePtr[-2] = cImmed; */ // redundant, matches x @ 3
 						/* opcode = cSub; */ // redundant, matches cSub @ 0
-						goto Lmj;
+						goto Lmt;
 					}
 				}
 				B = ByteCodePtr[-1];
@@ -9799,7 +9911,7 @@ goto TailCall_cReal;
 								    << "\n");
 							incStackPtr(2);
 							mStackPtr -= 2;
-							goto Lmk;
+							goto Lna;
 						}
 					}
 				}
@@ -9807,7 +9919,7 @@ goto TailCall_cReal;
 			goto Default14;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(236,"cNeg cSub", "cAdd", "");
-			goto Lml;
+			goto Lnb;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(x==Value_t())
@@ -9816,7 +9928,7 @@ goto TailCall_cReal;
 					"x[x==Value_t()] cSub",
 					"",
 					"    with x = " << x << "\n");
-				goto Lbe;
+				goto Lbf;
 			}
 			switch(ByteCodePtr[-1])
 			{
@@ -9831,7 +9943,7 @@ goto TailCall_cReal;
 						    << ", y = " << y
 						    << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
-					goto Lmm;
+					goto Lnc;
 				}
 				break;
 			case cImmed:
@@ -9843,20 +9955,33 @@ goto TailCall_cReal;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lmn;
+				goto Lnd;
 			}
 			FP_TRACE_BYTECODE_OPTIMIZATION(49,
 				"x cSub",
 				"[-x] cAdd",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lmo;
+			goto Lne;
 		default: Default14:;
 			A = ByteCodePtr[0];
 			if(IsVarOpcode(A))
 			{
 				switch(ByteCodePtr[-1])
 				{
+				case cLog2by:
+					if(ByteCodePtr[-2] == cImmed)
+					{
+						x = ImmedPtr[0];
+						FP_TRACE_BYTECODE_OPTIMIZATION(571,
+							"x cLog2by A[IsVarOpcode(A)] cSub",
+							"cLog2 [x] A cFms",
+							"    with A = " << FP_TRACE_OPCODENAME(A)
+							    << ", x = " << x
+							    << "\n");
+						goto Lnf;
+					}
+					break;
 				case cMul:
 					FP_TRACE_BYTECODE_OPTIMIZATION(269,
 						"cMul A[IsVarOpcode(A)] cSub",
@@ -9864,7 +9989,7 @@ goto TailCall_cReal;
 						"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 					incStackPtr(1);
 					mStackPtr -= 1;
-					goto Lmp;
+					goto Lng;
 				case cRSub:
 					if(ByteCodePtr[-2] == cImmed)
 					{
@@ -9875,7 +10000,7 @@ goto TailCall_cReal;
 							"    with A = " << FP_TRACE_OPCODENAME(A)
 							    << ", x = " << x
 							    << "\n");
-						goto Lmq;
+						goto Lnh;
 					}
 					FP_TRACE_BYTECODE_OPTIMIZATION(361,
 						"cRSub A[IsVarOpcode(A)] cSub",
@@ -9883,7 +10008,7 @@ goto TailCall_cReal;
 						"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 					incStackPtr(1);
 					mStackPtr -= 1;
-					goto Lmr;
+					goto Lni;
 				}
 			}
 			B = ByteCodePtr[0];
@@ -9902,7 +10027,7 @@ goto TailCall_cReal;
 							    << "\n");
 						incStackPtr(1);
 						mStackPtr -= 1;
-						goto Lms;
+						goto Lnj;
 					}
 				}
 			}
@@ -9919,10 +10044,10 @@ goto TailCall_cReal;
 		{
 		case cAtan2:
 			FP_TRACE_BYTECODE_OPTIMIZATION(420,"cAtan2 cTan", "cDiv", "");
-			goto Lhn;
+			goto Lht;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(307,"cNeg cTan", "cTan cNeg", "");
-			goto Lmt;
+			goto Lnk;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(199,
@@ -9930,7 +10055,7 @@ goto TailCall_cReal;
 				"[fp_tan(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lna;
+			goto Lnl;
 		default:
 			A = ByteCodePtr[0];
 			if(IsVarOpcode(A)&&mData->mByteCode.size()>2)
@@ -9940,7 +10065,7 @@ goto TailCall_cReal;
 					B = ByteCodePtr[-2];
 					if(B==A)
 					{
-						FP_TRACE_BYTECODE_OPTIMIZATION(575,
+						FP_TRACE_BYTECODE_OPTIMIZATION(591,
 							"B[B==A] cCot A[IsVarOpcode(A)&&mData->mByteCode.size()>2] cTan",
 							"B cCot cDup cInv",
 							"    with A = " << FP_TRACE_OPCODENAME(A)
@@ -9948,7 +10073,7 @@ goto TailCall_cReal;
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 						/* ByteCodePtr[-1] = cCot; */ // redundant, matches cCot @ 2
-						goto Lcd;
+						goto Lcf;
 					}
 				}
 			}
@@ -9965,7 +10090,7 @@ goto TailCall_cReal;
 		{
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(308,"cNeg cTanh", "cTanh cNeg", "");
-			goto Lnb;
+			goto Lnm;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(200,
@@ -9973,7 +10098,7 @@ goto TailCall_cReal;
 				"[fp_tanh(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lnc;
+			goto Lnn;
 		}
 		goto Default1;
 	TailCall_cTrunc:
@@ -9992,7 +10117,7 @@ goto TailCall_cReal;
 				"[fp_trunc(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lnd;
+			goto Lno;
 		default:
 			A = ByteCodePtr[0];
 			if(IsAlwaysIntegerOpcode(A))
@@ -10027,7 +10152,7 @@ goto TailCall_cReal;
 							    << ", y = " << y
 							    << "\n");
 						/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
-						goto Lne;
+						goto Lnp;
 					}
 					break;
 				case cAtan:
@@ -10039,7 +10164,7 @@ goto TailCall_cReal;
 							"    with A = " << FP_TRACE_OPCODENAME(A)
 							    << ", x = " << x
 							    << "\n");
-						goto Lnf;
+						goto Lnq;
 					}
 					break;
 				case cExp:
@@ -10051,7 +10176,7 @@ goto TailCall_cReal;
 							"    with A = " << FP_TRACE_OPCODENAME(A)
 							    << ", x = " << x
 							    << "\n");
-						goto Lng;
+						goto Lnr;
 					}
 					break;
 				case cExp2:
@@ -10063,7 +10188,7 @@ goto TailCall_cReal;
 							"    with A = " << FP_TRACE_OPCODENAME(A)
 							    << ", x = " << x
 							    << "\n");
-						goto Lnh;
+						goto Lns;
 					}
 					break;
 				case cLog:
@@ -10078,7 +10203,7 @@ goto TailCall_cReal;
 							    << ", B = " << FP_TRACE_OPCODENAME(B)
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
-						goto Lni;
+						goto Lnt;
 					}
 					break;
 				case cLog10:
@@ -10093,7 +10218,7 @@ goto TailCall_cReal;
 							    << ", B = " << FP_TRACE_OPCODENAME(B)
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
-						goto Lnj;
+						goto Loa;
 					}
 					break;
 				case cLog2:
@@ -10108,7 +10233,7 @@ goto TailCall_cReal;
 							    << ", B = " << FP_TRACE_OPCODENAME(B)
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
-						goto Lnk;
+						goto Lob;
 					}
 					break;
 				case cMul:
@@ -10125,7 +10250,7 @@ goto TailCall_cReal;
 								    << ", y = " << y
 								    << "\n");
 							/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
-							goto Lnl;
+							goto Loc;
 						}
 						if(y<Value_t(0))
 						{
@@ -10137,7 +10262,7 @@ goto TailCall_cReal;
 								    << ", y = " << y
 								    << "\n");
 							/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
-							goto Lnm;
+							goto Lod;
 						}
 					}
 					break;
@@ -10148,7 +10273,7 @@ goto TailCall_cReal;
 						"    with A = " << FP_TRACE_OPCODENAME(A)
 						    << ", x = " << x
 						    << "\n");
-					goto Lnn;
+					goto Loe;
 				case cPow:
 					if(x>Value_t(0))
 					{
@@ -10165,7 +10290,7 @@ goto TailCall_cReal;
 									    << ", y = " << y
 									    << "\n");
 								/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
-								goto Lno;
+								goto Lof;
 							}
 						}
 					}
@@ -10177,7 +10302,7 @@ goto TailCall_cReal;
 						"    with A = " << FP_TRACE_OPCODENAME(A)
 						    << ", x = " << x
 						    << "\n");
-					goto Lnp;
+					goto Log;
 				case cSqr:
 					if(x>Value_t(0))
 					{
@@ -10187,7 +10312,7 @@ goto TailCall_cReal;
 							"    with A = " << FP_TRACE_OPCODENAME(A)
 							    << ", x = " << x
 							    << "\n");
-						goto Lnq;
+						goto Loh;
 					}
 					break;
 				case cTanh:
@@ -10199,7 +10324,7 @@ goto TailCall_cReal;
 							"    with A = " << FP_TRACE_OPCODENAME(A)
 							    << ", x = " << x
 							    << "\n");
-						goto Lnr;
+						goto Loi;
 					}
 					break;
 				}
@@ -10217,7 +10342,7 @@ goto TailCall_cReal;
 					    << ", B = " << FP_TRACE_OPCODENAME(B)
 					    << "\n");
 				/* ByteCodePtr[0] = B; */ // redundant, matches B @ 1
-				goto Lns;
+				goto Loj;
 			}
 		}
 		if(IsUnaryOpcode(A))
@@ -10241,7 +10366,7 @@ goto TailCall_cReal;
 							    << "\n");
 						/* ByteCodePtr[-2] = D; */ // redundant, matches D @ 3
 						/* ByteCodePtr[-1] = C; */ // redundant, matches C @ 2
-						goto Lnt;
+						goto Lok;
 					}
 				}
 			}
@@ -10260,7 +10385,7 @@ goto TailCall_cReal;
 						B = ByteCodePtr[-3];
 						if(B==A)
 						{
-							FP_TRACE_BYTECODE_OPTIMIZATION(579,
+							FP_TRACE_BYTECODE_OPTIMIZATION(595,
 								"B[B==A] cCos A[IsVarOpcode(A)&&mData->mByteCode.size()>3] cSin C[IsCommutativeOrParamSwappableBinaryOpcode(C)]",
 								"B cSinCos {GetParamSwappedBinaryOpcode(C)}",
 								"    with C = " << FP_TRACE_OPCODENAME(C)
@@ -10268,7 +10393,7 @@ goto TailCall_cReal;
 								    << ", B = " << FP_TRACE_OPCODENAME(B)
 								    << "\n");
 							/* ByteCodePtr[-3] = B; */ // redundant, matches B @ 4
-							goto Loa;
+							goto Lol;
 						}
 					}
 				}
@@ -10282,7 +10407,7 @@ goto TailCall_cReal;
 						B = ByteCodePtr[-3];
 						if(B==A)
 						{
-							FP_TRACE_BYTECODE_OPTIMIZATION(580,
+							FP_TRACE_BYTECODE_OPTIMIZATION(596,
 								"B[B==A] cCosh A[IsVarOpcode(A)&&mData->mByteCode.size()>3] cSinh C[IsCommutativeOrParamSwappableBinaryOpcode(C)]",
 								"B cSinhCosh {GetParamSwappedBinaryOpcode(C)}",
 								"    with C = " << FP_TRACE_OPCODENAME(C)
@@ -10290,7 +10415,7 @@ goto TailCall_cReal;
 								    << ", B = " << FP_TRACE_OPCODENAME(B)
 								    << "\n");
 							/* ByteCodePtr[-3] = B; */ // redundant, matches B @ 4
-							goto Lob;
+							goto Lom;
 						}
 					}
 				}
@@ -10302,7 +10427,7 @@ goto TailCall_cReal;
 Laa: mData->mByteCode.push_back(opcode); return;
 Lab: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-Loc: FP_TRACE_BYTECODE_ADD(cAbs);
+Lon: FP_TRACE_BYTECODE_ADD(cAbs);
      goto TailCall_cAbs;
 Lac: FP_TRACE_BYTECODE_MOD_IMMED(fp_abs(x));
      ImmedPtr[0] = fp_abs(x); return;
@@ -10315,663 +10440,702 @@ Laf: mData->mImmed.push_back(2);
 Lag: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
      mData->mImmed.push_back(2);
-Lod: mData->mByteCode.push_back(cImmed);
-Loe: opcode = cFmma;
-Lof: FP_ReDefinePointers();
-Log: FP_TRACE_BYTECODE_ADD(cFmma);
+Loo: mData->mByteCode.push_back(cImmed);
+Lop: opcode = cFmma;
+Loq: FP_ReDefinePointers();
+Lor: FP_TRACE_BYTECODE_ADD(cFmma);
      goto TailCall_cFmma;
 Lah: mData->mImmed.push_back(Value_t(4));
      ByteCodePtr[-2] = cImmed;
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      ByteCodePtr -= 2;
-Loh: opcode = cMul;
-Loi: FP_ReDefinePointers();
-Loj: FP_TRACE_BYTECODE_ADD(cMul);
+Los: opcode = cMul;
+Lot: FP_ReDefinePointers();
+Lpa: FP_TRACE_BYTECODE_ADD(cMul);
      goto TailCall_cMul;
 Lai: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cMul);
      mData->mImmed.push_back(Value_t(4));
-Lok: mData->mByteCode.push_back(cImmed); goto Loh;
+Lpb: mData->mByteCode.push_back(cImmed); goto Los;
 Laj: FP_TRACE_BYTECODE_MOD_IMMED(x+Value_t(1));
      ImmedPtr[0] = x+Value_t(1);
      ByteCodePtr[-2] = cImmed;
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      ByteCodePtr -= 2;
-Lgl: opcode = cMul; goto Loj;
+Lgm: opcode = cMul; goto Lpa;
 Lak: FP_TRACE_BYTECODE_MOD_IMMED(2);
      ImmedPtr[0] = 2;
      ByteCodePtr[-4] = cImmed;
      for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
-     mData->mImmed.push_back(x); goto Lod;
+     mData->mImmed.push_back(x); goto Loo;
 Lal: FP_TRACE_BYTECODE_MOD_IMMED(x);
      ImmedPtr[0] = x;
      ByteCodePtr[-3] = cImmed;
      for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(A); goto Loe;
+     AddFunctionOpcode(A); goto Lop;
 Lam: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
-     AddFunctionOpcode(B); goto Loe;
+     AddFunctionOpcode(B); goto Lop;
 Lan: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cSub;
-Lol: FP_TRACE_BYTECODE_ADD(cSub);
+Lpc: FP_TRACE_BYTECODE_ADD(cSub);
      goto TailCall_cSub;
 Lao: FP_TRACE_BYTECODE_MOD_IMMED(y+x);
      ImmedPtr[-1] = y+x;
      mData->mImmed.pop_back();
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lom: FP_ReDefinePointers();
-Lon: FP_TRACE_BYTECODE_ADD(cAdd);
+Lpd: FP_ReDefinePointers();
+Lpe: FP_TRACE_BYTECODE_ADD(cAdd);
      goto TailCall_cAdd;
 Lap: FP_TRACE_BYTECODE_MOD_IMMED(y+x);
      ImmedPtr[-1] = y+x;
-Loo: mData->mImmed.pop_back();
+Lpf: mData->mImmed.pop_back();
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lop: opcode = cFma;
+Lpg: opcode = cFma;
      FP_ReDefinePointers();
-Loq: FP_TRACE_BYTECODE_ADD(cFma);
+Lph: FP_TRACE_BYTECODE_ADD(cFma);
      goto TailCall_cFma;
 Laq: ByteCodePtr[-1] = cImmed;
-Lfl: mData->mByteCode.pop_back();
+Lfm: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-Lor: opcode = cFma; goto Loq;
+Lpi: opcode = cFma; goto Lph;
 Lar: FP_TRACE_BYTECODE_MOD_IMMED(y+x);
      ImmedPtr[-1] = y+x;
      mData->mImmed.pop_back();
      for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-Los: AddFunctionOpcode(cAdd);
-Lot: opcode = cRSub;
+Lpj: AddFunctionOpcode(cAdd);
+Lpk: opcode = cRSub;
      FP_ReDefinePointers();
      FP_TRACE_BYTECODE_ADD(cRSub);
      goto TailCall_cRSub;
 Las: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      ByteCodePtr[-2] = cImmed;
-     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Los;
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lpj;
 Lat: FP_TRACE_BYTECODE_MOD_IMMED(y+x);
      ImmedPtr[-1] = y+x;
      mData->mImmed.pop_back();
-     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lot;
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lpk;
 Lba: FP_TRACE_BYTECODE_MOD_IMMED(y+x);
      ImmedPtr[-1] = y+x;
      mData->mImmed.pop_back();
      for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lpa: AddFunctionOpcode(cAdd);
-Lpb: AddFunctionOpcode(B);
-Lpc: opcode = cSub;
-Lpd: FP_ReDefinePointers(); goto Lol;
+Lpl: AddFunctionOpcode(cAdd);
+Lpm: AddFunctionOpcode(B);
+Lpn: opcode = cSub;
+Lpo: FP_ReDefinePointers(); goto Lpc;
 Lbb: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      ByteCodePtr[-3] = cImmed;
-     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lpa;
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lpl;
 Lbc: FP_TRACE_BYTECODE_MOD_IMMED(y+x);
      ImmedPtr[-1] = y+x;
      mData->mImmed.pop_back();
-     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lpb;
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lpm;
 Lbd: FP_TRACE_BYTECODE_MOD_IMMED(y+x);
      ImmedPtr[-1] = y+x;
-Lbe: mData->mImmed.pop_back();
-Ldr: mData->mByteCode.pop_back(); return;
-Lbf: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(A); goto Lop;
+Lbf: mData->mImmed.pop_back();
+Ldt: mData->mByteCode.pop_back(); return;
+Lbe: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cLog2);
+     mData->mImmed.push_back(x);
+     mData->mByteCode.push_back(cImmed);
+     mData->mImmed.push_back(y);
+     mData->mByteCode.push_back(cImmed); goto Lpg;
 Lbg: mData->mImmed.pop_back();
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cLog2);
+     mData->mImmed.push_back(x);
+     mData->mByteCode.push_back(cImmed);
+Lpp: AddFunctionOpcode(A); goto Lpg;
+Lbh: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lpp;
+Lbi: mData->mImmed.pop_back();
      for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
      mData->mImmed.push_back(x);
-     mData->mByteCode.push_back(cImmed); goto Los;
-Lbh: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(A); goto Los;
-Lbi: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     mData->mByteCode.push_back(cImmed); goto Lpj;
+Lbj: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(A); goto Lpj;
+Lbk: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
-     AddFunctionOpcode(B); goto Lop;
-Lbj: mData->mByteCode.pop_back();
+     AddFunctionOpcode(B); goto Lpg;
+Lbl: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cNotNot;
-Lpe: FP_TRACE_BYTECODE_ADD(cNotNot);
+Lpq: FP_TRACE_BYTECODE_ADD(cNotNot);
      goto TailCall_cNotNot;
-Lbk: FP_TRACE_BYTECODE_MOD_IMMED(fp_and(x,y));
-     ImmedPtr[-1] = fp_and(x,y); goto Lbe;
-Lbl: FP_TRACE_BYTECODE_MOD_IMMED(fp_asin(x));
+Lbm: FP_TRACE_BYTECODE_MOD_IMMED(fp_and(x,y));
+     ImmedPtr[-1] = fp_and(x,y); goto Lbf;
+Lbn: FP_TRACE_BYTECODE_MOD_IMMED(fp_asin(x));
      ImmedPtr[0] = fp_asin(x); return;
-Lbm: FP_TRACE_BYTECODE_MOD_IMMED(fp_asinh(x));
+Lbo: FP_TRACE_BYTECODE_MOD_IMMED(fp_asinh(x));
      ImmedPtr[0] = fp_asinh(x); return;
-Lbn: FP_TRACE_BYTECODE_MOD_IMMED(fp_atan(x));
+Lbp: FP_TRACE_BYTECODE_MOD_IMMED(fp_atan(x));
      ImmedPtr[0] = fp_atan(x); return;
-Lbo: FP_TRACE_BYTECODE_MOD_IMMED(fp_atan2(y,x));
-     ImmedPtr[-1] = fp_atan2(y,x); goto Lbe;
-Lbp: FP_TRACE_BYTECODE_MOD_IMMED(fp_atanh(x));
+Lbq: FP_TRACE_BYTECODE_MOD_IMMED(fp_atan2(y,x));
+     ImmedPtr[-1] = fp_atan2(y,x); goto Lbf;
+Lbr: FP_TRACE_BYTECODE_MOD_IMMED(fp_atanh(x));
      ImmedPtr[0] = fp_atanh(x); return;
-Lbq: FP_TRACE_BYTECODE_MOD_IMMED(fp_cbrt(x));
+Lbs: FP_TRACE_BYTECODE_MOD_IMMED(fp_cbrt(x));
      ImmedPtr[0] = fp_cbrt(x); return;
-Lbr: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lbt: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cCeil);
-Lpf: AddFunctionOpcode(A);
+Lpr: AddFunctionOpcode(A);
      AddFunctionOpcode(B);
-Lpg: opcode = cAdd; goto Lom;
-Lbs: mData->mByteCode.pop_back();
+Lps: opcode = cAdd; goto Lpd;
+Lca: mData->mByteCode.pop_back();
      AddFunctionOpcode(cFloor);
-Lph: opcode = cNeg;
+Lpt: opcode = cNeg;
      FP_ReDefinePointers();
      FP_TRACE_BYTECODE_ADD(cNeg);
      goto TailCall_cNeg;
-Lbt: FP_TRACE_BYTECODE_MOD_IMMED(fp_ceil(x));
+Lcb: FP_TRACE_BYTECODE_MOD_IMMED(fp_ceil(x));
      ImmedPtr[0] = fp_ceil(x); return;
-Lca: mData->mByteCode.pop_back();
+Lcc: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-Lpi: FP_TRACE_BYTECODE_ADD(cCos);
+Lqa: FP_TRACE_BYTECODE_ADD(cCos);
      goto TailCall_cCos;
-Lcb: mData->mByteCode.pop_back();
+Lcd: mData->mByteCode.pop_back();
      AddFunctionOpcode(cSqr);
      mData->mImmed.push_back(Value_t(1));
-Lpj: mData->mByteCode.push_back(cImmed);
+Lqb: mData->mByteCode.push_back(cImmed);
      AddFunctionOpcode(cAdd);
-Lpk: opcode = cRSqrt;
+Lqc: opcode = cRSqrt;
      FP_ReDefinePointers();
-Lpl: FP_TRACE_BYTECODE_ADD(cRSqrt);
+Lqd: FP_TRACE_BYTECODE_ADD(cRSqrt);
      goto TailCall_cRSqrt;
-Lcc: FP_TRACE_BYTECODE_MOD_IMMED(fp_cos(x));
+Lce: FP_TRACE_BYTECODE_MOD_IMMED(fp_cos(x));
      ImmedPtr[0] = fp_cos(x); return;
-Lcd: ByteCodePtr[0] = cDup;
-Lpm: opcode = cInv;
-Lpn: FP_TRACE_BYTECODE_ADD(cInv);
+Lcf: ByteCodePtr[0] = cDup;
+Lqe: opcode = cInv;
+Lqf: FP_TRACE_BYTECODE_ADD(cInv);
      goto TailCall_cInv;
-Lce: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lcg: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cSinCos); return;
-Lcf: mData->mByteCode.pop_back();
+Lch: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      FP_TRACE_BYTECODE_ADD(cCosh);
      goto TailCall_cCosh;
-Lcg: mData->mByteCode.pop_back();
+Lci: mData->mByteCode.pop_back();
      AddFunctionOpcode(cSqr);
-Lpo: mData->mImmed.push_back(Value_t(1));
-Lpp: mData->mByteCode.push_back(cImmed);
+Lqg: mData->mImmed.push_back(Value_t(1));
+Lqh: mData->mByteCode.push_back(cImmed);
      AddFunctionOpcode(cAdd);
-Lpq: opcode = cSqrt;
+Lqi: opcode = cSqrt;
      FP_ReDefinePointers();
-Lpr: FP_TRACE_BYTECODE_ADD(cSqrt);
+Lqj: FP_TRACE_BYTECODE_ADD(cSqrt);
      goto TailCall_cSqrt;
-Lch: FP_TRACE_BYTECODE_MOD_IMMED(fp_cosh(x));
+Lcj: FP_TRACE_BYTECODE_MOD_IMMED(fp_cosh(x));
      ImmedPtr[0] = fp_cosh(x); return;
-Lci: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lck: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cSinhCosh); return;
-Lcj: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cSqr);
-     AddFunctionOpcode(cInv); goto Lpo;
-Lck: FP_TRACE_BYTECODE_MOD_IMMED(RadiansToDegrees(x));
-     ImmedPtr[0] = RadiansToDegrees(x); return;
 Lcl: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cSec); goto Loh;
-Lcm: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cTan); goto Loh;
+     AddFunctionOpcode(cSqr);
+     AddFunctionOpcode(cInv); goto Lqg;
+Lcm: FP_TRACE_BYTECODE_MOD_IMMED(RadiansToDegrees(x));
+     ImmedPtr[0] = RadiansToDegrees(x); return;
 Lcn: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cSin); goto Loh;
-Lco: mData->mImmed.push_back(Value_t());
-     ByteCodePtr[0] = cImmed;
-Lps: AddFunctionOpcode(cMul);
-     mData->mImmed.push_back(Value_t(1));
-Lpt: mData->mByteCode.push_back(cImmed); goto Lpg;
+     AddFunctionOpcode(cSec); goto Los;
+Lco: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cTan); goto Los;
 Lcp: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cNeg);
-     AddFunctionOpcode(cExp); goto Loh;
-Lcq: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cNeg);
-     AddFunctionOpcode(cExp2); goto Loh;
+     AddFunctionOpcode(cSin); goto Los;
+Lcq: mData->mImmed.push_back(Value_t());
+     ByteCodePtr[0] = cImmed;
+Lqk: AddFunctionOpcode(cMul);
+     mData->mImmed.push_back(Value_t(1));
+Lql: mData->mByteCode.push_back(cImmed); goto Lps;
 Lcr: mData->mByteCode.pop_back();
-     ByteCodePtr -= 1; goto Lgl;
+     AddFunctionOpcode(cNeg);
+     AddFunctionOpcode(cExp); goto Los;
 Lcs: mData->mByteCode.pop_back();
      AddFunctionOpcode(cNeg);
-     AddFunctionOpcode(cPow); goto Loh;
+     AddFunctionOpcode(cExp2); goto Los;
 Lct: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cCos); goto Loh;
+     ByteCodePtr -= 1; goto Lgm;
 Lda: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cCsc); goto Loh;
+     AddFunctionOpcode(cNeg);
+     AddFunctionOpcode(cPow); goto Los;
 Ldb: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cCos); goto Los;
+Ldc: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cCsc); goto Los;
+Ldd: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cTan;
-Lqa: FP_TRACE_BYTECODE_ADD(cTan);
+Lqm: FP_TRACE_BYTECODE_ADD(cTan);
      goto TailCall_cTan;
-Ldc: mData->mByteCode.pop_back();
+Lde: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cTanh;
-Lqb: FP_TRACE_BYTECODE_ADD(cTanh);
+Lqn: FP_TRACE_BYTECODE_ADD(cTanh);
      goto TailCall_cTanh;
-Ldd: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cCot); goto Loh;
-Lde: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+Ldf: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cCot); goto Los;
+Ldg: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      ByteCodePtr[-1] = cImmed;
      mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-Lqc: FP_TRACE_BYTECODE_ADD(cDiv);
+Lqo: FP_TRACE_BYTECODE_ADD(cDiv);
      goto TailCall_cDiv;
-Ldf: FP_TRACE_BYTECODE_MOD_IMMED(y/x);
-     ImmedPtr[-1] = y/x; goto Lbe;
-Ldg: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
+Ldh: FP_TRACE_BYTECODE_MOD_IMMED(y/x);
+     ImmedPtr[-1] = y/x; goto Lbf;
+Ldi: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
      for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lqd: opcode = cDeg;
+Lqp: opcode = cDeg;
      FP_ReDefinePointers();
      FP_TRACE_BYTECODE_ADD(cDeg);
      goto TailCall_cDeg;
-Ldh: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
+Ldj: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
      for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lqe: opcode = cRad;
+Lqq: opcode = cRad;
      FP_ReDefinePointers();
      FP_TRACE_BYTECODE_ADD(cRad);
      goto TailCall_cRad;
-Ldi: FP_TRACE_BYTECODE_MOD_IMMED(y/x);
+Ldk: FP_TRACE_BYTECODE_MOD_IMMED(y/x);
      ImmedPtr[-1] = y/x;
-Lep: mData->mImmed.pop_back();
-     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Loh;
-Ldj: FP_TRACE_BYTECODE_MOD_IMMED(fp_inv(x));
-     ImmedPtr[0] = fp_inv(x); goto Lgl;
-Ldk: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+Leq: mData->mImmed.pop_back();
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Los;
+Ldl: FP_TRACE_BYTECODE_MOD_IMMED(fp_inv(x));
+     ImmedPtr[0] = fp_inv(x); goto Lgm;
+Ldm: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
      AddFunctionOpcode(cMul);
-Lqf: FP_ReDefinePointers(); goto Lqc;
-Ldl: mData->mImmed.pop_back();
+Lqr: FP_ReDefinePointers(); goto Lqo;
+Ldn: mData->mImmed.pop_back();
      for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
      AddFunctionOpcode(cMul);
      mData->mImmed.push_back(x);
      mData->mByteCode.push_back(cImmed);
-Lqg: opcode = cRDiv;
+Lqs: opcode = cRDiv;
      FP_ReDefinePointers();
      FP_TRACE_BYTECODE_ADD(cRDiv);
      goto TailCall_cRDiv;
-Ldm: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+Ldo: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
      AddFunctionOpcode(cMul);
-     AddFunctionOpcode(B); goto Lqg;
-Ldn: ByteCodePtr[-1] = cImmed;
+     AddFunctionOpcode(B); goto Lqs;
+Ldp: ByteCodePtr[-1] = cImmed;
      mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-Lqh: FP_TRACE_BYTECODE_ADD(cEqual);
+Lqt: FP_TRACE_BYTECODE_ADD(cEqual);
      goto TailCall_cEqual;
-Ldo: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back();
-Lqi: opcode = cNot;
-     FP_ReDefinePointers();
-Lqj: FP_TRACE_BYTECODE_ADD(cNot);
-     goto TailCall_cNot;
-Ldp: FP_TRACE_BYTECODE_MOD_IMMED(fp_equal(y,x));
-     ImmedPtr[-1] = fp_equal(y,x); goto Lbe;
 Ldq: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back();
+Lra: opcode = cNot;
+     FP_ReDefinePointers();
+Lrb: FP_TRACE_BYTECODE_ADD(cNot);
+     goto TailCall_cNot;
+Ldr: FP_TRACE_BYTECODE_MOD_IMMED(fp_equal(y,x));
+     ImmedPtr[-1] = fp_equal(y,x); goto Lbf;
+Lds: mData->mImmed.pop_back();
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cExp);
-     mData->mImmed.push_back(fp_exp(x)); goto Lok;
-Lds: FP_TRACE_BYTECODE_MOD_IMMED(fp_exp(x));
+     mData->mImmed.push_back(fp_exp(x)); goto Lpb;
+Lea: FP_TRACE_BYTECODE_MOD_IMMED(fp_exp(x));
      ImmedPtr[0] = fp_exp(x); return;
-Ldt: mData->mImmed.pop_back();
+Leb: mData->mImmed.pop_back();
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cExp2);
-     mData->mImmed.push_back(fp_exp2(x)); goto Lok;
-Lea: FP_TRACE_BYTECODE_MOD_IMMED(fp_exp2(x));
+     mData->mImmed.push_back(fp_exp2(x)); goto Lpb;
+Lec: FP_TRACE_BYTECODE_MOD_IMMED(fp_exp2(x));
      ImmedPtr[0] = fp_exp2(x); return;
-Leb: mData->mImmed.push_back(fp_log(Value_t(2)));
-     mData->mByteCode.push_back(cImmed);
-Lqk: AddFunctionOpcode(cMul);
-     opcode = cExp;
-     FP_ReDefinePointers();
-     FP_TRACE_BYTECODE_ADD(cExp);
-     goto TailCall_cExp;
-Lec: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(cFloor); goto Lpf;
-Led: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cCeil); goto Lph;
-Lee: FP_TRACE_BYTECODE_MOD_IMMED(fp_floor(x));
+Led: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cFloor); goto Lpr;
+Lee: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cCeil); goto Lpt;
+Lef: FP_TRACE_BYTECODE_MOD_IMMED(fp_floor(x));
      ImmedPtr[0] = fp_floor(x); return;
-Lef: mData->mByteCode.pop_back();
+Leg: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cFms;
-Lql: FP_TRACE_BYTECODE_ADD(cFms);
+Lrc: FP_TRACE_BYTECODE_ADD(cFms);
      goto TailCall_cFms;
-Leg: FP_TRACE_BYTECODE_MOD_IMMED(y*x+a);
+Leh: FP_TRACE_BYTECODE_MOD_IMMED(y*x+a);
      ImmedPtr[-2] = y*x+a;
-Lqm: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
+Lrd: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} return;
-Leh: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back(); goto Loh;
-Lei: mData->mByteCode.pop_back();
+Lei: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back(); goto Los;
+Lej: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cFmms;
-Lqn: FP_TRACE_BYTECODE_ADD(cFmms);
+Lre: FP_TRACE_BYTECODE_ADD(cFmms);
      goto TailCall_cFmms;
-Lej: ByteCodePtr[-2] = cImmed;
-Lqo: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lqp: AddFunctionOpcode(cMul); goto Lof;
-Lek: FP_TRACE_BYTECODE_MOD_IMMED(x);
+Lek: ByteCodePtr[-2] = cImmed;
+Lrf: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lrg: AddFunctionOpcode(cMul); goto Loq;
+Lel: FP_TRACE_BYTECODE_MOD_IMMED(x);
      ImmedPtr[-1] = x;
-     mData->mImmed.pop_back(); goto Lqo;
-Lel: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
-Lqq: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lqr: AddFunctionOpcode(A);
+     mData->mImmed.pop_back(); goto Lrf;
+Lem: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
+Lrh: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lri: AddFunctionOpcode(A);
      mData->mImmed.push_back(x);
-     mData->mByteCode.push_back(cImmed); goto Lqp;
-Lem: mData->mImmed.pop_back(); goto Lqq;
-Len: mData->mImmed.pop_back();
-     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(B); goto Lqr;
+     mData->mByteCode.push_back(cImmed); goto Lrg;
+Len: mData->mImmed.pop_back(); goto Lrh;
 Leo: mData->mImmed.pop_back();
-     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lqr;
-Leq: ByteCodePtr[-1] = cImmed;
-     mData->mByteCode.pop_back(); goto Lqp;
-Ler: FP_TRACE_BYTECODE_MOD_IMMED(y*x+a*b);
-     ImmedPtr[-3] = y*x+a*b;
-Lqs: for(unsigned tmp=3; tmp-->0; ) {mData->mImmed.pop_back();}
-Lqt: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} return;
-Les: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back(); goto Lop;
-Let: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back();
-Lra: opcode = cFms;
-     FP_ReDefinePointers(); goto Lql;
-Lfa: mData->mByteCode.pop_back();
-     ByteCodePtr -= 1;
-Lrb: opcode = cFmma; goto Log;
-Lfb: ByteCodePtr[-2] = cImmed;
-Lrc: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lrd: AddFunctionOpcode(cMul);
-Lre: FP_ReDefinePointers(); goto Lqn;
-Lfc: FP_TRACE_BYTECODE_MOD_IMMED(x);
-     ImmedPtr[-1] = x;
-     mData->mImmed.pop_back(); goto Lrc;
-Lfd: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
-Lrf: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lrg: AddFunctionOpcode(A);
-     mData->mImmed.push_back(x);
-     mData->mByteCode.push_back(cImmed); goto Lrd;
-Lfe: mData->mImmed.pop_back(); goto Lrf;
-Lff: mData->mImmed.pop_back();
      for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(B); goto Lrg;
+     AddFunctionOpcode(B); goto Lri;
+Lep: mData->mImmed.pop_back();
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lri;
+Ler: ByteCodePtr[-1] = cImmed;
+     mData->mByteCode.pop_back(); goto Lrg;
+Les: FP_TRACE_BYTECODE_MOD_IMMED(y*x+a*b);
+     ImmedPtr[-3] = y*x+a*b;
+Lrj: for(unsigned tmp=3; tmp-->0; ) {mData->mImmed.pop_back();}
+Lrk: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} return;
+Let: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back(); goto Lpg;
+Lfa: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back();
+Lrl: opcode = cFms;
+     FP_ReDefinePointers(); goto Lrc;
+Lfb: mData->mByteCode.pop_back();
+     ByteCodePtr -= 1;
+Lrm: opcode = cFmma; goto Lor;
+Lfc: ByteCodePtr[-2] = cImmed;
+Lrn: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lro: AddFunctionOpcode(cMul);
+Lrp: FP_ReDefinePointers(); goto Lre;
+Lfd: FP_TRACE_BYTECODE_MOD_IMMED(x);
+     ImmedPtr[-1] = x;
+     mData->mImmed.pop_back(); goto Lrn;
+Lfe: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
+Lrq: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lrr: AddFunctionOpcode(A);
+     mData->mImmed.push_back(x);
+     mData->mByteCode.push_back(cImmed); goto Lro;
+Lff: mData->mImmed.pop_back(); goto Lrq;
 Lfg: mData->mImmed.pop_back();
-     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lrg;
-Lfh: ByteCodePtr[-1] = cImmed;
-     mData->mByteCode.pop_back(); goto Lrd;
-Lfi: FP_TRACE_BYTECODE_MOD_IMMED(y*x-a*b);
-     ImmedPtr[-3] = y*x-a*b; goto Lqs;
-Lfj: FP_TRACE_BYTECODE_MOD_IMMED(-x);
-     ImmedPtr[0] = -x; goto Lrb;
+     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(B); goto Lrr;
+Lfh: mData->mImmed.pop_back();
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lrr;
+Lfi: ByteCodePtr[-1] = cImmed;
+     mData->mByteCode.pop_back(); goto Lro;
+Lfj: FP_TRACE_BYTECODE_MOD_IMMED(y*x-a*b);
+     ImmedPtr[-3] = y*x-a*b; goto Lrj;
 Lfk: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     ImmedPtr[0] = -x; goto Lrm;
+Lfl: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      mData->mByteCode.pop_back();
-     AddFunctionOpcode(A); goto Lre;
-Lfm: FP_TRACE_BYTECODE_MOD_IMMED(y*x-a);
-     ImmedPtr[-2] = y*x-a; goto Lqm;
-Lfn: FP_TRACE_BYTECODE_MOD_IMMED(-x);
-     ImmedPtr[0] = -x; goto Lor;
-Lfo: FP_TRACE_BYTECODE_MOD_IMMED(fp_less(x,y));
-     ImmedPtr[-1] = fp_less(x,y); goto Lbe;
-Lfp: mData->mImmed.pop_back();
+     AddFunctionOpcode(A); goto Lrp;
+Lfn: FP_TRACE_BYTECODE_MOD_IMMED(y*x-a);
+     ImmedPtr[-2] = y*x-a; goto Lrd;
+Lfo: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     ImmedPtr[0] = -x; goto Lpi;
+Lfp: FP_TRACE_BYTECODE_MOD_IMMED(fp_less(x,y));
+     ImmedPtr[-1] = fp_less(x,y); goto Lbf;
+Lfq: mData->mImmed.pop_back();
      mData->mByteCode.pop_back();
      AddFunctionOpcode(cNeg);
-Lkl: AddFunctionOpcode(cAbsNot); return;
-Lfq: FP_TRACE_BYTECODE_MOD_IMMED(fp_const_preciseDouble<Value_t>(0.5)/x);
+Llb: AddFunctionOpcode(cAbsNot); return;
+Lfr: FP_TRACE_BYTECODE_MOD_IMMED(fp_const_preciseDouble<Value_t>(0.5)/x);
      ImmedPtr[0] = fp_const_preciseDouble<Value_t>(0.5)/x;
      ByteCodePtr[-1] = cImmed;
      mData->mByteCode.pop_back();
      AddFunctionOpcode(cMul);
      opcode = cNotNot;
-     FP_ReDefinePointers(); goto Lpe;
-Lfr: FP_TRACE_BYTECODE_MOD_IMMED(fp_lessOrEq(x,y));
-     ImmedPtr[-1] = fp_lessOrEq(x,y); goto Lbe;
-Lfs: mData->mImmed.pop_back();
-Lkc: mData->mByteCode.pop_back();
-Lrh: AddFunctionOpcode(cAbsNotNot); return;
+     FP_ReDefinePointers(); goto Lpq;
+Lfs: FP_TRACE_BYTECODE_MOD_IMMED(fp_lessOrEq(x,y));
+     ImmedPtr[-1] = fp_lessOrEq(x,y); goto Lbf;
 Lft: mData->mImmed.pop_back();
+Lkm: mData->mByteCode.pop_back();
+Lrs: AddFunctionOpcode(cAbsNotNot); return;
+Lga: mData->mImmed.pop_back();
      mData->mByteCode.pop_back();
      AddFunctionOpcode(cSqr);
-     mData->mImmed.push_back(x*x); goto Lpp;
-Lga: FP_TRACE_BYTECODE_MOD_IMMED(fp_int(x));
+     mData->mImmed.push_back(x*x); goto Lqh;
+Lgb: FP_TRACE_BYTECODE_MOD_IMMED(fp_int(x));
      ImmedPtr[0] = fp_int(x); return;
-Lgb: mData->mByteCode.pop_back();
+Lgc: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cSec;
      FP_TRACE_BYTECODE_ADD(cSec);
      goto TailCall_cSec;
-Lgc: mData->mByteCode.pop_back();
+Lgd: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cSin;
-Lri: FP_TRACE_BYTECODE_ADD(cSin);
+Lrt: FP_TRACE_BYTECODE_ADD(cSin);
      goto TailCall_cSin;
-Lgd: mData->mImmed.pop_back();
+Lge: mData->mImmed.pop_back();
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cSqr);
-     mData->mImmed.push_back(x*x); goto Lpj;
-Lge: mData->mByteCode.pop_back();
+     mData->mImmed.push_back(x*x); goto Lqb;
+Lgf: mData->mByteCode.pop_back();
      AddFunctionOpcode(cNeg);
      opcode = cPow;
-Lrj: FP_ReDefinePointers();
-Lrk: FP_TRACE_BYTECODE_ADD(cPow);
+Lsa: FP_ReDefinePointers();
+Lsb: FP_TRACE_BYTECODE_ADD(cPow);
      goto TailCall_cPow;
-Lgf: mData->mByteCode.pop_back();
-     ByteCodePtr -= 1;
-     opcode = cSqrt; goto Lpr;
 Lgg: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-     opcode = cCos; goto Lpi;
+     opcode = cSqrt; goto Lqj;
 Lgh: mData->mByteCode.pop_back();
+     ByteCodePtr -= 1;
+     opcode = cCos; goto Lqa;
+Lgi: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cCsc;
      FP_TRACE_BYTECODE_ADD(cCsc);
      goto TailCall_cCsc;
-Lgi: mData->mByteCode.pop_back();
-     ByteCodePtr -= 1;
-     opcode = cRSqrt; goto Lpl;
 Lgj: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-Lrl: opcode = cCot;
+     opcode = cRSqrt; goto Lqd;
+Lgk: mData->mByteCode.pop_back();
+     ByteCodePtr -= 1;
+Lsc: opcode = cCot;
      FP_TRACE_BYTECODE_ADD(cCot);
      goto TailCall_cCot;
-Lgk: FP_TRACE_BYTECODE_MOD_IMMED(fp_inv(x));
+Lgl: FP_TRACE_BYTECODE_MOD_IMMED(fp_inv(x));
      ImmedPtr[0] = fp_inv(x); return;
-Lgm: FP_TRACE_BYTECODE_MOD_IMMED(fp_const_preciseDouble<Value_t>(0.5)/x);
+Lgn: FP_TRACE_BYTECODE_MOD_IMMED(fp_const_preciseDouble<Value_t>(0.5)/x);
      ImmedPtr[0] = fp_const_preciseDouble<Value_t>(0.5)/x;
      ByteCodePtr[-1] = cImmed;
      mData->mByteCode.pop_back();
-     AddFunctionOpcode(cMul); goto Lqi;
-Lgn: FP_TRACE_BYTECODE_MOD_IMMED(fp_less(y,x));
-     ImmedPtr[-1] = fp_less(y,x); goto Lbe;
-Lgo: mData->mImmed.pop_back();
-Lkd: mData->mByteCode.pop_back(); goto Lkl;
-Lgp: FP_TRACE_BYTECODE_MOD_IMMED(fp_lessOrEq(y,x));
-     ImmedPtr[-1] = fp_lessOrEq(y,x); goto Lbe;
-Lgq: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back();
-     AddFunctionOpcode(cNeg); goto Lrh;
+     AddFunctionOpcode(cMul); goto Lra;
+Lgo: FP_TRACE_BYTECODE_MOD_IMMED(fp_less(y,x));
+     ImmedPtr[-1] = fp_less(y,x); goto Lbf;
+Lgp: mData->mImmed.pop_back();
+Lkn: mData->mByteCode.pop_back(); goto Llb;
+Lgq: FP_TRACE_BYTECODE_MOD_IMMED(fp_lessOrEq(y,x));
+     ImmedPtr[-1] = fp_lessOrEq(y,x); goto Lbf;
 Lgr: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back();
+     AddFunctionOpcode(cNeg); goto Lrs;
+Lgs: mData->mImmed.push_back(fp_const_log2<Value_t>());
+Lsd: ByteCodePtr[0] = cImmed; goto Los;
+Lgt: mData->mImmed.pop_back();
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cLog);
-     mData->mImmed.push_back(fp_log(x)); goto Lpt;
-Lgs: mData->mByteCode.pop_back();
+     mData->mImmed.push_back(fp_log(x)); goto Lql;
+Lha: mData->mByteCode.pop_back();
      AddFunctionOpcode(cAbs);
      AddFunctionOpcode(cLog);
-Lrm: mData->mByteCode.push_back(cDup); goto Lpg;
-Lgt: FP_TRACE_BYTECODE_MOD_IMMED(fp_log(x));
+Lse: mData->mByteCode.push_back(cDup); goto Lps;
+Lhb: FP_TRACE_BYTECODE_MOD_IMMED(fp_log(x));
      ImmedPtr[0] = fp_log(x); return;
-Lha: mData->mImmed.push_back(fp_log10(fp_const_e<Value_t>()));
-Lrn: ByteCodePtr[0] = cImmed; goto Loh;
-Lhb: mData->mImmed.pop_back();
+Lhc: mData->mImmed.push_back(fp_const_log10inv<Value_t>()); goto Lsd;
+Lhd: mData->mImmed.push_back(fp_const_log10_2<Value_t>()); goto Lsd;
+Lhe: mData->mImmed.pop_back();
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cLog10);
-     mData->mImmed.push_back(fp_log10(x)); goto Lpt;
-Lhc: mData->mByteCode.pop_back();
+     mData->mImmed.push_back(fp_log10(x)); goto Lql;
+Lhf: mData->mByteCode.pop_back();
      AddFunctionOpcode(cAbs);
-     AddFunctionOpcode(cLog10); goto Lrm;
-Lhd: FP_TRACE_BYTECODE_MOD_IMMED(fp_log10(x));
+     AddFunctionOpcode(cLog10); goto Lse;
+Lhg: FP_TRACE_BYTECODE_MOD_IMMED(fp_log10(x));
      ImmedPtr[0] = fp_log10(x); return;
-Lhe: mData->mImmed.push_back(fp_log2(fp_const_e<Value_t>())); goto Lrn;
-Lhf: mData->mImmed.pop_back();
+Lhh: mData->mImmed.push_back(fp_const_log2inv<Value_t>()); goto Lsd;
+Lhi: mData->mImmed.pop_back();
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cLog2);
-     mData->mImmed.push_back(fp_log2(x)); goto Lpt;
-Lhg: mData->mByteCode.pop_back();
+     mData->mImmed.push_back(fp_log2(x)); goto Lql;
+Lhj: mData->mByteCode.pop_back();
      AddFunctionOpcode(cAbs);
-     AddFunctionOpcode(cLog2); goto Lrm;
-Lhh: FP_TRACE_BYTECODE_MOD_IMMED(fp_log2(x));
+     AddFunctionOpcode(cLog2); goto Lse;
+Lhk: FP_TRACE_BYTECODE_MOD_IMMED(fp_log2(x));
      ImmedPtr[0] = fp_log2(x); return;
-Lhi: FP_TRACE_BYTECODE_MOD_IMMED(fp_max(x,y));
-     ImmedPtr[-1] = fp_max(x,y); goto Lbe;
-Lhj: FP_TRACE_BYTECODE_MOD_IMMED(fp_min(x,y));
-     ImmedPtr[-1] = fp_min(x,y); goto Lbe;
-Lhk: FP_TRACE_BYTECODE_MOD_IMMED(fp_mod(y,x));
-     ImmedPtr[-1] = fp_mod(y,x); goto Lbe;
-Lhl: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-     ByteCodePtr -= 3; goto Lrl;
-Lhm: mData->mByteCode.pop_back();
+Lhl: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back();
+     AddFunctionOpcode(cLog2);
+     mData->mImmed.push_back(Value_t()); goto Lpb;
+Lhm: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back();
+     opcode = cLog;
+     FP_ReDefinePointers();
+     FP_TRACE_BYTECODE_ADD(cLog);
+     goto TailCall_cLog;
+Lhn: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back();
+     opcode = cLog10;
+     FP_ReDefinePointers();
+     FP_TRACE_BYTECODE_ADD(cLog10);
+     goto TailCall_cLog10;
+Lho: FP_TRACE_BYTECODE_MOD_IMMED(fp_max(x,y));
+     ImmedPtr[-1] = fp_max(x,y); goto Lbf;
+Lhp: FP_TRACE_BYTECODE_MOD_IMMED(fp_min(x,y));
+     ImmedPtr[-1] = fp_min(x,y); goto Lbf;
+Lhq: FP_TRACE_BYTECODE_MOD_IMMED(fp_mod(y,x));
+     ImmedPtr[-1] = fp_mod(y,x); goto Lbf;
+Lhr: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     ByteCodePtr -= 3; goto Lsc;
+Lhs: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cSqr;
-Lro: FP_TRACE_BYTECODE_ADD(cSqr);
+Lsf: FP_TRACE_BYTECODE_ADD(cSqr);
      goto TailCall_cSqr;
-Lhn: mData->mByteCode.pop_back();
+Lht: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-     opcode = cDiv; goto Lqc;
-Lho: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(cSqr); goto Lph;
-Lhp: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     opcode = cDiv; goto Lqo;
+Lia: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cSqr); goto Lpt;
+Lib: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cSqr);
-     AddFunctionOpcode(cMul); goto Lph;
-Lhq: FP_TRACE_BYTECODE_MOD_IMMED(x+Value_t(1));
+     AddFunctionOpcode(cMul); goto Lpt;
+Lic: FP_TRACE_BYTECODE_MOD_IMMED(x+Value_t(1));
      ImmedPtr[0] = x+Value_t(1);
      ByteCodePtr[-2] = cImmed;
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      ByteCodePtr -= 2;
-     opcode = cPow; goto Lrk;
-Lhr: ByteCodePtr[-2] = cImmed;
+     opcode = cPow; goto Lsb;
+Lid: ByteCodePtr[-2] = cImmed;
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-     ByteCodePtr -= 2; goto Loj;
-Lhs: FP_TRACE_BYTECODE_MOD_IMMED(x);
+     ByteCodePtr -= 2; goto Lpa;
+Lie: FP_TRACE_BYTECODE_MOD_IMMED(x);
      ImmedPtr[-1] = x;
-Lrp: mData->mImmed.pop_back();
-     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Loi;
-Lht: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
-Lrq: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lrr: AddFunctionOpcode(A);
+Lsg: mData->mImmed.pop_back();
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lot;
+Lif: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
+Lsh: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lsi: AddFunctionOpcode(A);
      mData->mImmed.push_back(x);
-Lrs: mData->mByteCode.push_back(cImmed); goto Loi;
-Lia: mData->mImmed.pop_back(); goto Lrq;
-Lib: mData->mImmed.pop_back();
+Lsj: mData->mByteCode.push_back(cImmed); goto Lot;
+Lig: mData->mImmed.pop_back(); goto Lsh;
+Lih: mData->mImmed.pop_back();
      for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(B); goto Lrr;
-Lic: mData->mImmed.pop_back();
-     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lrr;
-Lid: ByteCodePtr[-1] = cImmed; goto Ldr;
-Lie: ByteCodePtr[-1] = cImmed;
+     AddFunctionOpcode(B); goto Lsi;
+Lii: mData->mImmed.pop_back();
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lsi;
+Lij: ByteCodePtr[-1] = cImmed; goto Ldt;
+Lik: ByteCodePtr[-1] = cImmed;
      mData->mByteCode.pop_back();
-     ByteCodePtr -= 1; goto Loj;
-Lif: mData->mImmed.pop_back(); goto Lqt;
-Lig: FP_TRACE_BYTECODE_MOD_IMMED(x+x);
-     ImmedPtr[0] = x+x; goto Lhr;
-Lih: FP_TRACE_BYTECODE_MOD_IMMED(x);
-     ImmedPtr[-1] = x;
-     ByteCodePtr[-4] = cImmed;
-     mData->mImmed.pop_back();
-     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(cMul);
-     AddFunctionOpcode(A);
-     mData->mImmed.push_back(y*x);
-     mData->mByteCode.push_back(cImmed);
-Lrt: AddFunctionOpcode(cMul); goto Lpg;
-Lii: FP_TRACE_BYTECODE_MOD_IMMED(x);
-     ImmedPtr[-1] = x;
-     mData->mImmed.pop_back();
-     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(cMul);
-     mData->mImmed.push_back(y*x); goto Lpt;
-Lij: FP_TRACE_BYTECODE_MOD_IMMED(RadiansToDegrees(x));
-     ImmedPtr[0] = RadiansToDegrees(x); goto Lie;
-Lik: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
-     ImmedPtr[-1] = y*x;
-     mData->mImmed.pop_back();
-     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lsa: AddFunctionOpcode(cMul);
-Lsb: AddFunctionOpcode(B);
-     opcode = cDiv; goto Lqf;
-Lil: FP_TRACE_BYTECODE_MOD_IMMED(-x);
-     ImmedPtr[0] = -x;
-     ByteCodePtr[-3] = cImmed;
-     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lsa;
-Lim: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
-     ImmedPtr[-1] = y*x;
-     mData->mImmed.pop_back();
-     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lsb;
-Lin: mData->mImmed.pop_back();
-     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();} goto Loi;
-Lio: mData->mImmed.pop_back();
-     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(cMul);
-     mData->mImmed.push_back(x+x); goto Lrs;
-Lip: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();} goto Lqt;
-Liq: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
-     ImmedPtr[-1] = y*x; goto Lrp;
-Lir: FP_TRACE_BYTECODE_MOD_IMMED(-x);
-     ImmedPtr[0] = -x; goto Lie;
-Lis: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
-     ImmedPtr[-1] = y*x;
-     mData->mImmed.pop_back();
-     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lsc: AddFunctionOpcode(cMul); goto Lqg;
-Lit: FP_TRACE_BYTECODE_MOD_IMMED(-x);
-     ImmedPtr[0] = -x;
-     ByteCodePtr[-2] = cImmed;
-     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lsc;
-Lja: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
-     ImmedPtr[-1] = y*x;
-     mData->mImmed.pop_back();
-     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lqg;
-Ljb: FP_TRACE_BYTECODE_MOD_IMMED(DegreesToRadians(x));
-     ImmedPtr[0] = DegreesToRadians(x); goto Lie;
-Ljc: FP_TRACE_BYTECODE_MOD_IMMED(x);
-     ImmedPtr[-1] = x;
-     ByteCodePtr[-4] = cImmed;
-     mData->mImmed.pop_back();
-     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(cMul);
-     AddFunctionOpcode(A);
-     mData->mImmed.push_back(y*x);
-     mData->mByteCode.push_back(cImmed);
-     AddFunctionOpcode(cMul); goto Lpc;
-Ljd: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
-     ImmedPtr[-1] = y*x; goto Lbe;
-Lje: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back(); goto Lph;
-Ljf: ByteCodePtr[0] = cDup;
-     ImmedPtr -= 1;
-     mData->mImmed.pop_back();
-Lsd: opcode = cAdd; goto Lon;
-Ljg: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back(); goto Lqd;
-Ljh: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back(); goto Lqe;
-Lji: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(A); goto Lsa;
-Ljj: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lse: AddFunctionOpcode(cSqr); goto Loi;
-Ljk: mData->mImmed.pop_back();
-     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(A);
-     mData->mImmed.push_back(x);
-     mData->mByteCode.push_back(cImmed); goto Lsc;
-Ljl: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(A); goto Lsc;
-Ljm: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lse;
-Ljn: ByteCodePtr[-1] = cImmed;
+     ByteCodePtr -= 1; goto Lpa;
+Lil: FP_TRACE_BYTECODE_MOD_IMMED(x*fp_const_log2<Value_t>());
+     ImmedPtr[0] = x*fp_const_log2<Value_t>();
+Lin: ByteCodePtr[-1] = cImmed;
      mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-Lsf: FP_TRACE_BYTECODE_ADD(cNEqual);
+     opcode = cLog2by;
+Lsk: FP_TRACE_BYTECODE_ADD(cLog2by);
+     goto TailCall_cLog2by;
+Lim: FP_TRACE_BYTECODE_MOD_IMMED(x*fp_const_log10_2<Value_t>());
+     ImmedPtr[0] = x*fp_const_log10_2<Value_t>(); goto Lin;
+Lio: mData->mImmed.pop_back(); goto Lrk;
+Lip: FP_TRACE_BYTECODE_MOD_IMMED(x+x);
+     ImmedPtr[0] = x+x; goto Lid;
+Liq: FP_TRACE_BYTECODE_MOD_IMMED(x);
+     ImmedPtr[-1] = x;
+     ByteCodePtr[-4] = cImmed;
+     mData->mImmed.pop_back();
+     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cMul);
+     AddFunctionOpcode(A);
+     mData->mImmed.push_back(y*x);
+     mData->mByteCode.push_back(cImmed);
+Lsl: AddFunctionOpcode(cMul); goto Lps;
+Lir: FP_TRACE_BYTECODE_MOD_IMMED(x);
+     ImmedPtr[-1] = x;
+     mData->mImmed.pop_back();
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cMul);
+     mData->mImmed.push_back(y*x); goto Lql;
+Lis: FP_TRACE_BYTECODE_MOD_IMMED(RadiansToDegrees(x));
+     ImmedPtr[0] = RadiansToDegrees(x); goto Lik;
+Lit: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
+     ImmedPtr[-1] = y*x;
+     mData->mImmed.pop_back();
+     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lsm: AddFunctionOpcode(cMul);
+Lsn: AddFunctionOpcode(B);
+     opcode = cDiv; goto Lqr;
+Lja: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     ImmedPtr[0] = -x;
+     ByteCodePtr[-3] = cImmed;
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lsm;
+Ljb: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
+     ImmedPtr[-1] = y*x;
+     mData->mImmed.pop_back();
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lsn;
+Ljc: mData->mImmed.pop_back();
+     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lot;
+Ljd: mData->mImmed.pop_back();
+     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cMul);
+     mData->mImmed.push_back(x+x); goto Lsj;
+Lje: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();} goto Lrk;
+Ljf: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
+     ImmedPtr[-1] = y*x; goto Lsg;
+Ljg: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     ImmedPtr[0] = -x; goto Lik;
+Ljh: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
+     ImmedPtr[-1] = y*x;
+     mData->mImmed.pop_back();
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lso: AddFunctionOpcode(cMul); goto Lqs;
+Lji: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     ImmedPtr[0] = -x;
+     ByteCodePtr[-2] = cImmed;
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lso;
+Ljj: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
+     ImmedPtr[-1] = y*x;
+     mData->mImmed.pop_back();
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lqs;
+Ljk: FP_TRACE_BYTECODE_MOD_IMMED(DegreesToRadians(x));
+     ImmedPtr[0] = DegreesToRadians(x); goto Lik;
+Ljl: FP_TRACE_BYTECODE_MOD_IMMED(x);
+     ImmedPtr[-1] = x;
+     ByteCodePtr[-4] = cImmed;
+     mData->mImmed.pop_back();
+     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cMul);
+     AddFunctionOpcode(A);
+     mData->mImmed.push_back(y*x);
+     mData->mByteCode.push_back(cImmed);
+     AddFunctionOpcode(cMul); goto Lpn;
+Ljm: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
+     ImmedPtr[-1] = y*x; goto Lbf;
+Ljn: FP_TRACE_BYTECODE_MOD_IMMED(x*y);
+     ImmedPtr[-1] = x*y;
+     mData->mImmed.pop_back();
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+     opcode = cLog2by;
+     FP_ReDefinePointers(); goto Lsk;
+Ljo: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back(); goto Lpt;
+Ljp: ByteCodePtr[0] = cDup;
+     ImmedPtr -= 1;
+     mData->mImmed.pop_back();
+Lsp: opcode = cAdd; goto Lpe;
+Ljq: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back(); goto Lqp;
+Ljr: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back(); goto Lqq;
+Ljs: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(A); goto Lsm;
+Ljt: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lsq: AddFunctionOpcode(cSqr); goto Lot;
+Lka: mData->mImmed.pop_back();
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(A);
+     mData->mImmed.push_back(x);
+     mData->mByteCode.push_back(cImmed); goto Lso;
+Lkb: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(A); goto Lso;
+Lkc: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lsq;
+Lkd: ByteCodePtr[-1] = cImmed;
+     mData->mByteCode.pop_back();
+     ByteCodePtr -= 1;
+Lsr: FP_TRACE_BYTECODE_ADD(cNEqual);
      goto TailCall_cNEqual;
-Ljo: FP_TRACE_BYTECODE_MOD_IMMED(fp_nequal(y,x));
-     ImmedPtr[-1] = fp_nequal(y,x); goto Lbe;
-Ljp: FP_TRACE_BYTECODE_MOD_IMMED(-x);
-     ImmedPtr[0] = -x; goto Lcr;
-Ljq: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+Lke: FP_TRACE_BYTECODE_MOD_IMMED(fp_nequal(y,x));
+     ImmedPtr[-1] = fp_nequal(y,x); goto Lbf;
+Lkf: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     ImmedPtr[0] = -x; goto Lct;
+Lkg: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cMul);
      opcode = cSin;
-     FP_ReDefinePointers(); goto Lri;
-Ljr: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     FP_ReDefinePointers(); goto Lrt;
+Lkh: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cMul);
@@ -10979,258 +11143,268 @@ Ljr: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      FP_ReDefinePointers();
      FP_TRACE_BYTECODE_ADD(cSinh);
      goto TailCall_cSinh;
-Ljs: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+Lki: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cMul);
      opcode = cTan;
-     FP_ReDefinePointers(); goto Lqa;
-Ljt: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     FP_ReDefinePointers(); goto Lqm;
+Lkj: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cMul);
      opcode = cTanh;
-     FP_ReDefinePointers(); goto Lqb;
-Lka: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     FP_ReDefinePointers(); goto Lqn;
+Lkk: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x; return;
-Lkb: mData->mByteCode.pop_back();
-     ByteCodePtr -= 1; goto Lqj;
-Lke: mData->mByteCode.pop_back();
+Lkl: mData->mByteCode.pop_back();
+     ByteCodePtr -= 1; goto Lrb;
+Lko: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-     opcode = cNEqual; goto Lsf;
-Lkf: mData->mByteCode.pop_back();
+     opcode = cNEqual; goto Lsr;
+Lkp: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cLessOrEq;
      FP_TRACE_BYTECODE_ADD(cLessOrEq);
      goto TailCall_cLessOrEq;
-Lkg: mData->mByteCode.pop_back();
+Lkq: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cLess;
      FP_TRACE_BYTECODE_ADD(cLess);
      goto TailCall_cLess;
-Lkh: mData->mByteCode.pop_back();
+Lkr: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cGreaterOrEq;
      FP_TRACE_BYTECODE_ADD(cGreaterOrEq);
      goto TailCall_cGreaterOrEq;
-Lki: mData->mByteCode.pop_back();
+Lks: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cGreater;
      FP_TRACE_BYTECODE_ADD(cGreater);
      goto TailCall_cGreater;
-Lkj: mData->mByteCode.pop_back();
+Lkt: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-     opcode = cEqual; goto Lqh;
-Lkk: FP_TRACE_BYTECODE_MOD_IMMED(fp_not(x));
+     opcode = cEqual; goto Lqt;
+Lla: FP_TRACE_BYTECODE_MOD_IMMED(fp_not(x));
      ImmedPtr[0] = fp_not(x); return;
-Lkm: FP_TRACE_BYTECODE_MOD_IMMED(fp_or(x,y));
-     ImmedPtr[-1] = fp_or(x,y); goto Lbe;
-Lkn: mData->mImmed.pop_back();
+Llc: FP_TRACE_BYTECODE_MOD_IMMED(fp_or(x,y));
+     ImmedPtr[-1] = fp_or(x,y); goto Lbf;
+Lld: mData->mImmed.pop_back();
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cAbs);
      mData->mImmed.push_back(x+x);
-Lsg: mData->mByteCode.push_back(cImmed); goto Lrj;
-Lko: ByteCodePtr[-1] = cImmed;
-     mData->mByteCode.pop_back(); goto Lqk;
-Lkp: ByteCodePtr[-1] = cImmed;
+Lss: mData->mByteCode.push_back(cImmed); goto Lsa;
+Lle: ByteCodePtr[-1] = cImmed;
+     mData->mByteCode.pop_back();
+     AddFunctionOpcode(cMul);
+     opcode = cExp;
+     FP_ReDefinePointers();
+     FP_TRACE_BYTECODE_ADD(cExp);
+     goto TailCall_cExp;
+Llf: ByteCodePtr[-1] = cImmed;
      mData->mByteCode.pop_back();
      AddFunctionOpcode(cMul);
      opcode = cExp2;
      FP_ReDefinePointers();
      FP_TRACE_BYTECODE_ADD(cExp2);
      goto TailCall_cExp2;
-Lkq: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
+Llg: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
      ImmedPtr[-1] = y*x;
      mData->mImmed.pop_back();
-     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lrj;
-Lkr: ByteCodePtr[-1] = cImmed;
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lsa;
+Llh: ByteCodePtr[-1] = cImmed;
      mData->mByteCode.pop_back();
-     AddFunctionOpcode(cMul); goto Lrj;
-Lks: ByteCodePtr[-1] = cImmed;
+     AddFunctionOpcode(cMul); goto Lsa;
+Lli: ByteCodePtr[-1] = cImmed;
      mData->mByteCode.pop_back();
-     ByteCodePtr -= 1; goto Lrk;
-Lkt: mData->mImmed.pop_back();
+     ByteCodePtr -= 1; goto Lsb;
+Llj: mData->mImmed.pop_back();
      for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cMul);
-     mData->mImmed.push_back(x); goto Lsg;
-Lla: FP_TRACE_BYTECODE_MOD_IMMED(Value_t());
-     ImmedPtr[0] = Value_t(); goto Lps;
-Llb: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back(); goto Lpq;
-Llc: mData->mImmed.pop_back();
+     mData->mImmed.push_back(x); goto Lss;
+Llk: FP_TRACE_BYTECODE_MOD_IMMED(Value_t());
+     ImmedPtr[0] = Value_t(); goto Lqk;
+Lll: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back(); goto Lqi;
+Llm: mData->mImmed.pop_back();
      mData->mByteCode.pop_back();
      opcode = cCbrt;
      FP_ReDefinePointers();
      FP_TRACE_BYTECODE_ADD(cCbrt);
      goto TailCall_cCbrt;
-Lld: mData->mImmed.pop_back();
+Lln: mData->mImmed.pop_back();
      mData->mByteCode.pop_back();
      AddFunctionOpcode(cCbrt);
-Lsh: opcode = cInv;
-     FP_ReDefinePointers(); goto Lpn;
-Lle: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back(); goto Lpk;
-Llf: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back(); goto Lsh;
-Llg: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
+Lst: opcode = cInv;
+     FP_ReDefinePointers(); goto Lqf;
+Llo: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back(); goto Lqc;
+Llp: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back(); goto Lst;
+Llq: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
      for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cAbs);
-     mData->mImmed.push_back(y*x); goto Lsg;
-Llh: FP_TRACE_BYTECODE_MOD_IMMED(x+x);
-     ImmedPtr[0] = x+x; goto Lks;
-Lli: FP_TRACE_BYTECODE_MOD_IMMED(fp_pow(y,x));
-     ImmedPtr[-1] = fp_pow(y,x); goto Lbe;
-Llj: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cTanh); goto Lsh;
-Llk: mData->mByteCode.pop_back();
+     mData->mImmed.push_back(y*x); goto Lss;
+Llr: FP_TRACE_BYTECODE_MOD_IMMED(x+x);
+     ImmedPtr[0] = x+x; goto Lli;
+Lls: FP_TRACE_BYTECODE_MOD_IMMED(fp_pow(y,x));
+     ImmedPtr[-1] = fp_pow(y,x); goto Lbf;
+Llt: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cTanh); goto Lst;
+Lma: mData->mByteCode.pop_back();
      AddFunctionOpcode(cInv);
      opcode = cAbs;
-     FP_ReDefinePointers(); goto Loc;
-Lll: mData->mImmed.push_back(Value_t()); goto Lrn;
-Llm: FP_TRACE_BYTECODE_MOD_IMMED(DegreesToRadians(x));
-     ImmedPtr[0] = DegreesToRadians(x); goto Lcr;
-Lln: FP_TRACE_BYTECODE_MOD_IMMED(DegreesToRadians(x));
+     FP_ReDefinePointers(); goto Lon;
+Lmb: mData->mImmed.push_back(Value_t()); goto Lsd;
+Lmc: FP_TRACE_BYTECODE_MOD_IMMED(DegreesToRadians(x));
+     ImmedPtr[0] = DegreesToRadians(x); goto Lct;
+Lmd: FP_TRACE_BYTECODE_MOD_IMMED(DegreesToRadians(x));
      ImmedPtr[0] = DegreesToRadians(x); return;
-Llo: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(cSinCos); goto Lsh;
-Llp: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cSin); goto Lph;
-Llq: FP_TRACE_BYTECODE_MOD_IMMED(fp_sin(x));
+Lme: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cSinCos); goto Lst;
+Lmf: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cSin); goto Lpt;
+Lmg: FP_TRACE_BYTECODE_MOD_IMMED(fp_sin(x));
      ImmedPtr[0] = fp_sin(x); return;
-Llr: mData->mByteCode.pop_back();
+Lmh: mData->mByteCode.pop_back();
      AddFunctionOpcode(cSqr);
-     mData->mImmed.push_back(Value_t(-1)); goto Lpp;
-Lls: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cSinh); goto Lph;
-Llt: FP_TRACE_BYTECODE_MOD_IMMED(fp_sinh(x));
+     mData->mImmed.push_back(Value_t(-1)); goto Lqh;
+Lmi: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cSinh); goto Lpt;
+Lmj: FP_TRACE_BYTECODE_MOD_IMMED(fp_sinh(x));
      ImmedPtr[0] = fp_sinh(x); return;
-Lma: mData->mByteCode.pop_back();
-     ByteCodePtr -= 1; goto Lro;
-Lmb: mData->mByteCode.pop_back();
-     ByteCodePtr -= 1; goto Lpm;
-Lmc: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lmk: mData->mByteCode.pop_back();
+     ByteCodePtr -= 1; goto Lsf;
+Lml: mData->mByteCode.pop_back();
+     ByteCodePtr -= 1; goto Lqe;
+Lmm: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
-Lsi: opcode = cHypot;
+Lta: opcode = cHypot;
      FP_ReDefinePointers();
      FP_TRACE_BYTECODE_ADD(cHypot);
      goto TailCall_cHypot;
-Lmd: for(unsigned tmp=5; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lmn: for(unsigned tmp=5; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
-     AddFunctionOpcode(B); goto Lsi;
-Lme: mData->mByteCode.pop_back();
+     AddFunctionOpcode(B); goto Lta;
+Lmo: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-     opcode = cAbs; goto Loc;
-Lmf: FP_TRACE_BYTECODE_MOD_IMMED(fp_sqrt(x));
+     opcode = cAbs; goto Lon;
+Lmp: FP_TRACE_BYTECODE_MOD_IMMED(fp_sqrt(x));
      ImmedPtr[0] = fp_sqrt(x); return;
-Lmg: mData->mImmed.push_back(2);
+Lmq: mData->mImmed.push_back(2);
      ByteCodePtr[-4] = cImmed;
-Lmh: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lmr: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
-     mData->mImmed.push_back(-2); goto Lod;
-Lmi: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     mData->mImmed.push_back(-2); goto Loo;
+Lms: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
-     mData->mByteCode.pop_back(); goto Lrt;
-Lmj: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     mData->mByteCode.pop_back(); goto Lsl;
+Lmt: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
-     AddFunctionOpcode(cMul); goto Lpd;
-Lmk: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cMul); goto Lpo;
+Lna: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
      AddFunctionOpcode(B);
-     opcode = cFmms; goto Lre;
-Lml: mData->mByteCode.pop_back();
-     ByteCodePtr -= 1; goto Lsd;
-Lmm: FP_TRACE_BYTECODE_MOD_IMMED(y-x);
-     ImmedPtr[-1] = y-x; goto Loo;
-Lmn: FP_TRACE_BYTECODE_MOD_IMMED(y-x);
-     ImmedPtr[-1] = y-x; goto Lbe;
-Lmo: FP_TRACE_BYTECODE_MOD_IMMED(-x);
-     ImmedPtr[0] = -x; goto Lsd;
-Lmp: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(A); goto Lra;
-Lmq: mData->mImmed.pop_back();
+     opcode = cFmms; goto Lrp;
+Lnb: mData->mByteCode.pop_back();
+     ByteCodePtr -= 1; goto Lsp;
+Lnc: FP_TRACE_BYTECODE_MOD_IMMED(y-x);
+     ImmedPtr[-1] = y-x; goto Lpf;
+Lnd: FP_TRACE_BYTECODE_MOD_IMMED(y-x);
+     ImmedPtr[-1] = y-x; goto Lbf;
+Lne: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     ImmedPtr[0] = -x; goto Lsp;
+Lnf: mData->mImmed.pop_back();
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cLog2);
+     mData->mImmed.push_back(x);
+     mData->mByteCode.push_back(cImmed);
+Ltb: AddFunctionOpcode(A); goto Lrl;
+Lng: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Ltb;
+Lnh: mData->mImmed.pop_back();
      for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
      AddFunctionOpcode(cAdd);
      mData->mImmed.push_back(x);
-     mData->mByteCode.push_back(cImmed); goto Lot;
-Lmr: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+     mData->mByteCode.push_back(cImmed); goto Lpk;
+Lni: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
-     AddFunctionOpcode(cSub); goto Lot;
-Lms: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cSub); goto Lpk;
+Lnj: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
-     AddFunctionOpcode(B); goto Lra;
-Lmt: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cTan); goto Lph;
-Lna: FP_TRACE_BYTECODE_MOD_IMMED(fp_tan(x));
+     AddFunctionOpcode(B); goto Lrl;
+Lnk: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cTan); goto Lpt;
+Lnl: FP_TRACE_BYTECODE_MOD_IMMED(fp_tan(x));
      ImmedPtr[0] = fp_tan(x); return;
-Lnb: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cTanh); goto Lph;
-Lnc: FP_TRACE_BYTECODE_MOD_IMMED(fp_tanh(x));
+Lnm: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cTanh); goto Lpt;
+Lnn: FP_TRACE_BYTECODE_MOD_IMMED(fp_tanh(x));
      ImmedPtr[0] = fp_tanh(x); return;
-Lnd: FP_TRACE_BYTECODE_MOD_IMMED(fp_trunc(x));
+Lno: FP_TRACE_BYTECODE_MOD_IMMED(fp_trunc(x));
      ImmedPtr[0] = fp_trunc(x); return;
-Lne: FP_TRACE_BYTECODE_MOD_IMMED(x-y);
+Lnp: FP_TRACE_BYTECODE_MOD_IMMED(x-y);
      ImmedPtr[-1] = x-y;
-Lsj: mData->mImmed.pop_back();
+Ltc: mData->mImmed.pop_back();
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lsk: AddFunctionOpcode(A); return;
-Lnf: FP_TRACE_BYTECODE_MOD_IMMED(fp_tan(x));
+Ltd: AddFunctionOpcode(A); return;
+Lnq: FP_TRACE_BYTECODE_MOD_IMMED(fp_tan(x));
      ImmedPtr[0] = fp_tan(x);
-Lsl: ByteCodePtr[-1] = cImmed;
-     mData->mByteCode.pop_back(); goto Lsk;
-Lng: FP_TRACE_BYTECODE_MOD_IMMED(fp_log(x));
-     ImmedPtr[0] = fp_log(x); goto Lsl;
-Lnh: FP_TRACE_BYTECODE_MOD_IMMED(fp_log2(x));
-     ImmedPtr[0] = fp_log2(x); goto Lsl;
-Lni: FP_TRACE_BYTECODE_MOD_IMMED(fp_exp(x));
-     ImmedPtr[0] = fp_exp(x); goto Lsl;
-Lnj: FP_TRACE_BYTECODE_MOD_IMMED(fp_pow(Value_t(10),x));
-     ImmedPtr[0] = fp_pow(Value_t(10),x); goto Lsl;
-Lnk: FP_TRACE_BYTECODE_MOD_IMMED(fp_exp2(x));
-     ImmedPtr[0] = fp_exp2(x); goto Lsl;
-Lnl: FP_TRACE_BYTECODE_MOD_IMMED(x/y);
-     ImmedPtr[-1] = x/y; goto Lsj;
-Lnm: FP_TRACE_BYTECODE_MOD_IMMED(x/y);
+Lte: ByteCodePtr[-1] = cImmed;
+     mData->mByteCode.pop_back(); goto Ltd;
+Lnr: FP_TRACE_BYTECODE_MOD_IMMED(fp_log(x));
+     ImmedPtr[0] = fp_log(x); goto Lte;
+Lns: FP_TRACE_BYTECODE_MOD_IMMED(fp_log2(x));
+     ImmedPtr[0] = fp_log2(x); goto Lte;
+Lnt: FP_TRACE_BYTECODE_MOD_IMMED(fp_exp(x));
+     ImmedPtr[0] = fp_exp(x); goto Lte;
+Loa: FP_TRACE_BYTECODE_MOD_IMMED(fp_pow(Value_t(10),x));
+     ImmedPtr[0] = fp_pow(Value_t(10),x); goto Lte;
+Lob: FP_TRACE_BYTECODE_MOD_IMMED(fp_exp2(x));
+     ImmedPtr[0] = fp_exp2(x); goto Lte;
+Loc: FP_TRACE_BYTECODE_MOD_IMMED(x/y);
+     ImmedPtr[-1] = x/y; goto Ltc;
+Lod: FP_TRACE_BYTECODE_MOD_IMMED(x/y);
      ImmedPtr[-1] = x/y;
      mData->mImmed.pop_back();
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lsm: AddFunctionOpcode(OppositeComparisonOpcode(A)); return;
-Lnn: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+Ltf: AddFunctionOpcode(OppositeComparisonOpcode(A)); return;
+Loe: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      ByteCodePtr[-1] = cImmed;
-     mData->mByteCode.pop_back(); goto Lsm;
-Lno: FP_TRACE_BYTECODE_MOD_IMMED(fp_pow(x,fp_inv(y)));
-     ImmedPtr[-1] = fp_pow(x,fp_inv(y)); goto Lsj;
-Lnp: FP_TRACE_BYTECODE_MOD_IMMED(fp_asinh(x));
-     ImmedPtr[0] = fp_asinh(x); goto Lsl;
-Lnq: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back(); goto Ltf;
+Lof: FP_TRACE_BYTECODE_MOD_IMMED(fp_pow(x,fp_inv(y)));
+     ImmedPtr[-1] = fp_pow(x,fp_inv(y)); goto Ltc;
+Log: FP_TRACE_BYTECODE_MOD_IMMED(fp_asinh(x));
+     ImmedPtr[0] = fp_asinh(x); goto Lte;
+Loh: mData->mImmed.pop_back();
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cAbs);
      mData->mImmed.push_back(fp_sqrt(x));
-     mData->mByteCode.push_back(cImmed); goto Lsk;
-Lnr: FP_TRACE_BYTECODE_MOD_IMMED(fp_atanh(x));
-     ImmedPtr[0] = fp_atanh(x); goto Lsl;
-Lns: mData->mByteCode.push_back(cDup); return;
-Lnt: ByteCodePtr[0] = cDup; return;
-Loa: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     mData->mByteCode.push_back(cImmed); goto Ltd;
+Loi: FP_TRACE_BYTECODE_MOD_IMMED(fp_atanh(x));
+     ImmedPtr[0] = fp_atanh(x); goto Lte;
+Loj: mData->mByteCode.push_back(cDup); return;
+Lok: ByteCodePtr[0] = cDup; return;
+Lol: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cSinCos);
-Lsn: AddFunctionOpcode(GetParamSwappedBinaryOpcode(C)); return;
-Lob: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(cSinhCosh); goto Lsn;
+Ltg: AddFunctionOpcode(GetParamSwappedBinaryOpcode(C)); return;
+Lom: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cSinhCosh); goto Ltg;
 return;
 // This list of dummy gotos is here to inhibit
 // compiler warnings on unused labels
 goto TailCall_cAcos;goto TailCall_cAcosh;goto TailCall_cAnd;
 goto TailCall_cAsin;goto TailCall_cAsinh;goto TailCall_cAtan;
 goto TailCall_cAtan2;goto TailCall_cAtanh;goto TailCall_cCeil;
-goto TailCall_cFloor;goto TailCall_cInt;goto TailCall_cLog;
-goto TailCall_cLog10;goto TailCall_cLog2;goto TailCall_cMax;
-goto TailCall_cMin;goto TailCall_cMod;goto TailCall_cOr;
-goto TailCall_cRDiv;goto TailCall_cRad;goto TailCall_cSec;
-goto TailCall_cSin;goto TailCall_cSinh;goto TailCall_cSqrt;
-goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
+goto TailCall_cFloor;goto TailCall_cInt;goto TailCall_cLog2;
+goto TailCall_cMax;goto TailCall_cMin;goto TailCall_cMod;
+goto TailCall_cOr;goto TailCall_cRDiv;goto TailCall_cRad;
+goto TailCall_cSec;goto TailCall_cSin;goto TailCall_cSinh;
+goto TailCall_cSqrt;goto TailCall_cTan;goto TailCall_cTanh;
+goto TailCall_cTrunc;
 #endif
 
 #if((FP_COMPLEX_VERSION) && (FP_FLOAT_VERSION))
@@ -11605,13 +11779,28 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
 				goto Lbd;
 			}
+			y = ImmedPtr[0];
+			if(ByteCodePtr[-1] == cLog2by)
+			{
+				if(ByteCodePtr[-2] == cImmed)
+				{
+					x = ImmedPtr[-1];
+					FP_TRACE_BYTECODE_OPTIMIZATION(569,
+						"x cLog2by y cAdd",
+						"cLog2 [x] [y] cFma",
+						"    with y = " << y
+						    << ", x = " << x
+						    << "\n");
+					goto Lbe;
+				}
+			}
 			if(x==Value_t())
 			{
 				FP_TRACE_BYTECODE_OPTIMIZATION(60,
 					"x[x==Value_t()] cAdd",
 					"",
 					"    with x = " << x << "\n");
-				goto Lbe;
+				goto Lbf;
 			}
 			break;
 		default: Default1:;
@@ -11620,6 +11809,19 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 			{
 				switch(ByteCodePtr[-1])
 				{
+				case cLog2by:
+					if(ByteCodePtr[-2] == cImmed)
+					{
+						x = ImmedPtr[0];
+						FP_TRACE_BYTECODE_OPTIMIZATION(570,
+							"x cLog2by A[IsVarOpcode(A)] cAdd",
+							"cLog2 [x] A cFma",
+							"    with A = " << FP_TRACE_OPCODENAME(A)
+							    << ", x = " << x
+							    << "\n");
+						goto Lbg;
+					}
+					break;
 				case cMul:
 					FP_TRACE_BYTECODE_OPTIMIZATION(268,
 						"cMul A[IsVarOpcode(A)] cAdd",
@@ -11627,7 +11829,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 					incStackPtr(1);
 					mStackPtr -= 1;
-					goto Lbf;
+					goto Lbh;
 				case cRSub:
 					if(ByteCodePtr[-2] == cImmed)
 					{
@@ -11640,7 +11842,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						incStackPtr(1);
 						mStackPtr -= 1;
-						goto Lbg;
+						goto Lbi;
 					}
 					FP_TRACE_BYTECODE_OPTIMIZATION(360,
 						"cRSub A[IsVarOpcode(A)] cAdd",
@@ -11648,7 +11850,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 					incStackPtr(1);
 					mStackPtr -= 1;
-					goto Lbh;
+					goto Lbj;
 				}
 			}
 			B = ByteCodePtr[0];
@@ -11667,7 +11869,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						incStackPtr(1);
 						mStackPtr -= 1;
-						goto Lbi;
+						goto Lbk;
 					}
 				}
 			}
@@ -11684,7 +11886,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		{
 		case cDup:
 			FP_TRACE_BYTECODE_OPTIMIZATION(289,"cDup cAnd", "cNotNot", "");
-			goto Lbj;
+			goto Lbl;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(ByteCodePtr[-1] == cImmed)
@@ -11697,7 +11899,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lbk;
+				goto Lbm;
 			}
 			break;
 		}
@@ -11717,7 +11919,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_arg(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lbl;
+			goto Lbn;
 		}
 		goto Default0;
 	TailCall_cAsin:
@@ -11735,7 +11937,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_asin(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lbm;
+			goto Lbo;
 		}
 		goto Default0;
 	TailCall_cAsinh:
@@ -11753,7 +11955,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_asinh(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lbn;
+			goto Lbp;
 		}
 		goto Default0;
 	TailCall_cAtan:
@@ -11773,7 +11975,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"[fp_atan(x)]",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-				goto Lbo;
+				goto Lbq;
 			}
 		}
 		goto Default0;
@@ -11797,7 +11999,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lbp;
+				goto Lbr;
 			}
 		}
 		goto Default0;
@@ -11818,7 +12020,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"[fp_atanh(x)]",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-				goto Lbq;
+				goto Lbs;
 			}
 		}
 		goto Default0;
@@ -11837,7 +12039,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_cbrt(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lbr;
+			goto Lbt;
 		}
 		goto Default0;
 	TailCall_cCeil:
@@ -11862,13 +12064,13 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"    with B = " << FP_TRACE_OPCODENAME(B)
 						    << ", A = " << FP_TRACE_OPCODENAME(A)
 						    << "\n");
-					goto Lbs;
+					goto Lca;
 				}
 			}
 			goto Default2;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(474,"cNeg cCeil", "cFloor cNeg", "");
-			goto Lbt;
+			goto Lcb;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(171,
@@ -11876,7 +12078,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_ceil(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lca;
+			goto Lcc;
 		default: Default2:;
 			A = ByteCodePtr[0];
 			if(IsAlwaysIntegerOpcode(A))
@@ -11901,7 +12103,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		{
 		case cConj:
 			FP_TRACE_BYTECODE_OPTIMIZATION(66,"cConj cConj", "", "");
-			goto Lcb;
+			goto Lcd;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(229,
@@ -11909,7 +12111,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_conj(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lcc;
+			goto Lce;
 		}
 		goto Default0;
 	TailCall_cCos:
@@ -11923,11 +12125,11 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		{
 		case cAcos:
 			FP_TRACE_BYTECODE_OPTIMIZATION(411,"cAcos cCos", "", "");
-			goto Lcb;
+			goto Lcd;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(303,"cNeg cCos", "cCos", "");
 			/* opcode = cCos; */ // redundant, matches cCos @ 0
-			goto Lcd;
+			goto Lcf;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(212,
@@ -11935,7 +12137,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_cos(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lce;
+			goto Lcg;
 		default:
 			A = ByteCodePtr[0];
 			if(IsVarOpcode(A)&&mData->mByteCode.size()>2)
@@ -11946,7 +12148,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					B = ByteCodePtr[-2];
 					if(B==A)
 					{
-						FP_TRACE_BYTECODE_OPTIMIZATION(574,
+						FP_TRACE_BYTECODE_OPTIMIZATION(590,
 							"B[B==A] cSec A[IsVarOpcode(A)&&mData->mByteCode.size()>2] cCos",
 							"B cSec cDup cInv",
 							"    with A = " << FP_TRACE_OPCODENAME(A)
@@ -11954,21 +12156,21 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 						/* ByteCodePtr[-1] = cSec; */ // redundant, matches cSec @ 2
-						goto Lcf;
+						goto Lch;
 					}
 					break;
 				case cSin:
 					B = ByteCodePtr[-2];
 					if(B==A)
 					{
-						FP_TRACE_BYTECODE_OPTIMIZATION(568,
+						FP_TRACE_BYTECODE_OPTIMIZATION(584,
 							"B[B==A] cSin A[IsVarOpcode(A)&&mData->mByteCode.size()>2] cCos",
 							"B cSinCos",
 							"    with A = " << FP_TRACE_OPCODENAME(A)
 							    << ", B = " << FP_TRACE_OPCODENAME(B)
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
-						goto Lcg;
+						goto Lci;
 					}
 					break;
 				}
@@ -11988,11 +12190,11 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 			FP_TRACE_BYTECODE_OPTIMIZATION(524,"cAsinh cCosh", "[DO_STACKPLUS1] cSqr [Value_t(1)] cAdd cSqrt", "");
 			incStackPtr(1);
 			mStackPtr -= 1;
-			goto Lch;
+			goto Lcj;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(304,"cNeg cCosh", "cCosh", "");
 			/* opcode = cCosh; */ // redundant, matches cCosh @ 0
-			goto Lci;
+			goto Lck;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(213,
@@ -12000,7 +12202,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_cosh(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lcj;
+			goto Lcl;
 		default:
 			A = ByteCodePtr[0];
 			if(IsVarOpcode(A)&&mData->mByteCode.size()>2)
@@ -12010,14 +12212,14 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					B = ByteCodePtr[-2];
 					if(B==A)
 					{
-						FP_TRACE_BYTECODE_OPTIMIZATION(581,
+						FP_TRACE_BYTECODE_OPTIMIZATION(597,
 							"B[B==A] cSinh A[IsVarOpcode(A)&&mData->mByteCode.size()>2] cCosh",
 							"B cSinhCosh",
 							"    with A = " << FP_TRACE_OPCODENAME(A)
 							    << ", B = " << FP_TRACE_OPCODENAME(B)
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
-						goto Lck;
+						goto Lcm;
 					}
 				}
 			}
@@ -12038,7 +12240,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				B = ByteCodePtr[-2];
 				if(B==A)
 				{
-					FP_TRACE_BYTECODE_OPTIMIZATION(572,
+					FP_TRACE_BYTECODE_OPTIMIZATION(588,
 						"B[B==A] cTan A[IsVarOpcode(A)&&mData->mByteCode.size()>2] cCot",
 						"B cTan cDup cInv",
 						"    with A = " << FP_TRACE_OPCODENAME(A)
@@ -12046,7 +12248,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						    << "\n");
 					/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 					/* ByteCodePtr[-1] = cTan; */ // redundant, matches cTan @ 2
-					goto Lcf;
+					goto Lch;
 				}
 			}
 		}
@@ -12066,7 +12268,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				B = ByteCodePtr[-2];
 				if(B==A)
 				{
-					FP_TRACE_BYTECODE_OPTIMIZATION(570,
+					FP_TRACE_BYTECODE_OPTIMIZATION(586,
 						"B[B==A] cSin A[IsVarOpcode(A)&&mData->mByteCode.size()>2] cCsc",
 						"B cSin cDup cInv",
 						"    with A = " << FP_TRACE_OPCODENAME(A)
@@ -12074,7 +12276,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						    << "\n");
 					/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 					/* ByteCodePtr[-1] = cSin; */ // redundant, matches cSin @ 2
-					goto Lcf;
+					goto Lch;
 				}
 			}
 		}
@@ -12094,7 +12296,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[RadiansToDegrees(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lcl;
+			goto Lcn;
 		}
 		goto Default0;
 	TailCall_cDiv:
@@ -12108,43 +12310,43 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		{
 		case cCos:
 			FP_TRACE_BYTECODE_OPTIMIZATION(315,"cCos cDiv", "cSec cMul", "");
-			goto Lcm;
+			goto Lco;
 		case cCot:
 			FP_TRACE_BYTECODE_OPTIMIZATION(319,"cCot cDiv", "cTan cMul", "");
-			goto Lcn;
+			goto Lcp;
 		case cCsc:
 			FP_TRACE_BYTECODE_OPTIMIZATION(317,"cCsc cDiv", "cSin cMul", "");
-			goto Lco;
+			goto Lcq;
 		case cDup:
 			FP_TRACE_BYTECODE_OPTIMIZATION(81,"cDup cDiv", "[Value_t()] cMul [Value_t(1)] cAdd", "");
-			goto Lcp;
+			goto Lcr;
 		case cExp:
 			FP_TRACE_BYTECODE_OPTIMIZATION(480,"cExp cDiv", "cNeg cExp cMul", "");
-			goto Lcq;
+			goto Lcs;
 		case cExp2:
 			FP_TRACE_BYTECODE_OPTIMIZATION(481,"cExp2 cDiv", "cNeg cExp2 cMul", "");
-			goto Lcr;
+			goto Lct;
 		case cInv:
 			FP_TRACE_BYTECODE_OPTIMIZATION(258,"cInv cDiv", "cMul", "");
-			goto Lcs;
+			goto Lda;
 		case cPow:
 			FP_TRACE_BYTECODE_OPTIMIZATION(479,"cPow cDiv", "cNeg cPow cMul", "");
-			goto Lct;
+			goto Ldb;
 		case cSec:
 			FP_TRACE_BYTECODE_OPTIMIZATION(318,"cSec cDiv", "cCos cMul", "");
-			goto Lda;
+			goto Ldc;
 		case cSin:
 			FP_TRACE_BYTECODE_OPTIMIZATION(314,"cSin cDiv", "cCsc cMul", "");
-			goto Ldb;
-		case cSinCos:
-			FP_TRACE_BYTECODE_OPTIMIZATION(576,"cSinCos cDiv", "cTan", "");
-			goto Ldc;
-		case cSinhCosh:
-			FP_TRACE_BYTECODE_OPTIMIZATION(583,"cSinhCosh cDiv", "cTanh", "");
 			goto Ldd;
+		case cSinCos:
+			FP_TRACE_BYTECODE_OPTIMIZATION(592,"cSinCos cDiv", "cTan", "");
+			goto Lde;
+		case cSinhCosh:
+			FP_TRACE_BYTECODE_OPTIMIZATION(599,"cSinhCosh cDiv", "cTanh", "");
+			goto Ldf;
 		case cTan:
 			FP_TRACE_BYTECODE_OPTIMIZATION(316,"cTan cDiv", "cCot cMul", "");
-			goto Lde;
+			goto Ldg;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(x!=Value_t())
@@ -12157,7 +12359,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"[-x] cDiv",
 						"    with x = " << x << "\n");
 					/* opcode = cDiv; */ // redundant, matches cDiv @ 0
-					goto Ldf;
+					goto Ldh;
 				case cImmed:
 					y = ImmedPtr[-1];
 					FP_TRACE_BYTECODE_OPTIMIZATION(126,
@@ -12167,7 +12369,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						    << ", y = " << y
 						    << "\n");
 					/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-					goto Ldg;
+					goto Ldi;
 				}
 			}
 			if(x==Value_t(1))
@@ -12176,7 +12378,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x[x==Value_t(1)] cDiv",
 					"",
 					"    with x = " << x << "\n");
-				goto Lbe;
+				goto Lbf;
 			}
 			if(x!=Value_t(0))
 			{
@@ -12193,7 +12395,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								"    with x = " << x
 								    << ", y = " << y
 								    << "\n");
-							goto Ldh;
+							goto Ldj;
 						}
 						if((y/x)==fp_const_deg_to_rad<Value_t>())
 						{
@@ -12203,7 +12405,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								"    with x = " << x
 								    << ", y = " << y
 								    << "\n");
-							goto Ldi;
+							goto Ldk;
 						}
 						FP_TRACE_BYTECODE_OPTIMIZATION(388,
 							"y cMul x[x!=Value_t(0)] cDiv",
@@ -12212,7 +12414,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << ", y = " << y
 							    << "\n");
 						/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
-						goto Ldj;
+						goto Ldl;
 					}
 				}
 				FP_TRACE_BYTECODE_OPTIMIZATION(390,
@@ -12220,7 +12422,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"[fp_inv(x)] cMul",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-				goto Ldk;
+				goto Ldm;
 			}
 			break;
 		default:
@@ -12243,7 +12445,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						mStackPtr -= 1;
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 						/* opcode = cDiv; */ // redundant, matches cDiv @ 0
-						goto Ldl;
+						goto Ldn;
 					}
 					break;
 				case cRDiv:
@@ -12257,7 +12459,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							"    with A = " << FP_TRACE_OPCODENAME(A)
 							    << ", x = " << x
 							    << "\n");
-						goto Ldm;
+						goto Ldo;
 					default:
 						B = ByteCodePtr[-2];
 						if(IsVarOpcode(B))
@@ -12268,7 +12470,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								"    with A = " << FP_TRACE_OPCODENAME(A)
 								    << ", B = " << FP_TRACE_OPCODENAME(B)
 								    << "\n");
-							goto Ldn;
+							goto Ldp;
 						}
 					}
 					break;
@@ -12297,7 +12499,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"    with x = " << x << "\n");
 					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 					/* opcode = cEqual; */ // redundant, matches cEqual @ 0
-					goto Ldo;
+					goto Ldq;
 				case cSqr:
 					FP_TRACE_BYTECODE_OPTIMIZATION(429,
 						"cSqr x[x==Value_t(0)] cEqual",
@@ -12305,7 +12507,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"    with x = " << x << "\n");
 					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 					/* opcode = cEqual; */ // redundant, matches cEqual @ 0
-					goto Ldo;
+					goto Ldq;
 				default:
 					A = ByteCodePtr[-1];
 					if(IsLogicalOpcode(A))
@@ -12317,7 +12519,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << ", A = " << FP_TRACE_OPCODENAME(A)
 							    << "\n");
 						/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
-						goto Ldp;
+						goto Ldr;
 					}
 				}
 			}
@@ -12333,7 +12535,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						    << ", A = " << FP_TRACE_OPCODENAME(A)
 						    << "\n");
 					/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
-					goto Lbe;
+					goto Lbf;
 				}
 			}
 			if(ByteCodePtr[-1] == cImmed)
@@ -12346,7 +12548,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Ldq;
+				goto Lds;
 			}
 		}
 		goto Default0;
@@ -12367,7 +12569,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x cAdd cExp",
 					"cExp [fp_exp(x)] cMul",
 					"    with x = " << x << "\n");
-				goto Ldr;
+				goto Ldt;
 			}
 			break;
 		case cLog:
@@ -12379,7 +12581,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"A",
 					"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 				/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
-				goto Lcb;
+				goto Lcd;
 			}
 			break;
 		case cImmed:
@@ -12389,7 +12591,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_exp(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lds;
+			goto Lea;
 		}
 		goto Default0;
 	TailCall_cExp2:
@@ -12409,7 +12611,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x cAdd cExp2",
 					"cExp2 [fp_exp2(x)] cMul",
 					"    with x = " << x << "\n");
-				goto Ldt;
+				goto Leb;
 			}
 			break;
 		case cLog2:
@@ -12421,7 +12623,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"A",
 					"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 				/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
-				goto Lcb;
+				goto Lcd;
 			}
 			break;
 		case cImmed:
@@ -12431,12 +12633,9 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_exp2(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lea;
+			goto Lec;
 		}
-		FP_TRACE_BYTECODE_OPTIMIZATION(553,"cExp2", "[DO_STACKPLUS1] [fp_log(Value_t(2))] cMul cExp", "");
-		incStackPtr(1);
-		mStackPtr -= 1;
-		goto Leb;
+		goto Default0;
 	TailCall_cFloor:
 	if(!ByteCodePtr)
 	{
@@ -12459,13 +12658,13 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"    with B = " << FP_TRACE_OPCODENAME(B)
 						    << ", A = " << FP_TRACE_OPCODENAME(A)
 						    << "\n");
-					goto Lec;
+					goto Led;
 				}
 			}
 			goto Default3;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(473,"cNeg cFloor", "cCeil cNeg", "");
-			goto Led;
+			goto Lee;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(172,
@@ -12473,7 +12672,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_floor(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lee;
+			goto Lef;
 		default: Default3:;
 			A = ByteCodePtr[0];
 			if(IsAlwaysIntegerOpcode(A))
@@ -12498,7 +12697,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		{
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(281,"cNeg cFma", "cFms", "");
-			goto Lef;
+			goto Leg;
 		case cImmed:
 			a = ImmedPtr[0];
 			if(ByteCodePtr[-1] == cImmed)
@@ -12515,7 +12714,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						    << ", y = " << y
 						    << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
-					goto Leg;
+					goto Leh;
 				}
 			}
 			x = ImmedPtr[0];
@@ -12525,7 +12724,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x[x==Value_t()] cFma",
 					"cMul",
 					"    with x = " << x << "\n");
-				goto Leh;
+				goto Lei;
 			}
 			break;
 		}
@@ -12541,7 +12740,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		{
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(283,"cNeg cFmma", "cFmms", "");
-			goto Lei;
+			goto Lej;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(x==Value_t())
@@ -12560,7 +12759,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 						/* opcode = cFmma; */ // redundant, matches cFmma @ 0
-						goto Lej;
+						goto Lek;
 					}
 					goto Default4;
 				default: Default4:;
@@ -12580,7 +12779,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								    << "\n");
 							/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
 							/* opcode = cFmma; */ // redundant, matches cFmma @ 0
-							goto Lek;
+							goto Lel;
 						default:
 							B = ByteCodePtr[-2];
 							if(IsBinaryOpcode(B)&&!HasInvalidRangesOpcode(B))
@@ -12598,7 +12797,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 										    << ", y = " << y
 										    << "\n");
 									/* opcode = cFmma; */ // redundant, matches cFmma @ 0
-									goto Lel;
+									goto Lem;
 								default:
 									C = ByteCodePtr[-3];
 									if(IsVarOpcode(C))
@@ -12612,7 +12811,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 											    << ", C = " << FP_TRACE_OPCODENAME(C)
 											    << "\n");
 										/* opcode = cFmma; */ // redundant, matches cFmma @ 0
-										goto Lem;
+										goto Len;
 									}
 									if(IsUnaryOpcode(C)&&!HasInvalidRangesOpcode(C))
 									{
@@ -12625,7 +12824,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 											    << ", C = " << FP_TRACE_OPCODENAME(C)
 											    << "\n");
 										/* opcode = cFmma; */ // redundant, matches cFmma @ 0
-										goto Len;
+										goto Leo;
 									}
 								}
 							}
@@ -12640,7 +12839,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 									    << "\n");
 								/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 								/* opcode = cFmma; */ // redundant, matches cFmma @ 0
-								goto Lej;
+								goto Lek;
 							}
 							if(IsUnaryOpcode(B)&&!HasInvalidRangesOpcode(B))
 							{
@@ -12652,7 +12851,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 									    << ", B = " << FP_TRACE_OPCODENAME(B)
 									    << "\n");
 								/* opcode = cFmma; */ // redundant, matches cFmma @ 0
-								goto Leo;
+								goto Lep;
 							}
 						}
 					}
@@ -12664,7 +12863,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							"    with x = " << x
 							    << ", A = " << FP_TRACE_OPCODENAME(A)
 							    << "\n");
-						goto Lep;
+						goto Leq;
 					}
 					if(IsUnaryOpcode(A)&&!HasInvalidRangesOpcode(A))
 					{
@@ -12676,7 +12875,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 						/* opcode = cFmma; */ // redundant, matches cFmma @ 0
-						goto Leq;
+						goto Ler;
 					}
 				}
 			}
@@ -12699,7 +12898,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << ", y = " << y
 							    << "\n");
 						/* ByteCodePtr[-3] = cImmed; */ // redundant, matches y @ 4
-						goto Ler;
+						goto Les;
 					}
 				}
 			}
@@ -12709,7 +12908,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x[x==Value_t(1)] cFmma",
 					"cFma",
 					"    with x = " << x << "\n");
-				goto Les;
+				goto Let;
 			}
 			if(x==Value_t(-1))
 			{
@@ -12717,7 +12916,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x[x==Value_t(-1)] cFmma",
 					"cFms",
 					"    with x = " << x << "\n");
-				goto Let;
+				goto Lfa;
 			}
 			break;
 		}
@@ -12733,7 +12932,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		{
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(284,"cNeg cFmms", "cFmma", "");
-			goto Lfa;
+			goto Lfb;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(x==Value_t())
@@ -12752,7 +12951,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 						/* opcode = cFmms; */ // redundant, matches cFmms @ 0
-						goto Lfb;
+						goto Lfc;
 					}
 					goto Default5;
 				default: Default5:;
@@ -12772,7 +12971,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								    << "\n");
 							/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
 							/* opcode = cFmms; */ // redundant, matches cFmms @ 0
-							goto Lfc;
+							goto Lfd;
 						default:
 							B = ByteCodePtr[-2];
 							if(IsBinaryOpcode(B)&&!HasInvalidRangesOpcode(B))
@@ -12790,7 +12989,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 										    << ", y = " << y
 										    << "\n");
 									/* opcode = cFmms; */ // redundant, matches cFmms @ 0
-									goto Lfd;
+									goto Lfe;
 								default:
 									C = ByteCodePtr[-3];
 									if(IsVarOpcode(C))
@@ -12804,7 +13003,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 											    << ", C = " << FP_TRACE_OPCODENAME(C)
 											    << "\n");
 										/* opcode = cFmms; */ // redundant, matches cFmms @ 0
-										goto Lfe;
+										goto Lff;
 									}
 									if(IsUnaryOpcode(C)&&!HasInvalidRangesOpcode(C))
 									{
@@ -12817,7 +13016,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 											    << ", C = " << FP_TRACE_OPCODENAME(C)
 											    << "\n");
 										/* opcode = cFmms; */ // redundant, matches cFmms @ 0
-										goto Lff;
+										goto Lfg;
 									}
 								}
 							}
@@ -12832,7 +13031,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 									    << "\n");
 								/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 								/* opcode = cFmms; */ // redundant, matches cFmms @ 0
-								goto Lfb;
+								goto Lfc;
 							}
 							if(IsUnaryOpcode(B)&&!HasInvalidRangesOpcode(B))
 							{
@@ -12844,7 +13043,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 									    << ", B = " << FP_TRACE_OPCODENAME(B)
 									    << "\n");
 								/* opcode = cFmms; */ // redundant, matches cFmms @ 0
-								goto Lfg;
+								goto Lfh;
 							}
 						}
 					}
@@ -12856,7 +13055,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							"    with x = " << x
 							    << ", A = " << FP_TRACE_OPCODENAME(A)
 							    << "\n");
-						goto Lep;
+						goto Leq;
 					}
 					if(IsUnaryOpcode(A)&&!HasInvalidRangesOpcode(A))
 					{
@@ -12868,7 +13067,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 						/* opcode = cFmms; */ // redundant, matches cFmms @ 0
-						goto Lfh;
+						goto Lfi;
 					}
 				}
 			}
@@ -12891,7 +13090,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << ", y = " << y
 							    << "\n");
 						/* ByteCodePtr[-3] = cImmed; */ // redundant, matches y @ 4
-						goto Lfi;
+						goto Lfj;
 					}
 				}
 			}
@@ -12901,7 +13100,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x[x==Value_t(1)] cFmms",
 					"cFms",
 					"    with x = " << x << "\n");
-				goto Let;
+				goto Lfa;
 			}
 			if(x==Value_t(-1))
 			{
@@ -12909,14 +13108,14 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x[x==Value_t(-1)] cFmms",
 					"cFma",
 					"    with x = " << x << "\n");
-				goto Les;
+				goto Let;
 			}
 			FP_TRACE_BYTECODE_OPTIMIZATION(52,
 				"x cFmms",
 				"[-x] cFmma",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lfj;
+			goto Lfk;
 		default:
 			A = ByteCodePtr[0];
 			if(IsVarOpcode(A))
@@ -12932,7 +13131,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						    << "\n");
 					/* ByteCodePtr[-1] = cImmed; */ // redundant, matches x @ 2
 					/* opcode = cFmms; */ // redundant, matches cFmms @ 0
-					goto Lfk;
+					goto Lfl;
 				}
 			}
 		}
@@ -12948,7 +13147,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		{
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(282,"cNeg cFms", "cFma", "");
-			goto Lfl;
+			goto Lfm;
 		case cImmed:
 			a = ImmedPtr[0];
 			if(ByteCodePtr[-1] == cImmed)
@@ -12965,7 +13164,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						    << ", y = " << y
 						    << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
-					goto Lfm;
+					goto Lfn;
 				}
 			}
 			x = ImmedPtr[0];
@@ -12974,7 +13173,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[-x] cFma",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lfn;
+			goto Lfo;
 		}
 		goto Default0;
 	TailCall_cGreater:
@@ -12997,7 +13196,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lfo;
+				goto Lfp;
 			}
 		}
 		goto Default0;
@@ -13021,7 +13220,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lfp;
+				goto Lfq;
 			}
 		}
 		goto Default0;
@@ -13037,7 +13236,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 			FP_TRACE_BYTECODE_OPTIMIZATION(87,"cSinCos cHypot", "[DO_STACKPLUS1] [Value_t()] cMul [Value_t(1)] cAdd", "");
 			incStackPtr(1);
 			mStackPtr -= 1;
-			goto Lcp;
+			goto Lcr;
 		}
 		goto Default0;
 	TailCall_cImag:
@@ -13056,7 +13255,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_imag(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lfq;
+			goto Lfr;
 		default:
 			A = ByteCodePtr[0];
 			if(IsAlwaysRealOpcode(A))
@@ -13068,7 +13267,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				incStackPtr(1);
 				mStackPtr -= 1;
 				/* ByteCodePtr[0] = A; */ // redundant, matches A @ 1
-				goto Lfr;
+				goto Lfs;
 			}
 		}
 		goto Default0;
@@ -13088,7 +13287,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_int(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lfs;
+			goto Lft;
 		default:
 			A = ByteCodePtr[0];
 			if(IsAlwaysIntegerOpcode(A))
@@ -13113,34 +13312,34 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		{
 		case cCos:
 			FP_TRACE_BYTECODE_OPTIMIZATION(321,"cCos cInv", "cSec", "");
-			goto Lft;
+			goto Lga;
 		case cCot:
 			FP_TRACE_BYTECODE_OPTIMIZATION(325,"cCot cInv", "cTan", "");
-			goto Ldc;
+			goto Lde;
 		case cCsc:
 			FP_TRACE_BYTECODE_OPTIMIZATION(323,"cCsc cInv", "cSin", "");
-			goto Lga;
+			goto Lgb;
 		case cInv:
 			FP_TRACE_BYTECODE_OPTIMIZATION(65,"cInv cInv", "", "");
-			goto Lcb;
+			goto Lcd;
 		case cPow:
 			FP_TRACE_BYTECODE_OPTIMIZATION(423,"cPow cInv", "cNeg cPow", "");
-			goto Lgb;
+			goto Lgc;
 		case cRSqrt:
 			FP_TRACE_BYTECODE_OPTIMIZATION(245,"cRSqrt cInv", "cSqrt", "");
-			goto Lgc;
+			goto Lgd;
 		case cSec:
 			FP_TRACE_BYTECODE_OPTIMIZATION(324,"cSec cInv", "cCos", "");
-			goto Lgd;
+			goto Lge;
 		case cSin:
 			FP_TRACE_BYTECODE_OPTIMIZATION(320,"cSin cInv", "cCsc", "");
-			goto Lge;
+			goto Lgf;
 		case cSqrt:
 			FP_TRACE_BYTECODE_OPTIMIZATION(243,"cSqrt cInv", "cRSqrt", "");
-			goto Lgf;
+			goto Lgg;
 		case cTan:
 			FP_TRACE_BYTECODE_OPTIMIZATION(322,"cTan cInv", "cCot", "");
-			goto Lgg;
+			goto Lgh;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(x!=Value_t())
@@ -13150,7 +13349,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"[fp_inv(x)]",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-				goto Lgh;
+				goto Lgi;
 			}
 			break;
 		}
@@ -13179,7 +13378,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
 					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 					/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-					goto Lgi;
+					goto Lgj;
 				}
 			}
 			if(ByteCodePtr[-1] == cImmed)
@@ -13192,7 +13391,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lgj;
+				goto Lgk;
 			}
 		}
 		goto Default0;
@@ -13216,7 +13415,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lgk;
+				goto Lgl;
 			}
 		}
 		goto Default0;
@@ -13231,18 +13430,23 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		{
 		case cExp:
 			FP_TRACE_BYTECODE_OPTIMIZATION(408,"cExp cLog", "", "");
-			goto Lcb;
+			goto Lcd;
+		case cExp2:
+			FP_TRACE_BYTECODE_OPTIMIZATION(558,"cExp2 cLog", "[DO_STACKPLUS1] [fp_const_log2<Value_t>()] cMul", "");
+			incStackPtr(1);
+			mStackPtr -= 1;
+			goto Lgm;
 		case cMul:
 			if(ByteCodePtr[-1] == cImmed)
 			{
 				x = ImmedPtr[0];
 				if(x>Value_t(0))
 				{
-					FP_TRACE_BYTECODE_OPTIMIZATION(565,
+					FP_TRACE_BYTECODE_OPTIMIZATION(581,
 						"x[x>Value_t(0)] cMul cLog",
 						"cLog [fp_log(x)] cAdd",
 						"    with x = " << x << "\n");
-					goto Lgl;
+					goto Lgn;
 				}
 			}
 			break;
@@ -13255,7 +13459,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"[fp_log(x)]",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-				goto Lgm;
+				goto Lgo;
 			}
 			break;
 		}
@@ -13270,21 +13474,26 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		switch(ByteCodePtr[0])
 		{
 		case cExp:
-			FP_TRACE_BYTECODE_OPTIMIZATION(555,"cExp cLog10", "[DO_STACKPLUS1] [fp_log10(fp_const_e<Value_t>())] cMul", "");
+			FP_TRACE_BYTECODE_OPTIMIZATION(557,"cExp cLog10", "[DO_STACKPLUS1] [fp_const_log10inv<Value_t>()] cMul", "");
 			incStackPtr(1);
 			mStackPtr -= 1;
-			goto Lgn;
+			goto Lgp;
+		case cExp2:
+			FP_TRACE_BYTECODE_OPTIMIZATION(559,"cExp2 cLog10", "[DO_STACKPLUS1] [fp_const_log10_2<Value_t>()] cMul", "");
+			incStackPtr(1);
+			mStackPtr -= 1;
+			goto Lgq;
 		case cMul:
 			if(ByteCodePtr[-1] == cImmed)
 			{
 				x = ImmedPtr[0];
 				if(x>Value_t(0))
 				{
-					FP_TRACE_BYTECODE_OPTIMIZATION(566,
+					FP_TRACE_BYTECODE_OPTIMIZATION(582,
 						"x[x>Value_t(0)] cMul cLog10",
 						"cLog10 [fp_log10(x)] cAdd",
 						"    with x = " << x << "\n");
-					goto Lgo;
+					goto Lgr;
 				}
 			}
 			break;
@@ -13297,7 +13506,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"[fp_log10(x)]",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-				goto Lgp;
+				goto Lgs;
 			}
 			break;
 		}
@@ -13312,24 +13521,24 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		switch(ByteCodePtr[0])
 		{
 		case cExp:
-			FP_TRACE_BYTECODE_OPTIMIZATION(554,"cExp cLog2", "[DO_STACKPLUS1] [fp_log2(fp_const_e<Value_t>())] cMul", "");
+			FP_TRACE_BYTECODE_OPTIMIZATION(556,"cExp cLog2", "[DO_STACKPLUS1] [fp_const_log2inv<Value_t>()] cMul", "");
 			incStackPtr(1);
 			mStackPtr -= 1;
-			goto Lgq;
+			goto Lgt;
 		case cExp2:
 			FP_TRACE_BYTECODE_OPTIMIZATION(409,"cExp2 cLog2", "", "");
-			goto Lcb;
+			goto Lcd;
 		case cMul:
 			if(ByteCodePtr[-1] == cImmed)
 			{
 				x = ImmedPtr[0];
 				if(x>Value_t(0))
 				{
-					FP_TRACE_BYTECODE_OPTIMIZATION(564,
+					FP_TRACE_BYTECODE_OPTIMIZATION(580,
 						"x[x>Value_t(0)] cMul cLog2",
 						"cLog2 [fp_log2(x)] cAdd",
 						"    with x = " << x << "\n");
-					goto Lgr;
+					goto Lha;
 				}
 			}
 			break;
@@ -13342,9 +13551,45 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"[fp_log2(x)]",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-				goto Lgs;
+				goto Lhb;
 			}
 			break;
+		}
+		goto Default0;
+	TailCall_cLog2by:
+	if(!ByteCodePtr)
+	{
+		goto Laa;
+	}
+	[[fallthrough]];
+	case cLog2by:
+		if(ByteCodePtr[0] == cImmed)
+		{
+			x = ImmedPtr[0];
+			if(x==Value_t(0))
+			{
+				FP_TRACE_BYTECODE_OPTIMIZATION(564,
+					"x[x==Value_t(0)] cLog2by",
+					"cLog2 [Value_t()] cMul",
+					"    with x = " << x << "\n");
+				goto Lhc;
+			}
+			if(x==fp_const_log2<Value_t>())
+			{
+				FP_TRACE_BYTECODE_OPTIMIZATION(565,
+					"x[x==fp_const_log2<Value_t>()] cLog2by",
+					"cLog",
+					"    with x = " << x << "\n");
+				goto Lhd;
+			}
+			if(x==fp_const_log10_2<Value_t>())
+			{
+				FP_TRACE_BYTECODE_OPTIMIZATION(566,
+					"x[x==fp_const_log10_2<Value_t>()] cLog2by",
+					"cLog10",
+					"    with x = " << x << "\n");
+				goto Lhe;
+			}
 		}
 		goto Default0;
 	TailCall_cMax:
@@ -13358,7 +13603,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		{
 		case cDup:
 			FP_TRACE_BYTECODE_OPTIMIZATION(63,"cDup cMax", "", "");
-			goto Lcb;
+			goto Lcd;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(ByteCodePtr[-1] == cImmed)
@@ -13371,7 +13616,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lgt;
+				goto Lhf;
 			}
 			break;
 		default:
@@ -13392,7 +13637,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 						/* ByteCodePtr[-1] = cDup; */ // redundant, matches cDup @ 2
-						goto Lcb;
+						goto Lcd;
 					}
 					break;
 				case cMax:
@@ -13407,7 +13652,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 						/* ByteCodePtr[-1] = cMax; */ // redundant, matches cMax @ 2
-						goto Lcb;
+						goto Lcd;
 					}
 					break;
 				}
@@ -13425,7 +13670,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		{
 		case cDup:
 			FP_TRACE_BYTECODE_OPTIMIZATION(62,"cDup cMin", "", "");
-			goto Lcb;
+			goto Lcd;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(ByteCodePtr[-1] == cImmed)
@@ -13438,7 +13683,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lha;
+				goto Lhg;
 			}
 			break;
 		default:
@@ -13459,7 +13704,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 						/* ByteCodePtr[-1] = cDup; */ // redundant, matches cDup @ 2
-						goto Lcb;
+						goto Lcd;
 					}
 					break;
 				case cMin:
@@ -13474,7 +13719,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 						/* ByteCodePtr[-1] = cMin; */ // redundant, matches cMin @ 2
-						goto Lcb;
+						goto Lcd;
 					}
 					break;
 				}
@@ -13503,7 +13748,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						    << ", y = " << y
 						    << "\n");
 					/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-					goto Lhb;
+					goto Lhh;
 				}
 			}
 		}
@@ -13526,30 +13771,30 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					B = ByteCodePtr[-3];
 					if(B==A)
 					{
-						FP_TRACE_BYTECODE_OPTIMIZATION(582,
+						FP_TRACE_BYTECODE_OPTIMIZATION(598,
 							"B[B==A] cCos A[IsVarOpcode(A)&&mData->mByteCode.size()>3] cCsc cMul",
 							"B cCot",
 							"    with A = " << FP_TRACE_OPCODENAME(A)
 							    << ", B = " << FP_TRACE_OPCODENAME(B)
 							    << "\n");
 						/* ByteCodePtr[-3] = B; */ // redundant, matches B @ 4
-						goto Lhc;
+						goto Lhi;
 					}
 				}
 			}
 			goto Default6;
 		case cDup:
 			FP_TRACE_BYTECODE_OPTIMIZATION(238,"cDup cMul", "cSqr", "");
-			goto Lhd;
+			goto Lhj;
 		case cInv:
 			FP_TRACE_BYTECODE_OPTIMIZATION(259,"cInv cMul", "cDiv", "");
-			goto Lhe;
+			goto Lhk;
 		case cNeg:
 			switch(ByteCodePtr[-1])
 			{
 			case cDup:
 				FP_TRACE_BYTECODE_OPTIMIZATION(541,"cDup cNeg cMul", "cSqr cNeg", "");
-				goto Lhf;
+				goto Lhl;
 			default:
 				A = ByteCodePtr[-1];
 				if(IsVarOpcode(A))
@@ -13566,7 +13811,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								    << ", B = " << FP_TRACE_OPCODENAME(B)
 								    << "\n");
 							/* ByteCodePtr[-3] = B; */ // redundant, matches B @ 4
-							goto Lhg;
+							goto Lhm;
 						}
 					}
 				}
@@ -13582,7 +13827,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"cDup x cPow cMul",
 						"[x+Value_t(1)] cPow",
 						"    with x = " << x << "\n");
-					goto Lhh;
+					goto Lhn;
 				}
 			}
 			goto Default6;
@@ -13604,7 +13849,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 						/* opcode = cMul; */ // redundant, matches cMul @ 0
-						goto Lhi;
+						goto Lho;
 					}
 					goto Default7;
 				default: Default7:;
@@ -13624,7 +13869,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								    << "\n");
 							/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
 							/* opcode = cMul; */ // redundant, matches cMul @ 0
-							goto Lhj;
+							goto Lhp;
 						default:
 							B = ByteCodePtr[-2];
 							if(IsBinaryOpcode(B)&&!HasInvalidRangesOpcode(B))
@@ -13642,7 +13887,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 										    << ", y = " << y
 										    << "\n");
 									/* opcode = cMul; */ // redundant, matches cMul @ 0
-									goto Lhk;
+									goto Lhq;
 								default:
 									C = ByteCodePtr[-3];
 									if(IsVarOpcode(C))
@@ -13656,7 +13901,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 											    << ", C = " << FP_TRACE_OPCODENAME(C)
 											    << "\n");
 										/* opcode = cMul; */ // redundant, matches cMul @ 0
-										goto Lhl;
+										goto Lhr;
 									}
 									if(IsUnaryOpcode(C)&&!HasInvalidRangesOpcode(C))
 									{
@@ -13669,7 +13914,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 											    << ", C = " << FP_TRACE_OPCODENAME(C)
 											    << "\n");
 										/* opcode = cMul; */ // redundant, matches cMul @ 0
-										goto Lhm;
+										goto Lhs;
 									}
 								}
 							}
@@ -13684,7 +13929,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 									    << "\n");
 								/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 								/* opcode = cMul; */ // redundant, matches cMul @ 0
-								goto Lhi;
+								goto Lho;
 							}
 							if(IsUnaryOpcode(B)&&!HasInvalidRangesOpcode(B))
 							{
@@ -13696,7 +13941,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 									    << ", B = " << FP_TRACE_OPCODENAME(B)
 									    << "\n");
 								/* opcode = cMul; */ // redundant, matches cMul @ 0
-								goto Lhn;
+								goto Lht;
 							}
 						}
 					}
@@ -13709,7 +13954,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << ", A = " << FP_TRACE_OPCODENAME(A)
 							    << "\n");
 						/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
-						goto Lho;
+						goto Lia;
 					}
 					if(IsUnaryOpcode(A)&&!HasInvalidRangesOpcode(A))
 					{
@@ -13721,8 +13966,33 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 						/* opcode = cMul; */ // redundant, matches cMul @ 0
-						goto Lhp;
+						goto Lib;
 					}
+				}
+			}
+			if(x!=Value_t(0))
+			{
+				switch(ByteCodePtr[-1])
+				{
+				case cLog:
+					FP_TRACE_BYTECODE_OPTIMIZATION(567,
+						"cLog x[x!=Value_t(0)] cMul",
+						"[x*fp_const_log2<Value_t>()] cLog2by",
+						"    with x = " << x << "\n");
+					goto Lic;
+				case cLog10:
+					FP_TRACE_BYTECODE_OPTIMIZATION(568,
+						"cLog10 x[x!=Value_t(0)] cMul",
+						"[x*fp_const_log10_2<Value_t>()] cLog2by",
+						"    with x = " << x << "\n");
+					goto Lid;
+				case cLog2:
+					FP_TRACE_BYTECODE_OPTIMIZATION(562,
+						"cLog2 x[x!=Value_t(0)] cMul",
+						"[x] cLog2by",
+						"    with x = " << x << "\n");
+					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
+					goto Lie;
 				}
 			}
 			switch(ByteCodePtr[-1])
@@ -13737,14 +14007,14 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							"cDup[x+x==Value_t(1)] cAdd x cMul",
 							"",
 							"    with x = " << x << "\n");
-						goto Lhq;
+						goto Lif;
 					}
 					FP_TRACE_BYTECODE_OPTIMIZATION(382,
 						"cDup cAdd x cMul",
 						"[x+x] cMul",
 						"    with x = " << x << "\n");
 					/* opcode = cMul; */ // redundant, matches cMul @ 0
-					goto Lhr;
+					goto Lig;
 				case cMul:
 					if(ByteCodePtr[-3] == cImmed)
 					{
@@ -13759,7 +14029,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								    << ", y = " << y
 								    << ", A = " << FP_TRACE_OPCODENAME(A)
 								    << "\n");
-							goto Lhs;
+							goto Lih;
 						}
 					}
 					break;
@@ -13772,7 +14042,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						    << ", y = " << y
 						    << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
-					goto Lht;
+					goto Lii;
 				}
 				break;
 			case cDeg:
@@ -13783,7 +14053,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				incStackPtr(1);
 				mStackPtr -= 1;
 				/* opcode = cMul; */ // redundant, matches cMul @ 0
-				goto Lia;
+				goto Lij;
 			case cDiv:
 				B = ByteCodePtr[-2];
 				if(IsVarOpcode(B))
@@ -13802,7 +14072,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								    << ", y = " << y
 								    << "\n");
 							/* ByteCodePtr[-4] = cImmed; */ // redundant, matches y @ 5
-							goto Lib;
+							goto Lik;
 						}
 						break;
 					case cNeg:
@@ -13812,7 +14082,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							"    with x = " << x
 							    << ", B = " << FP_TRACE_OPCODENAME(B)
 							    << "\n");
-						goto Lic;
+						goto Lil;
 					case cImmed:
 						y = ImmedPtr[-1];
 						FP_TRACE_BYTECODE_OPTIMIZATION(342,
@@ -13823,7 +14093,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << ", y = " << y
 							    << "\n");
 						/* ByteCodePtr[-3] = cImmed; */ // redundant, matches y @ 4
-						goto Lid;
+						goto Lim;
 					}
 				}
 				break;
@@ -13840,14 +14110,14 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								"cMul",
 								"    with x = " << x << "\n");
 							/* opcode = cMul; */ // redundant, matches cMul @ 0
-							goto Lie;
+							goto Lin;
 						}
 						FP_TRACE_BYTECODE_OPTIMIZATION(384,
 							"cDup cAdd cMul x cMul",
 							"cMul [x+x] cMul",
 							"    with x = " << x << "\n");
 						/* opcode = cMul; */ // redundant, matches cMul @ 0
-						goto Lif;
+						goto Lio;
 					}
 					break;
 				case cImmed:
@@ -13860,7 +14130,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							"    with x = " << x
 							    << ", y = " << y
 							    << "\n");
-						goto Lig;
+						goto Lip;
 					}
 					if((y*x)==fp_const_rad_to_deg<Value_t>())
 					{
@@ -13870,7 +14140,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							"    with x = " << x
 							    << ", y = " << y
 							    << "\n");
-						goto Ldh;
+						goto Ldj;
 					}
 					if((y*x)==fp_const_deg_to_rad<Value_t>())
 					{
@@ -13880,7 +14150,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							"    with x = " << x
 							    << ", y = " << y
 							    << "\n");
-						goto Ldi;
+						goto Ldk;
 					}
 					FP_TRACE_BYTECODE_OPTIMIZATION(156,
 						"y cMul x cMul",
@@ -13890,7 +14160,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						    << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
 					/* opcode = cMul; */ // redundant, matches cMul @ 0
-					goto Lih;
+					goto Liq;
 				}
 				break;
 			case cNeg:
@@ -13899,7 +14169,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"[-x] cMul",
 					"    with x = " << x << "\n");
 				/* opcode = cMul; */ // redundant, matches cMul @ 0
-				goto Lii;
+				goto Lir;
 			case cRDiv:
 				switch(ByteCodePtr[-2])
 				{
@@ -13914,7 +14184,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << ", y = " << y
 							    << "\n");
 						/* ByteCodePtr[-3] = cImmed; */ // redundant, matches y @ 4
-						goto Lij;
+						goto Lis;
 					}
 					break;
 				case cNeg:
@@ -13922,7 +14192,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"cNeg cRDiv x cMul",
 						"[-x] cMul cRDiv",
 						"    with x = " << x << "\n");
-					goto Lik;
+					goto Lit;
 				case cImmed:
 					y = ImmedPtr[-1];
 					FP_TRACE_BYTECODE_OPTIMIZATION(349,
@@ -13932,7 +14202,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						    << ", y = " << y
 						    << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
-					goto Lil;
+					goto Lja;
 				}
 				break;
 			case cRad:
@@ -13943,7 +14213,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				incStackPtr(1);
 				mStackPtr -= 1;
 				/* opcode = cMul; */ // redundant, matches cMul @ 0
-				goto Lim;
+				goto Ljb;
 			case cSub:
 				if(ByteCodePtr[-2] == cMul)
 				{
@@ -13960,7 +14230,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								    << ", y = " << y
 								    << ", A = " << FP_TRACE_OPCODENAME(A)
 								    << "\n");
-							goto Lin;
+							goto Ljc;
 						}
 					}
 				}
@@ -13974,7 +14244,23 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lio;
+				goto Ljd;
+			}
+			y = ImmedPtr[0];
+			if(ByteCodePtr[-1] == cLog2by)
+			{
+				if(ByteCodePtr[-2] == cImmed)
+				{
+					x = ImmedPtr[-1];
+					FP_TRACE_BYTECODE_OPTIMIZATION(563,
+						"x cLog2by y cMul",
+						"[x*y] cLog2by",
+						"    with y = " << y
+						    << ", x = " << x
+						    << "\n");
+					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches x @ 3
+					goto Lje;
+				}
 			}
 			if(x==Value_t(1))
 			{
@@ -13982,7 +14268,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x[x==Value_t(1)] cMul",
 					"",
 					"    with x = " << x << "\n");
-				goto Lbe;
+				goto Lbf;
 			}
 			if(x==Value_t(-1))
 			{
@@ -13990,7 +14276,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x[x==Value_t(-1)] cMul",
 					"cNeg",
 					"    with x = " << x << "\n");
-				goto Lip;
+				goto Ljf;
 			}
 			if(x==Value_t(2))
 			{
@@ -13998,7 +14284,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x[x==Value_t(2)] cMul",
 					"cDup cAdd",
 					"    with x = " << x << "\n");
-				goto Liq;
+				goto Ljg;
 			}
 			if(x==fp_const_rad_to_deg<Value_t>())
 			{
@@ -14006,7 +14292,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x[x==fp_const_rad_to_deg<Value_t>()] cMul",
 					"cDeg",
 					"    with x = " << x << "\n");
-				goto Lir;
+				goto Ljh;
 			}
 			if(x==fp_const_deg_to_rad<Value_t>())
 			{
@@ -14014,7 +14300,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x[x==fp_const_deg_to_rad<Value_t>()] cMul",
 					"cRad",
 					"    with x = " << x << "\n");
-				goto Lis;
+				goto Lji;
 			}
 			break;
 		default: Default6:;
@@ -14035,7 +14321,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						incStackPtr(1);
 						mStackPtr -= 1;
-						goto Lit;
+						goto Ljj;
 					}
 					goto Default8;
 				case cMul:
@@ -14052,7 +14338,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								    << ", B = " << FP_TRACE_OPCODENAME(B)
 								    << "\n");
 							/* ByteCodePtr[-3] = B; */ // redundant, matches B @ 4
-							goto Lhg;
+							goto Lhm;
 						}
 						goto Default9;
 					default: Default9:;
@@ -14067,7 +14353,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								    << "\n");
 							/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 							/* opcode = cMul; */ // redundant, matches cMul @ 0
-							goto Lja;
+							goto Ljk;
 						}
 					}
 					goto Default8;
@@ -14082,7 +14368,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << ", B = " << FP_TRACE_OPCODENAME(B)
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
-						goto Lhf;
+						goto Lhl;
 					}
 					goto Default8;
 				case cRDiv:
@@ -14097,7 +14383,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						incStackPtr(1);
 						mStackPtr -= 1;
-						goto Ljb;
+						goto Ljl;
 					}
 					FP_TRACE_BYTECODE_OPTIMIZATION(346,
 						"cRDiv A[IsVarOpcode(A)] cMul",
@@ -14105,7 +14391,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 					incStackPtr(1);
 					mStackPtr -= 1;
-					goto Ljc;
+					goto Ljm;
 				default: Default8:;
 					B = ByteCodePtr[-1];
 					if(B==A)
@@ -14117,7 +14403,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << ", B = " << FP_TRACE_OPCODENAME(B)
 							    << "\n");
 						/* ByteCodePtr[-1] = B; */ // redundant, matches B @ 2
-						goto Lhd;
+						goto Lhj;
 					}
 				}
 			}
@@ -14145,7 +14431,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								/* ByteCodePtr[-4] = D; */ // redundant, matches D @ 5
 								/* ByteCodePtr[-3] = C; */ // redundant, matches C @ 4
 								/* opcode = cMul; */ // redundant, matches cMul @ 0
-								goto Ljd;
+								goto Ljn;
 							}
 						}
 					}
@@ -14174,7 +14460,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"    with x = " << x << "\n");
 					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 					/* opcode = cNEqual; */ // redundant, matches cNEqual @ 0
-					goto Lje;
+					goto Ljo;
 				case cSqr:
 					FP_TRACE_BYTECODE_OPTIMIZATION(430,
 						"cSqr x[x==Value_t(0)] cNEqual",
@@ -14182,7 +14468,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"    with x = " << x << "\n");
 					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 					/* opcode = cNEqual; */ // redundant, matches cNEqual @ 0
-					goto Lje;
+					goto Ljo;
 				default:
 					A = ByteCodePtr[-1];
 					if(IsLogicalOpcode(A))
@@ -14194,7 +14480,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << ", A = " << FP_TRACE_OPCODENAME(A)
 							    << "\n");
 						/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
-						goto Lbe;
+						goto Lbf;
 					}
 				}
 			}
@@ -14210,7 +14496,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						    << ", A = " << FP_TRACE_OPCODENAME(A)
 						    << "\n");
 					/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
-					goto Ldp;
+					goto Ldr;
 				}
 			}
 			if(ByteCodePtr[-1] == cImmed)
@@ -14223,7 +14509,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Ljf;
+				goto Ljp;
 			}
 		}
 		goto Default0;
@@ -14245,12 +14531,12 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"[-x] cMul",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches x @ 2
-				goto Ljg;
+				goto Ljq;
 			}
 			break;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(64,"cNeg cNeg", "", "");
-			goto Lcb;
+			goto Lcd;
 		case cSin:
 			if(ByteCodePtr[-1] == cMul)
 			{
@@ -14262,7 +14548,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"[-x] cMul cSin",
 						"    with x = " << x << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches x @ 3
-					goto Ljh;
+					goto Ljr;
 				}
 			}
 			break;
@@ -14277,7 +14563,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"[-x] cMul cSinh",
 						"    with x = " << x << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches x @ 3
-					goto Lji;
+					goto Ljs;
 				}
 			}
 			break;
@@ -14292,7 +14578,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"[-x] cMul cTan",
 						"    with x = " << x << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches x @ 3
-					goto Ljj;
+					goto Ljt;
 				}
 			}
 			break;
@@ -14307,7 +14593,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"[-x] cMul cTanh",
 						"    with x = " << x << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches x @ 3
-					goto Ljk;
+					goto Lka;
 				}
 			}
 			break;
@@ -14318,7 +14604,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[-x]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Ljl;
+			goto Lkb;
 		}
 		goto Default0;
 	TailCall_cNot:
@@ -14332,32 +14618,32 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		{
 		case cAbsNotNot:
 			FP_TRACE_BYTECODE_OPTIMIZATION(296,"cAbsNotNot cNot", "cAbsNot", "");
-			goto Ljm;
+			goto Lkc;
 		case cEqual:
 			FP_TRACE_BYTECODE_OPTIMIZATION(265,"cEqual cNot", "cNEqual", "");
-			goto Ljn;
+			goto Lkd;
 		case cGreater:
 			FP_TRACE_BYTECODE_OPTIMIZATION(263,"cGreater cNot", "cLessOrEq", "");
-			goto Ljo;
+			goto Lke;
 		case cGreaterOrEq:
 			FP_TRACE_BYTECODE_OPTIMIZATION(264,"cGreaterOrEq cNot", "cLess", "");
-			goto Ljp;
+			goto Lkf;
 		case cLess:
 			FP_TRACE_BYTECODE_OPTIMIZATION(261,"cLess cNot", "cGreaterOrEq", "");
-			goto Ljq;
+			goto Lkg;
 		case cLessOrEq:
 			FP_TRACE_BYTECODE_OPTIMIZATION(262,"cLessOrEq cNot", "cGreater", "");
-			goto Ljr;
+			goto Lkh;
 		case cNEqual:
 			FP_TRACE_BYTECODE_OPTIMIZATION(266,"cNEqual cNot", "cEqual", "");
-			goto Ljs;
+			goto Lki;
 		case cNot:
 			FP_TRACE_BYTECODE_OPTIMIZATION(294,"cNot cNot", "cNotNot", "");
-			goto Lbj;
+			goto Lbl;
 		case cNotNot:
 			FP_TRACE_BYTECODE_OPTIMIZATION(295,"cNotNot cNot", "cNot", "");
 			/* opcode = cNot; */ // redundant, matches cNot @ 0
-			goto Ljt;
+			goto Lkj;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(130,
@@ -14365,7 +14651,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_not(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lka;
+			goto Lkk;
 		}
 		goto Default0;
 	TailCall_cNotNot:
@@ -14393,7 +14679,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		{
 		case cDup:
 			FP_TRACE_BYTECODE_OPTIMIZATION(288,"cDup cOr", "cNotNot", "");
-			goto Lbj;
+			goto Lbl;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(ByteCodePtr[-1] == cImmed)
@@ -14406,7 +14692,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lkb;
+				goto Lkl;
 			}
 			break;
 		}
@@ -14431,7 +14717,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					    << ", x = " << x
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches x @ 2
-				goto Lkc;
+				goto Lkm;
 			}
 		}
 		goto Default0;
@@ -14455,14 +14741,14 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"[x] cMul cExp",
 						"    with x = " << x << "\n");
 					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
-					goto Lkd;
+					goto Lkn;
 				case cExp2:
 					FP_TRACE_BYTECODE_OPTIMIZATION(42,
 						"cExp2 x[isInteger(x)] cPow",
 						"[x] cMul cExp2",
 						"    with x = " << x << "\n");
 					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
-					goto Lke;
+					goto Lko;
 				case cPow:
 					if(ByteCodePtr[-2] == cImmed)
 					{
@@ -14477,7 +14763,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								    << "\n");
 							/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
 							/* opcode = cPow; */ // redundant, matches cPow @ 0
-							goto Lkf;
+							goto Lkp;
 						}
 					}
 					FP_TRACE_BYTECODE_OPTIMIZATION(43,
@@ -14486,7 +14772,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"    with x = " << x << "\n");
 					/* ImmedPtr[0] = x; */ // redundant, matches x @ 1
 					/* opcode = cPow; */ // redundant, matches cPow @ 0
-					goto Lkg;
+					goto Lkq;
 				}
 			}
 			if(x==Value_t())
@@ -14498,7 +14784,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				incStackPtr(1);
 				mStackPtr -= 1;
 				/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-				goto Lkh;
+				goto Lkr;
 			}
 			if(x==fp_const_preciseDouble<Value_t>(0.5))
 			{
@@ -14506,7 +14792,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x[x==fp_const_preciseDouble<Value_t>(0.5)] cPow",
 					"cSqrt",
 					"    with x = " << x << "\n");
-				goto Lki;
+				goto Lks;
 			}
 			if(x==fp_inv(Value_t(3)))
 			{
@@ -14514,7 +14800,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x[x==fp_inv(Value_t(3))] cPow",
 					"cCbrt",
 					"    with x = " << x << "\n");
-				goto Lkj;
+				goto Lkt;
 			}
 			if(x==fp_inv(Value_t(-3)))
 			{
@@ -14522,7 +14808,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x[x==fp_inv(Value_t(-3))] cPow",
 					"cCbrt cInv",
 					"    with x = " << x << "\n");
-				goto Lkk;
+				goto Lla;
 			}
 			if(x==fp_const_preciseDouble<Value_t>(-0.5))
 			{
@@ -14530,7 +14816,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x[x==fp_const_preciseDouble<Value_t>(-0.5)] cPow",
 					"cRSqrt",
 					"    with x = " << x << "\n");
-				goto Lkl;
+				goto Llb;
 			}
 			if(x==Value_t(-1))
 			{
@@ -14538,7 +14824,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x[x==Value_t(-1)] cPow",
 					"cInv",
 					"    with x = " << x << "\n");
-				goto Lkm;
+				goto Llc;
 			}
 			switch(ByteCodePtr[-1])
 			{
@@ -14554,7 +14840,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						    << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
 					/* opcode = cPow; */ // redundant, matches cPow @ 0
-					goto Lkf;
+					goto Lkp;
 				}
 				break;
 			case cSqr:
@@ -14563,7 +14849,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"[x+x] cPow",
 					"    with x = " << x << "\n");
 				/* opcode = cPow; */ // redundant, matches cPow @ 0
-				goto Lkn;
+				goto Lld;
 			case cImmed:
 				y = ImmedPtr[-1];
 				FP_TRACE_BYTECODE_OPTIMIZATION(225,
@@ -14573,7 +14859,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lko;
+				goto Lle;
 			}
 			FP_TRACE_BYTECODE_OPTIMIZATION(529,
 				"x cPow",
@@ -14593,11 +14879,11 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		switch(ByteCodePtr[0])
 		{
 		case cSinCos:
-			FP_TRACE_BYTECODE_OPTIMIZATION(577,"cSinCos cRDiv", "cCot", "");
-			goto Lgg;
+			FP_TRACE_BYTECODE_OPTIMIZATION(593,"cSinCos cRDiv", "cCot", "");
+			goto Lgh;
 		case cSinhCosh:
-			FP_TRACE_BYTECODE_OPTIMIZATION(584,"cSinhCosh cRDiv", "cTanh cInv", "");
-			goto Lkp;
+			FP_TRACE_BYTECODE_OPTIMIZATION(600,"cSinhCosh cRDiv", "cTanh cInv", "");
+			goto Llf;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(x==Value_t(1))
@@ -14606,7 +14892,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x[x==Value_t(1)] cRDiv",
 					"cInv",
 					"    with x = " << x << "\n");
-				goto Lkm;
+				goto Llc;
 			}
 			break;
 		}
@@ -14621,7 +14907,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		if(ByteCodePtr[0] == cInv)
 		{
 			FP_TRACE_BYTECODE_OPTIMIZATION(246,"cInv cRSqrt", "cSqrt", "");
-			goto Lgc;
+			goto Lgd;
 		}
 		goto Default0;
 	TailCall_cRSub:
@@ -14634,7 +14920,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		if(ByteCodePtr[0] == cDup)
 		{
 			FP_TRACE_BYTECODE_OPTIMIZATION(80,"cDup cRSub", "[Value_t()] cMul", "");
-			goto Lkq;
+			goto Llg;
 		}
 		goto Default0;
 	TailCall_cRad:
@@ -14657,7 +14943,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				incStackPtr(1);
 				mStackPtr -= 1;
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches x @ 2
-				goto Lkr;
+				goto Llh;
 			}
 			break;
 		case cImmed:
@@ -14667,7 +14953,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[DegreesToRadians(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lks;
+			goto Lli;
 		}
 		goto Default0;
 	TailCall_cReal:
@@ -14686,7 +14972,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_real(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lkt;
+			goto Llj;
 		default:
 			A = ByteCodePtr[0];
 			if(IsAlwaysRealOpcode(A))
@@ -14716,7 +15002,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				B = ByteCodePtr[-2];
 				if(B==A)
 				{
-					FP_TRACE_BYTECODE_OPTIMIZATION(571,
+					FP_TRACE_BYTECODE_OPTIMIZATION(587,
 						"B[B==A] cCos A[IsVarOpcode(A)&&mData->mByteCode.size()>2] cSec",
 						"B cCos cDup cInv",
 						"    with A = " << FP_TRACE_OPCODENAME(A)
@@ -14724,21 +15010,21 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						    << "\n");
 					/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 					/* ByteCodePtr[-1] = cCos; */ // redundant, matches cCos @ 2
-					goto Lcf;
+					goto Lch;
 				}
 				break;
 			case cSin:
 				B = ByteCodePtr[-2];
 				if(B==A)
 				{
-					FP_TRACE_BYTECODE_OPTIMIZATION(569,
+					FP_TRACE_BYTECODE_OPTIMIZATION(585,
 						"B[B==A] cSin A[IsVarOpcode(A)&&mData->mByteCode.size()>2] cSec",
 						"B cSinCos cInv",
 						"    with A = " << FP_TRACE_OPCODENAME(A)
 						    << ", B = " << FP_TRACE_OPCODENAME(B)
 						    << "\n");
 					/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
-					goto Lla;
+					goto Llk;
 				}
 				break;
 			}
@@ -14755,10 +15041,10 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		{
 		case cAsin:
 			FP_TRACE_BYTECODE_OPTIMIZATION(410,"cAsin cSin", "", "");
-			goto Lcb;
+			goto Lcd;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(305,"cNeg cSin", "cSin cNeg", "");
-			goto Llb;
+			goto Lll;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(219,
@@ -14766,7 +15052,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_sin(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Llc;
+			goto Llm;
 		default:
 			A = ByteCodePtr[0];
 			if(IsVarOpcode(A)&&mData->mByteCode.size()>2)
@@ -14776,7 +15062,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					B = ByteCodePtr[-2];
 					if(B==A)
 					{
-						FP_TRACE_BYTECODE_OPTIMIZATION(573,
+						FP_TRACE_BYTECODE_OPTIMIZATION(589,
 							"B[B==A] cCsc A[IsVarOpcode(A)&&mData->mByteCode.size()>2] cSin",
 							"B cCsc cDup cInv",
 							"    with A = " << FP_TRACE_OPCODENAME(A)
@@ -14784,7 +15070,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 						/* ByteCodePtr[-1] = cCsc; */ // redundant, matches cCsc @ 2
-						goto Lcf;
+						goto Lch;
 					}
 				}
 			}
@@ -14803,13 +15089,13 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 			FP_TRACE_BYTECODE_OPTIMIZATION(511,"cAcosh cSinh", "[DO_STACKPLUS1] cSqr [Value_t(-1)] cAdd cSqrt", "");
 			incStackPtr(1);
 			mStackPtr -= 1;
-			goto Lld;
+			goto Lln;
 		case cAsinh:
 			FP_TRACE_BYTECODE_OPTIMIZATION(414,"cAsinh cSinh", "", "");
-			goto Lcb;
+			goto Lcd;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(306,"cNeg cSinh", "cSinh cNeg", "");
-			goto Lle;
+			goto Llo;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(220,
@@ -14817,7 +15103,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_sinh(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Llf;
+			goto Llp;
 		}
 		goto Default0;
 	TailCall_cSqr:
@@ -14832,10 +15118,10 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(239,"cNeg cSqr", "cSqr", "");
 			/* opcode = cSqr; */ // redundant, matches cSqr @ 0
-			goto Llg;
+			goto Llq;
 		case cRSqrt:
 			FP_TRACE_BYTECODE_OPTIMIZATION(247,"cRSqrt cSqr", "cInv", "");
-			goto Llh;
+			goto Llr;
 		case cSqrt:
 			A = ByteCodePtr[-1];
 			if(IsNeverNegativeValueOpcode(A))
@@ -14845,14 +15131,14 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"A",
 					"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 				/* ByteCodePtr[-1] = A; */ // redundant, matches A @ 2
-				goto Lcb;
+				goto Lcd;
 			}
 			goto Default10;
 		default: Default10:;
 			A = ByteCodePtr[0];
 			if(IsComparisonOpcode(A))
 			{
-				FP_TRACE_BYTECODE_OPTIMIZATION(599,
+				FP_TRACE_BYTECODE_OPTIMIZATION(615,
 					"A[IsComparisonOpcode(A)] cSqr",
 					"A",
 					"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
@@ -14878,11 +15164,11 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				{
 					if(ByteCodePtr[-3] == cSqr)
 					{
-						FP_TRACE_BYTECODE_OPTIMIZATION(586,
+						FP_TRACE_BYTECODE_OPTIMIZATION(602,
 							"cSqr A[IsVarOpcode(A)] cSqr cAdd cSqrt",
 							"A cHypot",
 							"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
-						goto Lli;
+						goto Lls;
 					}
 				}
 				B = ByteCodePtr[-2];
@@ -14893,13 +15179,13 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					{
 						if(ByteCodePtr[-4] == cSqr)
 						{
-							FP_TRACE_BYTECODE_OPTIMIZATION(587,
+							FP_TRACE_BYTECODE_OPTIMIZATION(603,
 								"cSqr A[IsVarOpcode(A)] B[IsUnaryOpcode(B)] cSqr cAdd cSqrt",
 								"A B cHypot",
 								"    with B = " << FP_TRACE_OPCODENAME(B)
 								    << ", A = " << FP_TRACE_OPCODENAME(A)
 								    << "\n");
-							goto Llj;
+							goto Llt;
 						}
 					}
 				}
@@ -14907,7 +15193,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 			break;
 		case cInv:
 			FP_TRACE_BYTECODE_OPTIMIZATION(244,"cInv cSqrt", "cRSqrt", "");
-			goto Lgf;
+			goto Lgg;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(221,
@@ -14915,7 +15201,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_sqrt(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Llk;
+			goto Lma;
 		}
 		goto Default0;
 	TailCall_cSub:
@@ -14944,7 +15230,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 							incStackPtr(2);
 							mStackPtr -= 2;
-							goto Lll;
+							goto Lmb;
 						}
 						break;
 					case cMul:
@@ -14954,14 +15240,14 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 						incStackPtr(2);
 						mStackPtr -= 2;
-						goto Llm;
+						goto Lmc;
 					}
 				}
 			}
 			goto Default11;
 		case cDup:
 			FP_TRACE_BYTECODE_OPTIMIZATION(79,"cDup cSub", "[Value_t()] cMul", "");
-			goto Lkq;
+			goto Llg;
 		case cMul:
 			switch(ByteCodePtr[-1])
 			{
@@ -14972,7 +15258,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"[-x] cMul cAdd",
 					"    with x = " << x << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches x @ 2
-				goto Lln;
+				goto Lmd;
 			default:
 				A = ByteCodePtr[-1];
 				if(IsVarOpcode(A))
@@ -14988,7 +15274,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						/* ByteCodePtr[-2] = cImmed; */ // redundant, matches x @ 3
 						/* opcode = cSub; */ // redundant, matches cSub @ 0
-						goto Llo;
+						goto Lme;
 					}
 				}
 				B = ByteCodePtr[-1];
@@ -15007,7 +15293,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								    << "\n");
 							incStackPtr(2);
 							mStackPtr -= 2;
-							goto Llp;
+							goto Lmf;
 						}
 					}
 				}
@@ -15015,7 +15301,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 			goto Default11;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(236,"cNeg cSub", "cAdd", "");
-			goto Llq;
+			goto Lmg;
 		case cImmed:
 			x = ImmedPtr[0];
 			if(x==Value_t())
@@ -15024,7 +15310,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					"x[x==Value_t()] cSub",
 					"",
 					"    with x = " << x << "\n");
-				goto Lbe;
+				goto Lbf;
 			}
 			switch(ByteCodePtr[-1])
 			{
@@ -15039,7 +15325,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						    << ", y = " << y
 						    << "\n");
 					/* ByteCodePtr[-2] = cImmed; */ // redundant, matches y @ 3
-					goto Llr;
+					goto Lmh;
 				}
 				break;
 			case cImmed:
@@ -15051,20 +15337,33 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					    << ", y = " << y
 					    << "\n");
 				/* ByteCodePtr[-1] = cImmed; */ // redundant, matches y @ 2
-				goto Lls;
+				goto Lmi;
 			}
 			FP_TRACE_BYTECODE_OPTIMIZATION(49,
 				"x cSub",
 				"[-x] cAdd",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Llt;
+			goto Lmj;
 		default: Default11:;
 			A = ByteCodePtr[0];
 			if(IsVarOpcode(A))
 			{
 				switch(ByteCodePtr[-1])
 				{
+				case cLog2by:
+					if(ByteCodePtr[-2] == cImmed)
+					{
+						x = ImmedPtr[0];
+						FP_TRACE_BYTECODE_OPTIMIZATION(571,
+							"x cLog2by A[IsVarOpcode(A)] cSub",
+							"cLog2 [x] A cFms",
+							"    with A = " << FP_TRACE_OPCODENAME(A)
+							    << ", x = " << x
+							    << "\n");
+						goto Lmk;
+					}
+					break;
 				case cMul:
 					FP_TRACE_BYTECODE_OPTIMIZATION(269,
 						"cMul A[IsVarOpcode(A)] cSub",
@@ -15072,7 +15371,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 					incStackPtr(1);
 					mStackPtr -= 1;
-					goto Lma;
+					goto Lml;
 				case cRSub:
 					if(ByteCodePtr[-2] == cImmed)
 					{
@@ -15083,7 +15382,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							"    with A = " << FP_TRACE_OPCODENAME(A)
 							    << ", x = " << x
 							    << "\n");
-						goto Lmb;
+						goto Lmm;
 					}
 					FP_TRACE_BYTECODE_OPTIMIZATION(361,
 						"cRSub A[IsVarOpcode(A)] cSub",
@@ -15091,7 +15390,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						"    with A = " << FP_TRACE_OPCODENAME(A) << "\n");
 					incStackPtr(1);
 					mStackPtr -= 1;
-					goto Lmc;
+					goto Lmn;
 				}
 			}
 			B = ByteCodePtr[0];
@@ -15110,7 +15409,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						incStackPtr(1);
 						mStackPtr -= 1;
-						goto Lmd;
+						goto Lmo;
 					}
 				}
 			}
@@ -15127,10 +15426,10 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		{
 		case cAtan2:
 			FP_TRACE_BYTECODE_OPTIMIZATION(420,"cAtan2 cTan", "cDiv", "");
-			goto Lhe;
+			goto Lhk;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(307,"cNeg cTan", "cTan cNeg", "");
-			goto Lme;
+			goto Lmp;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(223,
@@ -15138,7 +15437,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_tan(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lmf;
+			goto Lmq;
 		default:
 			A = ByteCodePtr[0];
 			if(IsVarOpcode(A)&&mData->mByteCode.size()>2)
@@ -15148,7 +15447,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					B = ByteCodePtr[-2];
 					if(B==A)
 					{
-						FP_TRACE_BYTECODE_OPTIMIZATION(575,
+						FP_TRACE_BYTECODE_OPTIMIZATION(591,
 							"B[B==A] cCot A[IsVarOpcode(A)&&mData->mByteCode.size()>2] cTan",
 							"B cCot cDup cInv",
 							"    with A = " << FP_TRACE_OPCODENAME(A)
@@ -15156,7 +15455,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						/* ByteCodePtr[-2] = B; */ // redundant, matches B @ 3
 						/* ByteCodePtr[-1] = cCot; */ // redundant, matches cCot @ 2
-						goto Lcf;
+						goto Lch;
 					}
 				}
 			}
@@ -15173,10 +15472,10 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 		{
 		case cAtanh:
 			FP_TRACE_BYTECODE_OPTIMIZATION(417,"cAtanh cTanh", "", "");
-			goto Lcb;
+			goto Lcd;
 		case cNeg:
 			FP_TRACE_BYTECODE_OPTIMIZATION(308,"cNeg cTanh", "cTanh cNeg", "");
-			goto Lmg;
+			goto Lmr;
 		case cImmed:
 			x = ImmedPtr[0];
 			FP_TRACE_BYTECODE_OPTIMIZATION(224,
@@ -15184,7 +15483,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_tanh(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lmh;
+			goto Lms;
 		}
 		goto Default0;
 	TailCall_cTrunc:
@@ -15203,7 +15502,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 				"[fp_trunc(x)]",
 				"    with x = " << x << "\n");
 			/* ByteCodePtr[0] = cImmed; */ // redundant, matches x @ 1
-			goto Lmi;
+			goto Lmt;
 		default:
 			A = ByteCodePtr[0];
 			if(IsAlwaysIntegerOpcode(A))
@@ -15231,7 +15530,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 					    << ", B = " << FP_TRACE_OPCODENAME(B)
 					    << "\n");
 				/* ByteCodePtr[0] = B; */ // redundant, matches B @ 1
-				goto Lmj;
+				goto Lna;
 			}
 		}
 		if(IsUnaryOpcode(A))
@@ -15255,7 +15554,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 							    << "\n");
 						/* ByteCodePtr[-2] = D; */ // redundant, matches D @ 3
 						/* ByteCodePtr[-1] = C; */ // redundant, matches C @ 2
-						goto Lmk;
+						goto Lnb;
 					}
 				}
 			}
@@ -15274,7 +15573,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						B = ByteCodePtr[-3];
 						if(B==A)
 						{
-							FP_TRACE_BYTECODE_OPTIMIZATION(579,
+							FP_TRACE_BYTECODE_OPTIMIZATION(595,
 								"B[B==A] cCos A[IsVarOpcode(A)&&mData->mByteCode.size()>3] cSin C[IsCommutativeOrParamSwappableBinaryOpcode(C)]",
 								"B cSinCos {GetParamSwappedBinaryOpcode(C)}",
 								"    with C = " << FP_TRACE_OPCODENAME(C)
@@ -15282,7 +15581,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								    << ", B = " << FP_TRACE_OPCODENAME(B)
 								    << "\n");
 							/* ByteCodePtr[-3] = B; */ // redundant, matches B @ 4
-							goto Lml;
+							goto Lnc;
 						}
 					}
 				}
@@ -15296,7 +15595,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 						B = ByteCodePtr[-3];
 						if(B==A)
 						{
-							FP_TRACE_BYTECODE_OPTIMIZATION(580,
+							FP_TRACE_BYTECODE_OPTIMIZATION(596,
 								"B[B==A] cCosh A[IsVarOpcode(A)&&mData->mByteCode.size()>3] cSinh C[IsCommutativeOrParamSwappableBinaryOpcode(C)]",
 								"B cSinhCosh {GetParamSwappedBinaryOpcode(C)}",
 								"    with C = " << FP_TRACE_OPCODENAME(C)
@@ -15304,7 +15603,7 @@ goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 								    << ", B = " << FP_TRACE_OPCODENAME(B)
 								    << "\n");
 							/* ByteCodePtr[-3] = B; */ // redundant, matches B @ 4
-							goto Lmm;
+							goto Lnd;
 						}
 					}
 				}
@@ -15329,618 +15628,656 @@ Laf: mData->mImmed.push_back(2);
 Lag: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
      mData->mImmed.push_back(2);
-Lmn: mData->mByteCode.push_back(cImmed);
-Lmo: opcode = cFmma;
-Lmp: FP_ReDefinePointers();
-Lmq: FP_TRACE_BYTECODE_ADD(cFmma);
+Lne: mData->mByteCode.push_back(cImmed);
+Lnf: opcode = cFmma;
+Lng: FP_ReDefinePointers();
+Lnh: FP_TRACE_BYTECODE_ADD(cFmma);
      goto TailCall_cFmma;
 Lah: mData->mImmed.push_back(Value_t(4));
      ByteCodePtr[-2] = cImmed;
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      ByteCodePtr -= 2;
-Lmr: opcode = cMul;
-Lms: FP_ReDefinePointers();
-Lmt: FP_TRACE_BYTECODE_ADD(cMul);
+Lni: opcode = cMul;
+Lnj: FP_ReDefinePointers();
+Lnk: FP_TRACE_BYTECODE_ADD(cMul);
      goto TailCall_cMul;
 Lai: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cMul);
      mData->mImmed.push_back(Value_t(4));
-Lna: mData->mByteCode.push_back(cImmed); goto Lmr;
+Lnl: mData->mByteCode.push_back(cImmed); goto Lni;
 Laj: FP_TRACE_BYTECODE_MOD_IMMED(x+Value_t(1));
      ImmedPtr[0] = x+Value_t(1);
      ByteCodePtr[-2] = cImmed;
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      ByteCodePtr -= 2;
-Lgi: opcode = cMul; goto Lmt;
+Lgj: opcode = cMul; goto Lnk;
 Lak: FP_TRACE_BYTECODE_MOD_IMMED(2);
      ImmedPtr[0] = 2;
      ByteCodePtr[-4] = cImmed;
      for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
-     mData->mImmed.push_back(x); goto Lmn;
+     mData->mImmed.push_back(x); goto Lne;
 Lal: FP_TRACE_BYTECODE_MOD_IMMED(x);
      ImmedPtr[0] = x;
      ByteCodePtr[-3] = cImmed;
      for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(A); goto Lmo;
+     AddFunctionOpcode(A); goto Lnf;
 Lam: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
-     AddFunctionOpcode(B); goto Lmo;
+     AddFunctionOpcode(B); goto Lnf;
 Lan: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cSub;
-Lnb: FP_TRACE_BYTECODE_ADD(cSub);
+Lnm: FP_TRACE_BYTECODE_ADD(cSub);
      goto TailCall_cSub;
 Lao: FP_TRACE_BYTECODE_MOD_IMMED(y+x);
      ImmedPtr[-1] = y+x;
      mData->mImmed.pop_back();
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lnc: FP_ReDefinePointers();
-Lnd: FP_TRACE_BYTECODE_ADD(cAdd);
+Lnn: FP_ReDefinePointers();
+Lno: FP_TRACE_BYTECODE_ADD(cAdd);
      goto TailCall_cAdd;
 Lap: FP_TRACE_BYTECODE_MOD_IMMED(y+x);
      ImmedPtr[-1] = y+x;
-Lne: mData->mImmed.pop_back();
+Lnp: mData->mImmed.pop_back();
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lnf: opcode = cFma;
+Lnq: opcode = cFma;
      FP_ReDefinePointers();
-Lng: FP_TRACE_BYTECODE_ADD(cFma);
+Lnr: FP_TRACE_BYTECODE_ADD(cFma);
      goto TailCall_cFma;
 Laq: ByteCodePtr[-1] = cImmed;
-Lfl: mData->mByteCode.pop_back();
+Lfm: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-Lnh: opcode = cFma; goto Lng;
+Lns: opcode = cFma; goto Lnr;
 Lar: FP_TRACE_BYTECODE_MOD_IMMED(y+x);
      ImmedPtr[-1] = y+x;
      mData->mImmed.pop_back();
      for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lni: AddFunctionOpcode(cAdd);
-Lnj: opcode = cRSub;
+Lnt: AddFunctionOpcode(cAdd);
+Loa: opcode = cRSub;
      FP_ReDefinePointers();
      FP_TRACE_BYTECODE_ADD(cRSub);
      goto TailCall_cRSub;
 Las: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      ByteCodePtr[-2] = cImmed;
-     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lni;
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lnt;
 Lat: FP_TRACE_BYTECODE_MOD_IMMED(y+x);
      ImmedPtr[-1] = y+x;
      mData->mImmed.pop_back();
-     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lnj;
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Loa;
 Lba: FP_TRACE_BYTECODE_MOD_IMMED(y+x);
      ImmedPtr[-1] = y+x;
      mData->mImmed.pop_back();
      for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lnk: AddFunctionOpcode(cAdd);
-Lnl: AddFunctionOpcode(B);
-Lnm: opcode = cSub;
-Lnn: FP_ReDefinePointers(); goto Lnb;
+Lob: AddFunctionOpcode(cAdd);
+Loc: AddFunctionOpcode(B);
+Lod: opcode = cSub;
+Loe: FP_ReDefinePointers(); goto Lnm;
 Lbb: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      ByteCodePtr[-3] = cImmed;
-     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lnk;
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lob;
 Lbc: FP_TRACE_BYTECODE_MOD_IMMED(y+x);
      ImmedPtr[-1] = y+x;
      mData->mImmed.pop_back();
-     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lnl;
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Loc;
 Lbd: FP_TRACE_BYTECODE_MOD_IMMED(y+x);
      ImmedPtr[-1] = y+x;
-Lbe: mData->mImmed.pop_back();
-Lcb: mData->mByteCode.pop_back(); return;
-Lbf: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(A); goto Lnf;
+Lbf: mData->mImmed.pop_back();
+Lcd: mData->mByteCode.pop_back(); return;
+Lbe: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cLog2);
+     mData->mImmed.push_back(x);
+     mData->mByteCode.push_back(cImmed);
+     mData->mImmed.push_back(y);
+     mData->mByteCode.push_back(cImmed); goto Lnq;
 Lbg: mData->mImmed.pop_back();
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cLog2);
+     mData->mImmed.push_back(x);
+     mData->mByteCode.push_back(cImmed);
+Lof: AddFunctionOpcode(A); goto Lnq;
+Lbh: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lof;
+Lbi: mData->mImmed.pop_back();
      for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
      mData->mImmed.push_back(x);
-     mData->mByteCode.push_back(cImmed); goto Lni;
-Lbh: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(A); goto Lni;
-Lbi: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     mData->mByteCode.push_back(cImmed); goto Lnt;
+Lbj: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(A); goto Lnt;
+Lbk: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
-     AddFunctionOpcode(B); goto Lnf;
-Lbj: mData->mByteCode.pop_back();
+     AddFunctionOpcode(B); goto Lnq;
+Lbl: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cNotNot;
      FP_TRACE_BYTECODE_ADD(cNotNot);
      goto TailCall_cNotNot;
-Lbk: FP_TRACE_BYTECODE_MOD_IMMED(fp_and(x,y));
-     ImmedPtr[-1] = fp_and(x,y); goto Lbe;
-Lbl: FP_TRACE_BYTECODE_MOD_IMMED(fp_arg(x));
+Lbm: FP_TRACE_BYTECODE_MOD_IMMED(fp_and(x,y));
+     ImmedPtr[-1] = fp_and(x,y); goto Lbf;
+Lbn: FP_TRACE_BYTECODE_MOD_IMMED(fp_arg(x));
      ImmedPtr[0] = fp_arg(x); return;
-Lbm: FP_TRACE_BYTECODE_MOD_IMMED(fp_asin(x));
+Lbo: FP_TRACE_BYTECODE_MOD_IMMED(fp_asin(x));
      ImmedPtr[0] = fp_asin(x); return;
-Lbn: FP_TRACE_BYTECODE_MOD_IMMED(fp_asinh(x));
+Lbp: FP_TRACE_BYTECODE_MOD_IMMED(fp_asinh(x));
      ImmedPtr[0] = fp_asinh(x); return;
-Lbo: FP_TRACE_BYTECODE_MOD_IMMED(fp_atan(x));
+Lbq: FP_TRACE_BYTECODE_MOD_IMMED(fp_atan(x));
      ImmedPtr[0] = fp_atan(x); return;
-Lbp: FP_TRACE_BYTECODE_MOD_IMMED(fp_atan2(y,x));
-     ImmedPtr[-1] = fp_atan2(y,x); goto Lbe;
-Lbq: FP_TRACE_BYTECODE_MOD_IMMED(fp_atanh(x));
+Lbr: FP_TRACE_BYTECODE_MOD_IMMED(fp_atan2(y,x));
+     ImmedPtr[-1] = fp_atan2(y,x); goto Lbf;
+Lbs: FP_TRACE_BYTECODE_MOD_IMMED(fp_atanh(x));
      ImmedPtr[0] = fp_atanh(x); return;
-Lbr: FP_TRACE_BYTECODE_MOD_IMMED(fp_cbrt(x));
+Lbt: FP_TRACE_BYTECODE_MOD_IMMED(fp_cbrt(x));
      ImmedPtr[0] = fp_cbrt(x); return;
-Lbs: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lca: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cCeil);
-Lno: AddFunctionOpcode(A);
+Log: AddFunctionOpcode(A);
      AddFunctionOpcode(B);
-Lnp: opcode = cAdd; goto Lnc;
-Lbt: mData->mByteCode.pop_back();
+Loh: opcode = cAdd; goto Lnn;
+Lcb: mData->mByteCode.pop_back();
      AddFunctionOpcode(cFloor);
-Lnq: opcode = cNeg;
+Loi: opcode = cNeg;
      FP_ReDefinePointers();
      FP_TRACE_BYTECODE_ADD(cNeg);
      goto TailCall_cNeg;
-Lca: FP_TRACE_BYTECODE_MOD_IMMED(fp_ceil(x));
+Lcc: FP_TRACE_BYTECODE_MOD_IMMED(fp_ceil(x));
      ImmedPtr[0] = fp_ceil(x); return;
-Lcc: FP_TRACE_BYTECODE_MOD_IMMED(fp_conj(x));
+Lce: FP_TRACE_BYTECODE_MOD_IMMED(fp_conj(x));
      ImmedPtr[0] = fp_conj(x); return;
-Lcd: mData->mByteCode.pop_back();
+Lcf: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-Lnr: FP_TRACE_BYTECODE_ADD(cCos);
+Loj: FP_TRACE_BYTECODE_ADD(cCos);
      goto TailCall_cCos;
-Lce: FP_TRACE_BYTECODE_MOD_IMMED(fp_cos(x));
+Lcg: FP_TRACE_BYTECODE_MOD_IMMED(fp_cos(x));
      ImmedPtr[0] = fp_cos(x); return;
-Lcf: ByteCodePtr[0] = cDup;
-Lns: opcode = cInv;
-Lnt: FP_TRACE_BYTECODE_ADD(cInv);
+Lch: ByteCodePtr[0] = cDup;
+Lok: opcode = cInv;
+Lol: FP_TRACE_BYTECODE_ADD(cInv);
      goto TailCall_cInv;
-Lcg: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lci: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cSinCos); return;
-Lch: mData->mByteCode.pop_back();
+Lcj: mData->mByteCode.pop_back();
      AddFunctionOpcode(cSqr);
      mData->mImmed.push_back(Value_t(1));
-Loa: mData->mByteCode.push_back(cImmed);
+Lom: mData->mByteCode.push_back(cImmed);
      AddFunctionOpcode(cAdd);
-Lob: opcode = cSqrt;
+Lon: opcode = cSqrt;
      FP_ReDefinePointers();
-Loc: FP_TRACE_BYTECODE_ADD(cSqrt);
+Loo: FP_TRACE_BYTECODE_ADD(cSqrt);
      goto TailCall_cSqrt;
-Lci: mData->mByteCode.pop_back();
+Lck: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      FP_TRACE_BYTECODE_ADD(cCosh);
      goto TailCall_cCosh;
-Lcj: FP_TRACE_BYTECODE_MOD_IMMED(fp_cosh(x));
+Lcl: FP_TRACE_BYTECODE_MOD_IMMED(fp_cosh(x));
      ImmedPtr[0] = fp_cosh(x); return;
-Lck: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lcm: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cSinhCosh); return;
-Lcl: FP_TRACE_BYTECODE_MOD_IMMED(RadiansToDegrees(x));
+Lcn: FP_TRACE_BYTECODE_MOD_IMMED(RadiansToDegrees(x));
      ImmedPtr[0] = RadiansToDegrees(x); return;
-Lcm: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cSec); goto Lmr;
-Lcn: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cTan); goto Lmr;
 Lco: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cSin); goto Lmr;
-Lcp: mData->mImmed.push_back(Value_t());
-     ByteCodePtr[0] = cImmed;
-Lod: AddFunctionOpcode(cMul);
-     mData->mImmed.push_back(Value_t(1));
-Loe: mData->mByteCode.push_back(cImmed); goto Lnp;
+     AddFunctionOpcode(cSec); goto Lni;
+Lcp: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cTan); goto Lni;
 Lcq: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cNeg);
-     AddFunctionOpcode(cExp); goto Lmr;
-Lcr: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cNeg);
-     AddFunctionOpcode(cExp2); goto Lmr;
+     AddFunctionOpcode(cSin); goto Lni;
+Lcr: mData->mImmed.push_back(Value_t());
+     ByteCodePtr[0] = cImmed;
+Lop: AddFunctionOpcode(cMul);
+     mData->mImmed.push_back(Value_t(1));
+Loq: mData->mByteCode.push_back(cImmed); goto Loh;
 Lcs: mData->mByteCode.pop_back();
-     ByteCodePtr -= 1; goto Lgi;
+     AddFunctionOpcode(cNeg);
+     AddFunctionOpcode(cExp); goto Lni;
 Lct: mData->mByteCode.pop_back();
      AddFunctionOpcode(cNeg);
-     AddFunctionOpcode(cPow); goto Lmr;
+     AddFunctionOpcode(cExp2); goto Lni;
 Lda: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cCos); goto Lmr;
+     ByteCodePtr -= 1; goto Lgj;
 Ldb: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cCsc); goto Lmr;
+     AddFunctionOpcode(cNeg);
+     AddFunctionOpcode(cPow); goto Lni;
 Ldc: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cCos); goto Lni;
+Ldd: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cCsc); goto Lni;
+Lde: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cTan;
-Lof: FP_TRACE_BYTECODE_ADD(cTan);
+Lor: FP_TRACE_BYTECODE_ADD(cTan);
      goto TailCall_cTan;
-Ldd: mData->mByteCode.pop_back();
+Ldf: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cTanh;
-Log: FP_TRACE_BYTECODE_ADD(cTanh);
+Los: FP_TRACE_BYTECODE_ADD(cTanh);
      goto TailCall_cTanh;
-Lde: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cCot); goto Lmr;
-Ldf: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+Ldg: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cCot); goto Lni;
+Ldh: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      ByteCodePtr[-1] = cImmed;
      mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-Loh: FP_TRACE_BYTECODE_ADD(cDiv);
+Lot: FP_TRACE_BYTECODE_ADD(cDiv);
      goto TailCall_cDiv;
-Ldg: FP_TRACE_BYTECODE_MOD_IMMED(y/x);
-     ImmedPtr[-1] = y/x; goto Lbe;
-Ldh: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
+Ldi: FP_TRACE_BYTECODE_MOD_IMMED(y/x);
+     ImmedPtr[-1] = y/x; goto Lbf;
+Ldj: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
      for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-Loi: opcode = cDeg;
+Lpa: opcode = cDeg;
      FP_ReDefinePointers();
      FP_TRACE_BYTECODE_ADD(cDeg);
      goto TailCall_cDeg;
-Ldi: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
+Ldk: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
      for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-Loj: opcode = cRad;
+Lpb: opcode = cRad;
      FP_ReDefinePointers();
      FP_TRACE_BYTECODE_ADD(cRad);
      goto TailCall_cRad;
-Ldj: FP_TRACE_BYTECODE_MOD_IMMED(y/x);
+Ldl: FP_TRACE_BYTECODE_MOD_IMMED(y/x);
      ImmedPtr[-1] = y/x;
-Lep: mData->mImmed.pop_back();
-     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lmr;
-Ldk: FP_TRACE_BYTECODE_MOD_IMMED(fp_inv(x));
-     ImmedPtr[0] = fp_inv(x); goto Lgi;
-Ldl: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+Leq: mData->mImmed.pop_back();
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lni;
+Ldm: FP_TRACE_BYTECODE_MOD_IMMED(fp_inv(x));
+     ImmedPtr[0] = fp_inv(x); goto Lgj;
+Ldn: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
      AddFunctionOpcode(cMul);
-Lok: FP_ReDefinePointers(); goto Loh;
-Ldm: mData->mImmed.pop_back();
+Lpc: FP_ReDefinePointers(); goto Lot;
+Ldo: mData->mImmed.pop_back();
      for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
      AddFunctionOpcode(cMul);
      mData->mImmed.push_back(x);
      mData->mByteCode.push_back(cImmed);
-Lol: opcode = cRDiv;
+Lpd: opcode = cRDiv;
      FP_ReDefinePointers();
      FP_TRACE_BYTECODE_ADD(cRDiv);
      goto TailCall_cRDiv;
-Ldn: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+Ldp: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
      AddFunctionOpcode(cMul);
-     AddFunctionOpcode(B); goto Lol;
-Ldo: ByteCodePtr[-1] = cImmed;
+     AddFunctionOpcode(B); goto Lpd;
+Ldq: ByteCodePtr[-1] = cImmed;
      mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-Lom: FP_TRACE_BYTECODE_ADD(cEqual);
+Lpe: FP_TRACE_BYTECODE_ADD(cEqual);
      goto TailCall_cEqual;
-Ldp: mData->mImmed.pop_back();
+Ldr: mData->mImmed.pop_back();
      mData->mByteCode.pop_back();
      opcode = cNot;
      FP_ReDefinePointers();
-Lon: FP_TRACE_BYTECODE_ADD(cNot);
+Lpf: FP_TRACE_BYTECODE_ADD(cNot);
      goto TailCall_cNot;
-Ldq: FP_TRACE_BYTECODE_MOD_IMMED(fp_equal(y,x));
-     ImmedPtr[-1] = fp_equal(y,x); goto Lbe;
-Ldr: mData->mImmed.pop_back();
-     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(cExp);
-     mData->mImmed.push_back(fp_exp(x)); goto Lna;
-Lds: FP_TRACE_BYTECODE_MOD_IMMED(fp_exp(x));
-     ImmedPtr[0] = fp_exp(x); return;
+Lds: FP_TRACE_BYTECODE_MOD_IMMED(fp_equal(y,x));
+     ImmedPtr[-1] = fp_equal(y,x); goto Lbf;
 Ldt: mData->mImmed.pop_back();
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cExp);
+     mData->mImmed.push_back(fp_exp(x)); goto Lnl;
+Lea: FP_TRACE_BYTECODE_MOD_IMMED(fp_exp(x));
+     ImmedPtr[0] = fp_exp(x); return;
+Leb: mData->mImmed.pop_back();
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cExp2);
-     mData->mImmed.push_back(fp_exp2(x)); goto Lna;
-Lea: FP_TRACE_BYTECODE_MOD_IMMED(fp_exp2(x));
+     mData->mImmed.push_back(fp_exp2(x)); goto Lnl;
+Lec: FP_TRACE_BYTECODE_MOD_IMMED(fp_exp2(x));
      ImmedPtr[0] = fp_exp2(x); return;
-Leb: mData->mImmed.push_back(fp_log(Value_t(2)));
-     mData->mByteCode.push_back(cImmed);
-Loo: AddFunctionOpcode(cMul);
-     opcode = cExp;
-     FP_ReDefinePointers();
-     FP_TRACE_BYTECODE_ADD(cExp);
-     goto TailCall_cExp;
-Lec: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(cFloor); goto Lno;
-Led: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cCeil); goto Lnq;
-Lee: FP_TRACE_BYTECODE_MOD_IMMED(fp_floor(x));
+Led: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cFloor); goto Log;
+Lee: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cCeil); goto Loi;
+Lef: FP_TRACE_BYTECODE_MOD_IMMED(fp_floor(x));
      ImmedPtr[0] = fp_floor(x); return;
-Lef: mData->mByteCode.pop_back();
+Leg: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cFms;
-Lop: FP_TRACE_BYTECODE_ADD(cFms);
+Lpg: FP_TRACE_BYTECODE_ADD(cFms);
      goto TailCall_cFms;
-Leg: FP_TRACE_BYTECODE_MOD_IMMED(y*x+a);
+Leh: FP_TRACE_BYTECODE_MOD_IMMED(y*x+a);
      ImmedPtr[-2] = y*x+a;
-Loq: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
+Lph: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} return;
-Leh: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back(); goto Lmr;
-Lei: mData->mByteCode.pop_back();
+Lei: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back(); goto Lni;
+Lej: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cFmms;
-Lor: FP_TRACE_BYTECODE_ADD(cFmms);
+Lpi: FP_TRACE_BYTECODE_ADD(cFmms);
      goto TailCall_cFmms;
-Lej: ByteCodePtr[-2] = cImmed;
-Los: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lot: AddFunctionOpcode(cMul); goto Lmp;
-Lek: FP_TRACE_BYTECODE_MOD_IMMED(x);
+Lek: ByteCodePtr[-2] = cImmed;
+Lpj: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lpk: AddFunctionOpcode(cMul); goto Lng;
+Lel: FP_TRACE_BYTECODE_MOD_IMMED(x);
      ImmedPtr[-1] = x;
-     mData->mImmed.pop_back(); goto Los;
-Lel: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
-Lpa: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lpb: AddFunctionOpcode(A);
+     mData->mImmed.pop_back(); goto Lpj;
+Lem: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
+Lpl: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lpm: AddFunctionOpcode(A);
      mData->mImmed.push_back(x);
-     mData->mByteCode.push_back(cImmed); goto Lot;
-Lem: mData->mImmed.pop_back(); goto Lpa;
-Len: mData->mImmed.pop_back();
-     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(B); goto Lpb;
+     mData->mByteCode.push_back(cImmed); goto Lpk;
+Len: mData->mImmed.pop_back(); goto Lpl;
 Leo: mData->mImmed.pop_back();
-     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lpb;
-Leq: ByteCodePtr[-1] = cImmed;
-     mData->mByteCode.pop_back(); goto Lot;
-Ler: FP_TRACE_BYTECODE_MOD_IMMED(y*x+a*b);
-     ImmedPtr[-3] = y*x+a*b;
-Lpc: for(unsigned tmp=3; tmp-->0; ) {mData->mImmed.pop_back();}
-Lpd: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} return;
-Les: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back(); goto Lnf;
-Let: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back();
-Lpe: opcode = cFms;
-     FP_ReDefinePointers(); goto Lop;
-Lfa: mData->mByteCode.pop_back();
-     ByteCodePtr -= 1;
-Lpf: opcode = cFmma; goto Lmq;
-Lfb: ByteCodePtr[-2] = cImmed;
-Lpg: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lph: AddFunctionOpcode(cMul);
-Lpi: FP_ReDefinePointers(); goto Lor;
-Lfc: FP_TRACE_BYTECODE_MOD_IMMED(x);
-     ImmedPtr[-1] = x;
-     mData->mImmed.pop_back(); goto Lpg;
-Lfd: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
-Lpj: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lpk: AddFunctionOpcode(A);
-     mData->mImmed.push_back(x);
-     mData->mByteCode.push_back(cImmed); goto Lph;
-Lfe: mData->mImmed.pop_back(); goto Lpj;
-Lff: mData->mImmed.pop_back();
      for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(B); goto Lpk;
+     AddFunctionOpcode(B); goto Lpm;
+Lep: mData->mImmed.pop_back();
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lpm;
+Ler: ByteCodePtr[-1] = cImmed;
+     mData->mByteCode.pop_back(); goto Lpk;
+Les: FP_TRACE_BYTECODE_MOD_IMMED(y*x+a*b);
+     ImmedPtr[-3] = y*x+a*b;
+Lpn: for(unsigned tmp=3; tmp-->0; ) {mData->mImmed.pop_back();}
+Lpo: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} return;
+Let: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back(); goto Lnq;
+Lfa: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back();
+Lpp: opcode = cFms;
+     FP_ReDefinePointers(); goto Lpg;
+Lfb: mData->mByteCode.pop_back();
+     ByteCodePtr -= 1;
+Lpq: opcode = cFmma; goto Lnh;
+Lfc: ByteCodePtr[-2] = cImmed;
+Lpr: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lps: AddFunctionOpcode(cMul);
+Lpt: FP_ReDefinePointers(); goto Lpi;
+Lfd: FP_TRACE_BYTECODE_MOD_IMMED(x);
+     ImmedPtr[-1] = x;
+     mData->mImmed.pop_back(); goto Lpr;
+Lfe: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
+Lqa: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lqb: AddFunctionOpcode(A);
+     mData->mImmed.push_back(x);
+     mData->mByteCode.push_back(cImmed); goto Lps;
+Lff: mData->mImmed.pop_back(); goto Lqa;
 Lfg: mData->mImmed.pop_back();
-     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lpk;
-Lfh: ByteCodePtr[-1] = cImmed;
-     mData->mByteCode.pop_back(); goto Lph;
-Lfi: FP_TRACE_BYTECODE_MOD_IMMED(y*x-a*b);
-     ImmedPtr[-3] = y*x-a*b; goto Lpc;
-Lfj: FP_TRACE_BYTECODE_MOD_IMMED(-x);
-     ImmedPtr[0] = -x; goto Lpf;
+     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(B); goto Lqb;
+Lfh: mData->mImmed.pop_back();
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lqb;
+Lfi: ByteCodePtr[-1] = cImmed;
+     mData->mByteCode.pop_back(); goto Lps;
+Lfj: FP_TRACE_BYTECODE_MOD_IMMED(y*x-a*b);
+     ImmedPtr[-3] = y*x-a*b; goto Lpn;
 Lfk: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     ImmedPtr[0] = -x; goto Lpq;
+Lfl: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      mData->mByteCode.pop_back();
-     AddFunctionOpcode(A); goto Lpi;
-Lfm: FP_TRACE_BYTECODE_MOD_IMMED(y*x-a);
-     ImmedPtr[-2] = y*x-a; goto Loq;
-Lfn: FP_TRACE_BYTECODE_MOD_IMMED(-x);
-     ImmedPtr[0] = -x; goto Lnh;
-Lfo: FP_TRACE_BYTECODE_MOD_IMMED(fp_less(x,y));
-     ImmedPtr[-1] = fp_less(x,y); goto Lbe;
-Lfp: FP_TRACE_BYTECODE_MOD_IMMED(fp_lessOrEq(x,y));
-     ImmedPtr[-1] = fp_lessOrEq(x,y); goto Lbe;
-Lfq: FP_TRACE_BYTECODE_MOD_IMMED(fp_imag(x));
+     AddFunctionOpcode(A); goto Lpt;
+Lfn: FP_TRACE_BYTECODE_MOD_IMMED(y*x-a);
+     ImmedPtr[-2] = y*x-a; goto Lph;
+Lfo: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     ImmedPtr[0] = -x; goto Lns;
+Lfp: FP_TRACE_BYTECODE_MOD_IMMED(fp_less(x,y));
+     ImmedPtr[-1] = fp_less(x,y); goto Lbf;
+Lfq: FP_TRACE_BYTECODE_MOD_IMMED(fp_lessOrEq(x,y));
+     ImmedPtr[-1] = fp_lessOrEq(x,y); goto Lbf;
+Lfr: FP_TRACE_BYTECODE_MOD_IMMED(fp_imag(x));
      ImmedPtr[0] = fp_imag(x); return;
-Lfr: mData->mImmed.push_back(Value_t()); goto Lna;
-Lfs: FP_TRACE_BYTECODE_MOD_IMMED(fp_int(x));
+Lfs: mData->mImmed.push_back(Value_t()); goto Lnl;
+Lft: FP_TRACE_BYTECODE_MOD_IMMED(fp_int(x));
      ImmedPtr[0] = fp_int(x); return;
-Lft: mData->mByteCode.pop_back();
+Lga: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cSec;
      FP_TRACE_BYTECODE_ADD(cSec);
      goto TailCall_cSec;
-Lga: mData->mByteCode.pop_back();
+Lgb: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cSin;
-Lpl: FP_TRACE_BYTECODE_ADD(cSin);
+Lqc: FP_TRACE_BYTECODE_ADD(cSin);
      goto TailCall_cSin;
-Lgb: mData->mByteCode.pop_back();
+Lgc: mData->mByteCode.pop_back();
      AddFunctionOpcode(cNeg);
      opcode = cPow;
-Lpm: FP_ReDefinePointers();
-Lpn: FP_TRACE_BYTECODE_ADD(cPow);
+Lqd: FP_ReDefinePointers();
+Lqe: FP_TRACE_BYTECODE_ADD(cPow);
      goto TailCall_cPow;
-Lgc: mData->mByteCode.pop_back();
-     ByteCodePtr -= 1;
-     opcode = cSqrt; goto Loc;
 Lgd: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-     opcode = cCos; goto Lnr;
+     opcode = cSqrt; goto Loo;
 Lge: mData->mByteCode.pop_back();
+     ByteCodePtr -= 1;
+     opcode = cCos; goto Loj;
+Lgf: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cCsc;
      FP_TRACE_BYTECODE_ADD(cCsc);
      goto TailCall_cCsc;
-Lgf: mData->mByteCode.pop_back();
-     ByteCodePtr -= 1;
-     opcode = cRSqrt;
-Lpo: FP_TRACE_BYTECODE_ADD(cRSqrt);
-     goto TailCall_cRSqrt;
 Lgg: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-Lpp: opcode = cCot;
+     opcode = cRSqrt;
+Lqf: FP_TRACE_BYTECODE_ADD(cRSqrt);
+     goto TailCall_cRSqrt;
+Lgh: mData->mByteCode.pop_back();
+     ByteCodePtr -= 1;
+Lqg: opcode = cCot;
      FP_TRACE_BYTECODE_ADD(cCot);
      goto TailCall_cCot;
-Lgh: FP_TRACE_BYTECODE_MOD_IMMED(fp_inv(x));
+Lgi: FP_TRACE_BYTECODE_MOD_IMMED(fp_inv(x));
      ImmedPtr[0] = fp_inv(x); return;
-Lgj: FP_TRACE_BYTECODE_MOD_IMMED(fp_less(y,x));
-     ImmedPtr[-1] = fp_less(y,x); goto Lbe;
-Lgk: FP_TRACE_BYTECODE_MOD_IMMED(fp_lessOrEq(y,x));
-     ImmedPtr[-1] = fp_lessOrEq(y,x); goto Lbe;
-Lgl: mData->mImmed.pop_back();
+Lgk: FP_TRACE_BYTECODE_MOD_IMMED(fp_less(y,x));
+     ImmedPtr[-1] = fp_less(y,x); goto Lbf;
+Lgl: FP_TRACE_BYTECODE_MOD_IMMED(fp_lessOrEq(y,x));
+     ImmedPtr[-1] = fp_lessOrEq(y,x); goto Lbf;
+Lgm: mData->mImmed.push_back(fp_const_log2<Value_t>());
+Lqh: ByteCodePtr[0] = cImmed; goto Lni;
+Lgn: mData->mImmed.pop_back();
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cLog);
-     mData->mImmed.push_back(fp_log(x)); goto Loe;
-Lgm: FP_TRACE_BYTECODE_MOD_IMMED(fp_log(x));
+     mData->mImmed.push_back(fp_log(x)); goto Loq;
+Lgo: FP_TRACE_BYTECODE_MOD_IMMED(fp_log(x));
      ImmedPtr[0] = fp_log(x); return;
-Lgn: mData->mImmed.push_back(fp_log10(fp_const_e<Value_t>()));
-Lpq: ByteCodePtr[0] = cImmed; goto Lmr;
-Lgo: mData->mImmed.pop_back();
-     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(cLog10);
-     mData->mImmed.push_back(fp_log10(x)); goto Loe;
-Lgp: FP_TRACE_BYTECODE_MOD_IMMED(fp_log10(x));
-     ImmedPtr[0] = fp_log10(x); return;
-Lgq: mData->mImmed.push_back(fp_log2(fp_const_e<Value_t>())); goto Lpq;
+Lgp: mData->mImmed.push_back(fp_const_log10inv<Value_t>()); goto Lqh;
+Lgq: mData->mImmed.push_back(fp_const_log10_2<Value_t>()); goto Lqh;
 Lgr: mData->mImmed.pop_back();
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cLog10);
+     mData->mImmed.push_back(fp_log10(x)); goto Loq;
+Lgs: FP_TRACE_BYTECODE_MOD_IMMED(fp_log10(x));
+     ImmedPtr[0] = fp_log10(x); return;
+Lgt: mData->mImmed.push_back(fp_const_log2inv<Value_t>()); goto Lqh;
+Lha: mData->mImmed.pop_back();
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cLog2);
-     mData->mImmed.push_back(fp_log2(x)); goto Loe;
-Lgs: FP_TRACE_BYTECODE_MOD_IMMED(fp_log2(x));
+     mData->mImmed.push_back(fp_log2(x)); goto Loq;
+Lhb: FP_TRACE_BYTECODE_MOD_IMMED(fp_log2(x));
      ImmedPtr[0] = fp_log2(x); return;
-Lgt: FP_TRACE_BYTECODE_MOD_IMMED(fp_max(x,y));
-     ImmedPtr[-1] = fp_max(x,y); goto Lbe;
-Lha: FP_TRACE_BYTECODE_MOD_IMMED(fp_min(x,y));
-     ImmedPtr[-1] = fp_min(x,y); goto Lbe;
-Lhb: FP_TRACE_BYTECODE_MOD_IMMED(fp_mod(y,x));
-     ImmedPtr[-1] = fp_mod(y,x); goto Lbe;
-Lhc: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-     ByteCodePtr -= 3; goto Lpp;
-Lhd: mData->mByteCode.pop_back();
+Lhc: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back();
+     AddFunctionOpcode(cLog2); goto Lfs;
+Lhd: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back();
+     opcode = cLog;
+     FP_ReDefinePointers();
+     FP_TRACE_BYTECODE_ADD(cLog);
+     goto TailCall_cLog;
+Lhe: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back();
+     opcode = cLog10;
+     FP_ReDefinePointers();
+     FP_TRACE_BYTECODE_ADD(cLog10);
+     goto TailCall_cLog10;
+Lhf: FP_TRACE_BYTECODE_MOD_IMMED(fp_max(x,y));
+     ImmedPtr[-1] = fp_max(x,y); goto Lbf;
+Lhg: FP_TRACE_BYTECODE_MOD_IMMED(fp_min(x,y));
+     ImmedPtr[-1] = fp_min(x,y); goto Lbf;
+Lhh: FP_TRACE_BYTECODE_MOD_IMMED(fp_mod(y,x));
+     ImmedPtr[-1] = fp_mod(y,x); goto Lbf;
+Lhi: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     ByteCodePtr -= 3; goto Lqg;
+Lhj: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cSqr;
-Lpr: FP_TRACE_BYTECODE_ADD(cSqr);
+Lqi: FP_TRACE_BYTECODE_ADD(cSqr);
      goto TailCall_cSqr;
-Lhe: mData->mByteCode.pop_back();
+Lhk: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-     opcode = cDiv; goto Loh;
-Lhf: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(cSqr); goto Lnq;
-Lhg: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     opcode = cDiv; goto Lot;
+Lhl: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cSqr); goto Loi;
+Lhm: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cSqr);
-     AddFunctionOpcode(cMul); goto Lnq;
-Lhh: FP_TRACE_BYTECODE_MOD_IMMED(x+Value_t(1));
+     AddFunctionOpcode(cMul); goto Loi;
+Lhn: FP_TRACE_BYTECODE_MOD_IMMED(x+Value_t(1));
      ImmedPtr[0] = x+Value_t(1);
      ByteCodePtr[-2] = cImmed;
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      ByteCodePtr -= 2;
-     opcode = cPow; goto Lpn;
-Lhi: ByteCodePtr[-2] = cImmed;
+     opcode = cPow; goto Lqe;
+Lho: ByteCodePtr[-2] = cImmed;
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-     ByteCodePtr -= 2; goto Lmt;
-Lhj: FP_TRACE_BYTECODE_MOD_IMMED(x);
+     ByteCodePtr -= 2; goto Lnk;
+Lhp: FP_TRACE_BYTECODE_MOD_IMMED(x);
      ImmedPtr[-1] = x;
-Lps: mData->mImmed.pop_back();
-     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lms;
-Lhk: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
-Lpt: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lqa: AddFunctionOpcode(A);
+Lqj: mData->mImmed.pop_back();
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lnj;
+Lhq: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();}
+Lqk: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lql: AddFunctionOpcode(A);
      mData->mImmed.push_back(x);
-Lqb: mData->mByteCode.push_back(cImmed); goto Lms;
-Lhl: mData->mImmed.pop_back(); goto Lpt;
-Lhm: mData->mImmed.pop_back();
+Lqm: mData->mByteCode.push_back(cImmed); goto Lnj;
+Lhr: mData->mImmed.pop_back(); goto Lqk;
+Lhs: mData->mImmed.pop_back();
      for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(B); goto Lqa;
-Lhn: mData->mImmed.pop_back();
-     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lqa;
-Lho: ByteCodePtr[-1] = cImmed; goto Lcb;
-Lhp: ByteCodePtr[-1] = cImmed;
+     AddFunctionOpcode(B); goto Lql;
+Lht: mData->mImmed.pop_back();
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lql;
+Lia: ByteCodePtr[-1] = cImmed; goto Lcd;
+Lib: ByteCodePtr[-1] = cImmed;
      mData->mByteCode.pop_back();
-     ByteCodePtr -= 1; goto Lmt;
-Lhq: mData->mImmed.pop_back(); goto Lpd;
-Lhr: FP_TRACE_BYTECODE_MOD_IMMED(x+x);
-     ImmedPtr[0] = x+x; goto Lhi;
-Lhs: FP_TRACE_BYTECODE_MOD_IMMED(x);
-     ImmedPtr[-1] = x;
-     ByteCodePtr[-4] = cImmed;
-     mData->mImmed.pop_back();
-     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(cMul);
-     AddFunctionOpcode(A);
-     mData->mImmed.push_back(y*x);
-     mData->mByteCode.push_back(cImmed);
-Lqc: AddFunctionOpcode(cMul); goto Lnp;
-Lht: FP_TRACE_BYTECODE_MOD_IMMED(x);
-     ImmedPtr[-1] = x;
-     mData->mImmed.pop_back();
-     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(cMul);
-     mData->mImmed.push_back(y*x); goto Loe;
-Lia: FP_TRACE_BYTECODE_MOD_IMMED(RadiansToDegrees(x));
-     ImmedPtr[0] = RadiansToDegrees(x); goto Lhp;
-Lib: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
-     ImmedPtr[-1] = y*x;
-     mData->mImmed.pop_back();
-     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lqd: AddFunctionOpcode(cMul);
-Lqe: AddFunctionOpcode(B);
-     opcode = cDiv; goto Lok;
-Lic: FP_TRACE_BYTECODE_MOD_IMMED(-x);
-     ImmedPtr[0] = -x;
-     ByteCodePtr[-3] = cImmed;
-     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lqd;
-Lid: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
-     ImmedPtr[-1] = y*x;
-     mData->mImmed.pop_back();
-     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lqe;
-Lie: mData->mImmed.pop_back();
-     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lms;
-Lif: mData->mImmed.pop_back();
-     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(cMul);
-     mData->mImmed.push_back(x+x); goto Lqb;
-Lig: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();} goto Lpd;
-Lih: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
-     ImmedPtr[-1] = y*x; goto Lps;
-Lii: FP_TRACE_BYTECODE_MOD_IMMED(-x);
-     ImmedPtr[0] = -x; goto Lhp;
-Lij: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
-     ImmedPtr[-1] = y*x;
-     mData->mImmed.pop_back();
-     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lqf: AddFunctionOpcode(cMul); goto Lol;
-Lik: FP_TRACE_BYTECODE_MOD_IMMED(-x);
-     ImmedPtr[0] = -x;
-     ByteCodePtr[-2] = cImmed;
-     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lqf;
-Lil: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
-     ImmedPtr[-1] = y*x;
-     mData->mImmed.pop_back();
-     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lol;
-Lim: FP_TRACE_BYTECODE_MOD_IMMED(DegreesToRadians(x));
-     ImmedPtr[0] = DegreesToRadians(x); goto Lhp;
-Lin: FP_TRACE_BYTECODE_MOD_IMMED(x);
-     ImmedPtr[-1] = x;
-     ByteCodePtr[-4] = cImmed;
-     mData->mImmed.pop_back();
-     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(cMul);
-     AddFunctionOpcode(A);
-     mData->mImmed.push_back(y*x);
-     mData->mByteCode.push_back(cImmed);
-     AddFunctionOpcode(cMul); goto Lnm;
-Lio: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
-     ImmedPtr[-1] = y*x; goto Lbe;
-Lip: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back(); goto Lnq;
-Liq: ByteCodePtr[0] = cDup;
-     ImmedPtr -= 1;
-     mData->mImmed.pop_back();
-Lqg: opcode = cAdd; goto Lnd;
-Lir: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back(); goto Loi;
-Lis: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back(); goto Loj;
-Lit: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(A); goto Lqd;
-Lja: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-Lqh: AddFunctionOpcode(cSqr); goto Lms;
-Ljb: mData->mImmed.pop_back();
-     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(A);
-     mData->mImmed.push_back(x);
-     mData->mByteCode.push_back(cImmed); goto Lqf;
-Ljc: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(A); goto Lqf;
-Ljd: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lqh;
-Lje: ByteCodePtr[-1] = cImmed;
+     ByteCodePtr -= 1; goto Lnk;
+Lic: FP_TRACE_BYTECODE_MOD_IMMED(x*fp_const_log2<Value_t>());
+     ImmedPtr[0] = x*fp_const_log2<Value_t>();
+Lie: ByteCodePtr[-1] = cImmed;
      mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-Lqi: FP_TRACE_BYTECODE_ADD(cNEqual);
+     opcode = cLog2by;
+Lqn: FP_TRACE_BYTECODE_ADD(cLog2by);
+     goto TailCall_cLog2by;
+Lid: FP_TRACE_BYTECODE_MOD_IMMED(x*fp_const_log10_2<Value_t>());
+     ImmedPtr[0] = x*fp_const_log10_2<Value_t>(); goto Lie;
+Lif: mData->mImmed.pop_back(); goto Lpo;
+Lig: FP_TRACE_BYTECODE_MOD_IMMED(x+x);
+     ImmedPtr[0] = x+x; goto Lho;
+Lih: FP_TRACE_BYTECODE_MOD_IMMED(x);
+     ImmedPtr[-1] = x;
+     ByteCodePtr[-4] = cImmed;
+     mData->mImmed.pop_back();
+     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cMul);
+     AddFunctionOpcode(A);
+     mData->mImmed.push_back(y*x);
+     mData->mByteCode.push_back(cImmed);
+Lqo: AddFunctionOpcode(cMul); goto Loh;
+Lii: FP_TRACE_BYTECODE_MOD_IMMED(x);
+     ImmedPtr[-1] = x;
+     mData->mImmed.pop_back();
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cMul);
+     mData->mImmed.push_back(y*x); goto Loq;
+Lij: FP_TRACE_BYTECODE_MOD_IMMED(RadiansToDegrees(x));
+     ImmedPtr[0] = RadiansToDegrees(x); goto Lib;
+Lik: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
+     ImmedPtr[-1] = y*x;
+     mData->mImmed.pop_back();
+     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lqp: AddFunctionOpcode(cMul);
+Lqq: AddFunctionOpcode(B);
+     opcode = cDiv; goto Lpc;
+Lil: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     ImmedPtr[0] = -x;
+     ByteCodePtr[-3] = cImmed;
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lqp;
+Lim: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
+     ImmedPtr[-1] = y*x;
+     mData->mImmed.pop_back();
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lqq;
+Lin: mData->mImmed.pop_back();
+     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lnj;
+Lio: mData->mImmed.pop_back();
+     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cMul);
+     mData->mImmed.push_back(x+x); goto Lqm;
+Lip: for(unsigned tmp=2; tmp-->0; ) {mData->mImmed.pop_back();} goto Lpo;
+Liq: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
+     ImmedPtr[-1] = y*x; goto Lqj;
+Lir: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     ImmedPtr[0] = -x; goto Lib;
+Lis: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
+     ImmedPtr[-1] = y*x;
+     mData->mImmed.pop_back();
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lqr: AddFunctionOpcode(cMul); goto Lpd;
+Lit: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     ImmedPtr[0] = -x;
+     ByteCodePtr[-2] = cImmed;
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lqr;
+Lja: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
+     ImmedPtr[-1] = y*x;
+     mData->mImmed.pop_back();
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lpd;
+Ljb: FP_TRACE_BYTECODE_MOD_IMMED(DegreesToRadians(x));
+     ImmedPtr[0] = DegreesToRadians(x); goto Lib;
+Ljc: FP_TRACE_BYTECODE_MOD_IMMED(x);
+     ImmedPtr[-1] = x;
+     ByteCodePtr[-4] = cImmed;
+     mData->mImmed.pop_back();
+     for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cMul);
+     AddFunctionOpcode(A);
+     mData->mImmed.push_back(y*x);
+     mData->mByteCode.push_back(cImmed);
+     AddFunctionOpcode(cMul); goto Lod;
+Ljd: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
+     ImmedPtr[-1] = y*x; goto Lbf;
+Lje: FP_TRACE_BYTECODE_MOD_IMMED(x*y);
+     ImmedPtr[-1] = x*y;
+     mData->mImmed.pop_back();
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+     opcode = cLog2by;
+     FP_ReDefinePointers(); goto Lqn;
+Ljf: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back(); goto Loi;
+Ljg: ByteCodePtr[0] = cDup;
+     ImmedPtr -= 1;
+     mData->mImmed.pop_back();
+Lqs: opcode = cAdd; goto Lno;
+Ljh: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back(); goto Lpa;
+Lji: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back(); goto Lpb;
+Ljj: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(A); goto Lqp;
+Ljk: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lqt: AddFunctionOpcode(cSqr); goto Lnj;
+Ljl: mData->mImmed.pop_back();
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(A);
+     mData->mImmed.push_back(x);
+     mData->mByteCode.push_back(cImmed); goto Lqr;
+Ljm: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(A); goto Lqr;
+Ljn: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lqt;
+Ljo: ByteCodePtr[-1] = cImmed;
+     mData->mByteCode.pop_back();
+     ByteCodePtr -= 1;
+Lra: FP_TRACE_BYTECODE_ADD(cNEqual);
      goto TailCall_cNEqual;
-Ljf: FP_TRACE_BYTECODE_MOD_IMMED(fp_nequal(y,x));
-     ImmedPtr[-1] = fp_nequal(y,x); goto Lbe;
-Ljg: FP_TRACE_BYTECODE_MOD_IMMED(-x);
-     ImmedPtr[0] = -x; goto Lcs;
-Ljh: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+Ljp: FP_TRACE_BYTECODE_MOD_IMMED(fp_nequal(y,x));
+     ImmedPtr[-1] = fp_nequal(y,x); goto Lbf;
+Ljq: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     ImmedPtr[0] = -x; goto Lda;
+Ljr: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cMul);
      opcode = cSin;
-     FP_ReDefinePointers(); goto Lpl;
-Lji: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     FP_ReDefinePointers(); goto Lqc;
+Ljs: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cMul);
@@ -15948,193 +16285,203 @@ Lji: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      FP_ReDefinePointers();
      FP_TRACE_BYTECODE_ADD(cSinh);
      goto TailCall_cSinh;
-Ljj: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+Ljt: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cMul);
      opcode = cTan;
-     FP_ReDefinePointers(); goto Lof;
-Ljk: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     FP_ReDefinePointers(); goto Lor;
+Lka: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cMul);
      opcode = cTanh;
-     FP_ReDefinePointers(); goto Log;
-Ljl: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     FP_ReDefinePointers(); goto Los;
+Lkb: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x; return;
-Ljm: mData->mByteCode.pop_back();
+Lkc: mData->mByteCode.pop_back();
      AddFunctionOpcode(cAbsNot); return;
-Ljn: mData->mByteCode.pop_back();
+Lkd: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-     opcode = cNEqual; goto Lqi;
-Ljo: mData->mByteCode.pop_back();
+     opcode = cNEqual; goto Lra;
+Lke: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cLessOrEq;
      FP_TRACE_BYTECODE_ADD(cLessOrEq);
      goto TailCall_cLessOrEq;
-Ljp: mData->mByteCode.pop_back();
+Lkf: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cLess;
      FP_TRACE_BYTECODE_ADD(cLess);
      goto TailCall_cLess;
-Ljq: mData->mByteCode.pop_back();
+Lkg: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cGreaterOrEq;
      FP_TRACE_BYTECODE_ADD(cGreaterOrEq);
      goto TailCall_cGreaterOrEq;
-Ljr: mData->mByteCode.pop_back();
+Lkh: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
      opcode = cGreater;
      FP_TRACE_BYTECODE_ADD(cGreater);
      goto TailCall_cGreater;
-Ljs: mData->mByteCode.pop_back();
+Lki: mData->mByteCode.pop_back();
      ByteCodePtr -= 1;
-     opcode = cEqual; goto Lom;
-Ljt: mData->mByteCode.pop_back();
-     ByteCodePtr -= 1; goto Lon;
-Lka: FP_TRACE_BYTECODE_MOD_IMMED(fp_not(x));
+     opcode = cEqual; goto Lpe;
+Lkj: mData->mByteCode.pop_back();
+     ByteCodePtr -= 1; goto Lpf;
+Lkk: FP_TRACE_BYTECODE_MOD_IMMED(fp_not(x));
      ImmedPtr[0] = fp_not(x); return;
-Lkb: FP_TRACE_BYTECODE_MOD_IMMED(fp_or(x,y));
-     ImmedPtr[-1] = fp_or(x,y); goto Lbe;
-Lkc: FP_TRACE_BYTECODE_MOD_IMMED(fp_polar(x,y));
-     ImmedPtr[-1] = fp_polar(x,y); goto Lbe;
-Lkd: ByteCodePtr[-1] = cImmed;
-     mData->mByteCode.pop_back(); goto Loo;
-Lke: ByteCodePtr[-1] = cImmed;
+Lkl: FP_TRACE_BYTECODE_MOD_IMMED(fp_or(x,y));
+     ImmedPtr[-1] = fp_or(x,y); goto Lbf;
+Lkm: FP_TRACE_BYTECODE_MOD_IMMED(fp_polar(x,y));
+     ImmedPtr[-1] = fp_polar(x,y); goto Lbf;
+Lkn: ByteCodePtr[-1] = cImmed;
+     mData->mByteCode.pop_back();
+     AddFunctionOpcode(cMul);
+     opcode = cExp;
+     FP_ReDefinePointers();
+     FP_TRACE_BYTECODE_ADD(cExp);
+     goto TailCall_cExp;
+Lko: ByteCodePtr[-1] = cImmed;
      mData->mByteCode.pop_back();
      AddFunctionOpcode(cMul);
      opcode = cExp2;
      FP_ReDefinePointers();
      FP_TRACE_BYTECODE_ADD(cExp2);
      goto TailCall_cExp2;
-Lkf: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
+Lkp: FP_TRACE_BYTECODE_MOD_IMMED(y*x);
      ImmedPtr[-1] = y*x;
      mData->mImmed.pop_back();
-     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lpm;
-Lkg: ByteCodePtr[-1] = cImmed;
+     for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lqd;
+Lkq: ByteCodePtr[-1] = cImmed;
      mData->mByteCode.pop_back();
-     AddFunctionOpcode(cMul); goto Lpm;
-Lkh: FP_TRACE_BYTECODE_MOD_IMMED(Value_t());
-     ImmedPtr[0] = Value_t(); goto Lod;
-Lki: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back(); goto Lob;
-Lkj: mData->mImmed.pop_back();
+     AddFunctionOpcode(cMul); goto Lqd;
+Lkr: FP_TRACE_BYTECODE_MOD_IMMED(Value_t());
+     ImmedPtr[0] = Value_t(); goto Lop;
+Lks: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back(); goto Lon;
+Lkt: mData->mImmed.pop_back();
      mData->mByteCode.pop_back();
      opcode = cCbrt;
      FP_ReDefinePointers();
      FP_TRACE_BYTECODE_ADD(cCbrt);
      goto TailCall_cCbrt;
-Lkk: mData->mImmed.pop_back();
+Lla: mData->mImmed.pop_back();
      mData->mByteCode.pop_back();
      AddFunctionOpcode(cCbrt);
-Lqj: opcode = cInv;
-     FP_ReDefinePointers(); goto Lnt;
-Lkl: mData->mImmed.pop_back();
+Lrb: opcode = cInv;
+     FP_ReDefinePointers(); goto Lol;
+Llb: mData->mImmed.pop_back();
      mData->mByteCode.pop_back();
      opcode = cRSqrt;
-     FP_ReDefinePointers(); goto Lpo;
-Lkm: mData->mImmed.pop_back();
-     mData->mByteCode.pop_back(); goto Lqj;
-Lkn: FP_TRACE_BYTECODE_MOD_IMMED(x+x);
+     FP_ReDefinePointers(); goto Lqf;
+Llc: mData->mImmed.pop_back();
+     mData->mByteCode.pop_back(); goto Lrb;
+Lld: FP_TRACE_BYTECODE_MOD_IMMED(x+x);
      ImmedPtr[0] = x+x;
      ByteCodePtr[-1] = cImmed;
      mData->mByteCode.pop_back();
-     ByteCodePtr -= 1; goto Lpn;
-Lko: FP_TRACE_BYTECODE_MOD_IMMED(fp_pow(y,x));
-     ImmedPtr[-1] = fp_pow(y,x); goto Lbe;
-Lkp: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cTanh); goto Lqj;
-Lkq: mData->mImmed.push_back(Value_t()); goto Lpq;
-Lkr: FP_TRACE_BYTECODE_MOD_IMMED(DegreesToRadians(x));
-     ImmedPtr[0] = DegreesToRadians(x); goto Lcs;
-Lks: FP_TRACE_BYTECODE_MOD_IMMED(DegreesToRadians(x));
+     ByteCodePtr -= 1; goto Lqe;
+Lle: FP_TRACE_BYTECODE_MOD_IMMED(fp_pow(y,x));
+     ImmedPtr[-1] = fp_pow(y,x); goto Lbf;
+Llf: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cTanh); goto Lrb;
+Llg: mData->mImmed.push_back(Value_t()); goto Lqh;
+Llh: FP_TRACE_BYTECODE_MOD_IMMED(DegreesToRadians(x));
+     ImmedPtr[0] = DegreesToRadians(x); goto Lda;
+Lli: FP_TRACE_BYTECODE_MOD_IMMED(DegreesToRadians(x));
      ImmedPtr[0] = DegreesToRadians(x); return;
-Lkt: FP_TRACE_BYTECODE_MOD_IMMED(fp_real(x));
+Llj: FP_TRACE_BYTECODE_MOD_IMMED(fp_real(x));
      ImmedPtr[0] = fp_real(x); return;
-Lla: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(cSinCos); goto Lqj;
-Llb: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cSin); goto Lnq;
-Llc: FP_TRACE_BYTECODE_MOD_IMMED(fp_sin(x));
+Llk: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cSinCos); goto Lrb;
+Lll: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cSin); goto Loi;
+Llm: FP_TRACE_BYTECODE_MOD_IMMED(fp_sin(x));
      ImmedPtr[0] = fp_sin(x); return;
-Lld: mData->mByteCode.pop_back();
+Lln: mData->mByteCode.pop_back();
      AddFunctionOpcode(cSqr);
-     mData->mImmed.push_back(Value_t(-1)); goto Loa;
-Lle: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cSinh); goto Lnq;
-Llf: FP_TRACE_BYTECODE_MOD_IMMED(fp_sinh(x));
+     mData->mImmed.push_back(Value_t(-1)); goto Lom;
+Llo: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cSinh); goto Loi;
+Llp: FP_TRACE_BYTECODE_MOD_IMMED(fp_sinh(x));
      ImmedPtr[0] = fp_sinh(x); return;
-Llg: mData->mByteCode.pop_back();
-     ByteCodePtr -= 1; goto Lpr;
-Llh: mData->mByteCode.pop_back();
-     ByteCodePtr -= 1; goto Lns;
-Lli: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+Llq: mData->mByteCode.pop_back();
+     ByteCodePtr -= 1; goto Lqi;
+Llr: mData->mByteCode.pop_back();
+     ByteCodePtr -= 1; goto Lok;
+Lls: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
-Lqk: opcode = cHypot;
+Lrc: opcode = cHypot;
      FP_ReDefinePointers();
      FP_TRACE_BYTECODE_ADD(cHypot);
      goto TailCall_cHypot;
-Llj: for(unsigned tmp=5; tmp-->0; ) {mData->mByteCode.pop_back();}
+Llt: for(unsigned tmp=5; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
-     AddFunctionOpcode(B); goto Lqk;
-Llk: FP_TRACE_BYTECODE_MOD_IMMED(fp_sqrt(x));
+     AddFunctionOpcode(B); goto Lrc;
+Lma: FP_TRACE_BYTECODE_MOD_IMMED(fp_sqrt(x));
      ImmedPtr[0] = fp_sqrt(x); return;
-Lll: mData->mImmed.push_back(2);
+Lmb: mData->mImmed.push_back(2);
      ByteCodePtr[-4] = cImmed;
-Llm: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lmc: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
-     mData->mImmed.push_back(-2); goto Lmn;
-Lln: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     mData->mImmed.push_back(-2); goto Lne;
+Lmd: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
-     mData->mByteCode.pop_back(); goto Lqc;
-Llo: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     mData->mByteCode.pop_back(); goto Lqo;
+Lme: FP_TRACE_BYTECODE_MOD_IMMED(-x);
      ImmedPtr[0] = -x;
      for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
-     AddFunctionOpcode(cMul); goto Lnn;
-Llp: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cMul); goto Loe;
+Lmf: for(unsigned tmp=4; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
      AddFunctionOpcode(B);
-     opcode = cFmms; goto Lpi;
-Llq: mData->mByteCode.pop_back();
-     ByteCodePtr -= 1; goto Lqg;
-Llr: FP_TRACE_BYTECODE_MOD_IMMED(y-x);
-     ImmedPtr[-1] = y-x; goto Lne;
-Lls: FP_TRACE_BYTECODE_MOD_IMMED(y-x);
-     ImmedPtr[-1] = y-x; goto Lbe;
-Llt: FP_TRACE_BYTECODE_MOD_IMMED(-x);
-     ImmedPtr[0] = -x; goto Lqg;
-Lma: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(A); goto Lpe;
-Lmb: mData->mImmed.pop_back();
+     opcode = cFmms; goto Lpt;
+Lmg: mData->mByteCode.pop_back();
+     ByteCodePtr -= 1; goto Lqs;
+Lmh: FP_TRACE_BYTECODE_MOD_IMMED(y-x);
+     ImmedPtr[-1] = y-x; goto Lnp;
+Lmi: FP_TRACE_BYTECODE_MOD_IMMED(y-x);
+     ImmedPtr[-1] = y-x; goto Lbf;
+Lmj: FP_TRACE_BYTECODE_MOD_IMMED(-x);
+     ImmedPtr[0] = -x; goto Lqs;
+Lmk: mData->mImmed.pop_back();
+     for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cLog2);
+     mData->mImmed.push_back(x);
+     mData->mByteCode.push_back(cImmed);
+Lrd: AddFunctionOpcode(A); goto Lpp;
+Lml: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();} goto Lrd;
+Lmm: mData->mImmed.pop_back();
      for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
      AddFunctionOpcode(cAdd);
      mData->mImmed.push_back(x);
-     mData->mByteCode.push_back(cImmed); goto Lnj;
-Lmc: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
+     mData->mByteCode.push_back(cImmed); goto Loa;
+Lmn: for(unsigned tmp=2; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
-     AddFunctionOpcode(cSub); goto Lnj;
-Lmd: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cSub); goto Loa;
+Lmo: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(A);
-     AddFunctionOpcode(B); goto Lpe;
-Lme: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cTan); goto Lnq;
-Lmf: FP_TRACE_BYTECODE_MOD_IMMED(fp_tan(x));
+     AddFunctionOpcode(B); goto Lpp;
+Lmp: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cTan); goto Loi;
+Lmq: FP_TRACE_BYTECODE_MOD_IMMED(fp_tan(x));
      ImmedPtr[0] = fp_tan(x); return;
-Lmg: mData->mByteCode.pop_back();
-     AddFunctionOpcode(cTanh); goto Lnq;
-Lmh: FP_TRACE_BYTECODE_MOD_IMMED(fp_tanh(x));
+Lmr: mData->mByteCode.pop_back();
+     AddFunctionOpcode(cTanh); goto Loi;
+Lms: FP_TRACE_BYTECODE_MOD_IMMED(fp_tanh(x));
      ImmedPtr[0] = fp_tanh(x); return;
-Lmi: FP_TRACE_BYTECODE_MOD_IMMED(fp_trunc(x));
+Lmt: FP_TRACE_BYTECODE_MOD_IMMED(fp_trunc(x));
      ImmedPtr[0] = fp_trunc(x); return;
-Lmj: mData->mByteCode.push_back(cDup); return;
-Lmk: ByteCodePtr[0] = cDup; return;
-Lml: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+Lna: mData->mByteCode.push_back(cDup); return;
+Lnb: ByteCodePtr[0] = cDup; return;
+Lnc: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
      AddFunctionOpcode(cSinCos);
-Lql: AddFunctionOpcode(GetParamSwappedBinaryOpcode(C)); return;
-Lmm: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
-     AddFunctionOpcode(cSinhCosh); goto Lql;
+Lre: AddFunctionOpcode(GetParamSwappedBinaryOpcode(C)); return;
+Lnd: for(unsigned tmp=3; tmp-->0; ) {mData->mByteCode.pop_back();}
+     AddFunctionOpcode(cSinhCosh); goto Lre;
 return;
 // This list of dummy gotos is here to inhibit
 // compiler warnings on unused labels
@@ -16142,13 +16489,12 @@ goto TailCall_cAcos;goto TailCall_cAcosh;goto TailCall_cAnd;
 goto TailCall_cArg;goto TailCall_cAsin;goto TailCall_cAsinh;
 goto TailCall_cAtan;goto TailCall_cAtan2;goto TailCall_cAtanh;
 goto TailCall_cCeil;goto TailCall_cConj;goto TailCall_cFloor;
-goto TailCall_cImag;goto TailCall_cInt;goto TailCall_cLog;
-goto TailCall_cLog10;goto TailCall_cLog2;goto TailCall_cMax;
-goto TailCall_cMin;goto TailCall_cMod;goto TailCall_cOr;
-goto TailCall_cPolar;goto TailCall_cRDiv;goto TailCall_cRad;
-goto TailCall_cReal;goto TailCall_cSec;goto TailCall_cSin;
-goto TailCall_cSinh;goto TailCall_cSqrt;goto TailCall_cTan;
-goto TailCall_cTanh;goto TailCall_cTrunc;
+goto TailCall_cImag;goto TailCall_cInt;goto TailCall_cLog2;
+goto TailCall_cMax;goto TailCall_cMin;goto TailCall_cMod;
+goto TailCall_cOr;goto TailCall_cPolar;goto TailCall_cRDiv;
+goto TailCall_cRad;goto TailCall_cReal;goto TailCall_cSec;
+goto TailCall_cSin;goto TailCall_cSinh;goto TailCall_cSqrt;
+goto TailCall_cTan;goto TailCall_cTanh;goto TailCall_cTrunc;
 #endif
 
 #undef FP_ReDefinePointers

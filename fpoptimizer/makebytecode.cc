@@ -91,7 +91,8 @@ namespace FPoptimizer_CodeTree
         std::cout << "Making bytecode for:\n";
         DumpTreeWithIndent(*this);
     #endif
-        while(RecreateInversionsAndNegations())
+        bool prefer_base2 = false;
+        while(RecreateInversionsAndNegations(prefer_base2))
         {
         #ifdef DEBUG_SUBSTITUTIONS
             std::cout << "One change issued, produced:\n";

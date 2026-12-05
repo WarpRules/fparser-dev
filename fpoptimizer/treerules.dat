@@ -1094,6 +1094,16 @@ cFms  [x y %]                                    -> (cFma x y -%)
 #cFms [0 x y]                         -> (cMul -1 y)
 #cFms [x 0 y]                         -> (cMul -1 y)
 
+@F cLog   [x] -> cMul (cLog2[x]) CONSTANT_L2
+@F cLog10 [x] -> cMul (cLog2[x]) CONSTANT_L10B
+#@F cExp   [(cMul & <1>)] -> cExp2 [(cMul CONSTANT_L2I & <1>)]
+#@F cExp   [x@H]          -> cExp2 [(cMul CONSTANT_L2I x)]
+@F cMul (cLog2by [x y]) <1>    ->  cLog2by [x (cMul y <1>)]
+@F cMul (cPow[(cLog2[x])     %]) & : (cPow[(cLog2by[x POW(& /%)]) %])
+#@F cMul (cPow[(cLog2by[x 1]) %]) & : (cPow[(cLog2by[x POW(& /%)]) %])
+@F cMul (cPow[(cLog2by[x y@C]) %]) & : (cPow[(cLog2by[x *(POW(& /%) y@C)]) %])
+@F cLog2by[x 1] -> cLog2[x]
+
 [ABS_LOGICAL]
 
 @R cNot    [x@P] -> cAbsNot [x]        # TEST 20/posnot
@@ -1155,11 +1165,11 @@ cIf [x y@L 1] -> cOr (cNot[x]) y
 
 [BASE2_EXPAND_COMPONENTS]
 
-#@F cLog   [x] -> cMul (cLog2[x]) CONSTANT_L2
-#@F cLog10 [x] -> cMul (cLog2[x]) CONSTANT_L10B
-#@F cExp   [x] -> cExp2 [(cMul CONSTANT_L2I x)]
+@F cLog   [x] -> cMul (cLog2[x]) CONSTANT_L2
+@F cLog10 [x] -> cMul (cLog2[x]) CONSTANT_L10B
+@F cExp   [x@H] -> cExp2 [(cMul CONSTANT_L2I x)]
 
-#@F cMul (cLog2by [x y]) <1>    ->  cLog2by [x (cMul y <1>)]
+@F cMul (cLog2by [x y]) <1>    ->  cLog2by [x (cMul y <1>)]
 
 @F cAsin  [x] -> cAtan2 x (cSqrt (cSub 1 (cSqr x)))
 @F cAcos  [x] -> cAtan2 (cSqrt (cSub 1 (cSqr x))) x
@@ -1169,10 +1179,6 @@ cIf [x y@L 1] -> cOr (cNot[x]) y
 @F cAtanh [x] -> cMul 0.5 (cLog (cDiv (cAdd 1 x) (cSub 1 x)))
 @F cAsinh [x] -> cLog (cAdd x (cSqrt (cAdd  1 (cSqr x))))
 @F cAcosh [x] -> cLog (cAdd x (cSqrt (cAdd -1 (cSqr x))))
-
-#@F cLog2  [x] -> cLog2by x 1
-#@F cMul (cPow[(cLog2[x])     %]) & : (cPow[(cLog2by[x POW(& /%)]) %])
-@F cMul (cPow[(cLog2by[x 1]) %]) & : (cPow[(cLog2by[x POW(& /%)]) %])
 
 ##### Now construct the rounds of optimization:
 
