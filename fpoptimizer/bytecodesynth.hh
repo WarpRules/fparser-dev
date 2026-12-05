@@ -186,7 +186,6 @@ namespace FPoptimizer_ByteCode
              * If there are any cJumps that point
              * to the cJump instruction we just changed,
              * change them to point to this target as well.
-             * This screws up PrintByteCode() majorly.
              */
             for(size_t a=0; a<ifdata.ofs; ++a)
             {
