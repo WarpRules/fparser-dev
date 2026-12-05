@@ -1,0 +1,4 @@
+T=d f ld mf
+V=x
+R=-3,3,0.1
+F=log(exp2(x))
