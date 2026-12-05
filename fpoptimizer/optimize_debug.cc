@@ -21,7 +21,8 @@ namespace FPoptimizer_Grammar
                    bool DidMatch,
                    std::ostream& o)
     {
-        DumpMatch(rule,tree,info,DidMatch?"Found match":"Found mismatch",o);
+        DumpMatch(rule,tree,info,DidMatch?"\33[32mFound \33[1mmatch\33[22m":
+                                          "\33[31mFound \33[1mmismatch\33[22m",o);
     }
 
     template<typename Value_t>
@@ -53,7 +54,7 @@ namespace FPoptimizer_Grammar
             "  Tree       : ";
         DumpTree(tree, o);
         o << "\n";
-        if(!std::strcmp(whydump,"Found match")) DumpHashes(tree, o);
+        if(!std::strncmp(whydump,"\33[32m",5)) DumpHashes(tree, o);
 
         for(size_t a=0; a<info.paramholder_matches.size(); ++a)
         {
@@ -73,7 +74,7 @@ namespace FPoptimizer_Grammar
                 o << std::endl;
             }
         }
-        o << std::flush;
+        o << "\33[m" << std::flush;
     }
 }
 

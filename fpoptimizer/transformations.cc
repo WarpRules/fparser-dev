@@ -579,6 +579,79 @@ namespace FPoptimizer_CodeTree
                     AddParamMove(mulgroup);
                     changed = true;
                 }
+
+                std::size_t none = ~std::size_t(), found_exp=none, found_exp2=none;
+                for(std::size_t a = GetParamCount(); a-- > 0; )
+                {
+                    if(GetParam(a).GetOpcode() == cExp)
+                        found_exp = a;
+                    else if(GetParam(a).GetOpcode() == cExp2)
+                        found_exp2 = a;
+                    else
+                        continue;
+                    if(found_exp != none && found_exp2 != none)
+                    {
+                        /*
+                        If there is exp(x) * exp2(y),
+                          change to exp(x + y*log(2))     if y is a mulgroup that contains immeds that become integer if *log(2)
+                                                          or x is not a mulgroup
+                                 or exp2(x*log2(e) + y)   if x is a mulgroup that contains immeds that become integer if *log2(e)
+                                                          or y is not a mulgroup
+                                 or else choose by prefer_base.
+                        */
+                        CodeTree<Value_t> mul, add, res;
+                        add.SetOpcode(cAdd);
+                        mul.SetOpcode(cMul);
+
+                        bool choose_exp2 = prefer_base2;
+                        auto BecomesIntegerIf = [](const CodeTree& what, const Value_t& mulby)
+                        {
+                            //std::cout << " op: " << FP_GetOpcodeName(what.GetOpcode()) << "\n";
+                            if(what.GetOpcode() == cMul)
+                                for(auto& p: what.GetParams())
+                                {
+                                    if(!p.IsImmed()) continue;
+                                    //std::cout << p.GetImmed() << " * " << mulby << " becomes " << p.GetImmed() * mulby << '\n';
+                                    if(isLongInteger(p.GetImmed() * mulby))
+                                    {
+                                        //std::cout << " - good\n";
+                                        return true;
+                                    }
+                                }
+                            return false;
+                        };
+                        CodeTree& exp_param = GetParam(found_exp).GetParam(0);
+                        CodeTree& exp2_param = GetParam(found_exp2).GetParam(0);
+                        if(BecomesIntegerIf(exp_param, fp_const_log2inv<Value_t>()) || exp2_param.GetOpcode() != cMul)
+                            choose_exp2 = true;
+                        else if(BecomesIntegerIf(exp2_param, fp_const_log2<Value_t>()) || exp_param.GetOpcode() != cMul)
+                            choose_exp2 = false;
+                        if(choose_exp2)
+                        {
+                            res.SetOpcode(cExp2);
+                            mul.AddParamMove(exp_param);
+                            mul.AddParam( CodeTreeImmed<Value_t>( fp_const_log2inv<Value_t>() ) );
+                            add.AddParamMove(exp2_param);
+                        }
+                        else
+                        {
+                            res.SetOpcode(cExp);
+                            mul.AddParamMove(exp2_param);
+                            mul.AddParam( CodeTreeImmed<Value_t>( fp_const_log2<Value_t>() ) );
+                            add.AddParamMove(exp_param);
+                        }
+                        mul.Rehash();
+                        add.AddParamMove(mul);
+                        add.Rehash();
+                        res.AddParamMove(add);
+                        res.Rehash();
+                        DelParam(std::max(found_exp, found_exp2));
+                        DelParam(std::min(found_exp, found_exp2));
+                        AddParamMove(res);
+                        changed = true;
+                        break;
+                    }
+                }
                 break;
             }
             case cAdd:
@@ -853,6 +926,10 @@ namespace FPoptimizer_CodeTree
                         //    Can only be done when x is positive, though.
                         Value_t log2mulvalue = fp_log2( p0.GetImmed() );
                         Value_t logmulvalue  = fp_log( p0.GetImmed() );
+                        auto is_small_integer = [&](const Value_t& v) -> bool
+                        {
+                            return isLongInteger(v) && makeLongInteger(fp_abs(v)) <= 16;
+                        };
                         if(fp_equal(log2mulvalue, Value_t(1)))
                         {
                             // exp2(1)^x becomes exp2(x)
@@ -865,7 +942,7 @@ namespace FPoptimizer_CodeTree
                             DelParam(0);
                             SetOpcode(cExp);
                         }
-                        else if(prefer_base2)
+                        else if(prefer_base2 || is_small_integer(log2mulvalue))
                         {
                             // exp2(4)^x becomes exp2(4*x)
                             CodeTree<Value_t> exponent;

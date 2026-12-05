@@ -595,9 +595,105 @@ static std::size_t PostProcess(std::vector<unsigned>& bytecode, std::vector<Valu
         }
     };
 
+    auto runFmaFusion = [&]()
+    {
+        std::vector<int> use_count(nodes.size(), 0);
+        for(int id = 0; id < int(nodes.size()); ++id)
+        {
+            if(!nodes[id].live || nodes[id].replace_with >= 0)
+            {
+                continue;
+            }
+            for(int a : nodes[id].args)
+            {
+                ++use_count[resolve(a)];
+            }
+        }
+        if(!blocks[exit_blk].exit_stack.empty())
+        {
+            ++use_count[resolve(blocks[exit_blk].exit_stack.back())];
+        }
+        for(int b = 0; b < exit_blk; ++b)
+        {
+            if(blocks[b].reachable &&
+               (blocks[b].term_op == cIf || blocks[b].term_op == cAbsIf) &&
+               blocks[b].then_blk != blocks[b].else_blk)
+            {
+                ++use_count[resolve(blocks[b].cond_node)];
+            }
+        }
+
+        auto isSingleUseMul = [&](int id) -> bool
+        {
+            return nodes[id].op == cMul && nodes[id].replace_with < 0 && use_count[id] == 1;
+        };
+
+        bool changed = false;
+        for(int id = 0; id < int(nodes.size()); ++id)
+        {
+            if(!nodes[id].live || nodes[id].replace_with >= 0)
+            {
+                continue;
+            }
+            Node& n = nodes[id];
+            if(n.op == cAdd)
+            {
+                int a = resolve(n.args[0]);
+                int b = resolve(n.args[1]);
+                bool a_mul = isSingleUseMul(a);
+                bool b_mul = isSingleUseMul(b);
+
+                if(a_mul && b_mul)
+                {
+                    n.op = cFmma;
+                    n.args = { resolve(nodes[a].args[0]), resolve(nodes[a].args[1]),
+                               resolve(nodes[b].args[0]), resolve(nodes[b].args[1]) };
+                    changed = true;
+                }
+                else if(a_mul)
+                {
+                    n.op = cFma;
+                    n.args = { resolve(nodes[a].args[0]), resolve(nodes[a].args[1]), b };
+                    changed = true;
+                }
+                else if(b_mul)
+                {
+                    n.op = cFma;
+                    n.args = { resolve(nodes[b].args[0]), resolve(nodes[b].args[1]), a };
+                    changed = true;
+                }
+            }
+            else if(n.op == cSub || n.op == cRSub)
+            {
+                int lhs = resolve(n.args[n.op == cSub ? 0 : 1]);
+                int rhs = resolve(n.args[n.op == cSub ? 1 : 0]);
+                bool lhs_mul = isSingleUseMul(lhs);
+                bool rhs_mul = isSingleUseMul(rhs);
+
+                if(lhs_mul && rhs_mul)
+                {
+                    n.op = cFmms;
+                    n.args = { resolve(nodes[lhs].args[0]), resolve(nodes[lhs].args[1]),
+                               resolve(nodes[rhs].args[0]), resolve(nodes[rhs].args[1]) };
+                    changed = true;
+                }
+                else if(lhs_mul)
+                {
+                    n.op = cFms;
+                    n.args = { resolve(nodes[lhs].args[0]), resolve(nodes[lhs].args[1]), rhs };
+                    changed = true;
+                }
+            }
+        }
+        if(changed)
+        {
+            runDCE();
+        }
+    };
     runCSE();
     runTrigFusion(false);
     runTrigFusion(true);
+    runFmaFusion();
     runCSE();
 
     // -----------------------------------------------------------------

@@ -1,0 +1,4 @@
+T=d ld f mf cd cf cld
+V=x,y
+R=-1,1,1
+F=2^x * 4.5^y  + exp(x) * 7.1^y
